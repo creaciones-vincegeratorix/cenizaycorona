@@ -1,0 +1,23 @@
+{
+  "layout": "variations",
+  "sheets": [
+    {
+      "id": "a0-e1.1-s1-celda-numero-4",
+      "sheet": "preview/var_a0-e1.1-s1-celda-numero-4.png",
+      "variants": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "a6c-e4.5-s1-la-firma",
+      "sheet": "preview/var_a6c-e4.5-s1-la-firma.png",
+      "variants": [
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

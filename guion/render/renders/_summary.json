@@ -1,0 +1,14 @@
+{
+  "total": 3,
+  "counts": {
+    "ok": 0,
+    "skipped": 0,
+    "failed": 0,
+    "cancelled": 0,
+    "dry-run": 3
+  },
+  "elapsed": "0s",
+  "out_dir": "renders",
+  "log_file": "batch_render.log.jsonl",
+  "finished_at": "2026-11-17 12:02:23"
+}

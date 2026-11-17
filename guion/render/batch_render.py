@@ -4,7 +4,7 @@
 batch_render.py — Renderizado por lotes (CPU) de los prompts de "Ceniza y Corona".
 
 Lee un JSON con los prompts de cada escena/subescena del guion y ejecuta `sd-cli`
-una vez por imagen, en paralelo, con reanudación, reintentos y registro.
+una vez por imagen y variante, en paralelo, con reanudación, reintentos y registro.
 
 Ejemplos
 --------
@@ -45,7 +45,7 @@ import subprocess
 import sys
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -150,6 +150,8 @@ class RenderJob:
     negative_prompt: str = ""
     preset: str = "qwen-turbo"
     seed: Optional[int] = None
+    variant: int = 1
+    variants: int = 1
     width: Optional[int] = None
     height: Optional[int] = None
     steps: Optional[int] = None
@@ -201,7 +203,9 @@ def build_jobs(data: Dict[str, Any], cli: argparse.Namespace) -> List[RenderJob]
                     item.get("negative_prompt", "") or params.get("negative_prompt", "")
                 ),
                 preset=preset_name,
-                seed=item.get("seed", params.get("seed")),
+                seed=item.get("seed", params.get("seed", defaults.get("seed"))),
+                variants=int(item.get("variants", params.get(
+                    "variants", defaults.get("variants", 1)))),
                 width=item.get("width", params.get("width")),
                 height=item.get("height", params.get("height")),
                 steps=item.get("steps", params.get("steps")),
@@ -264,7 +268,8 @@ def build_command(job: RenderJob, cli: argparse.Namespace,
     if not r["model"]:
         raise SystemExit(f"{job.id}: falta el modelo de difusión (preset {job.preset!r}).")
 
-    seed = job.seed if job.seed is not None else stable_seed(job.id)
+    seed = (job.seed + job.variant - 1) if job.seed is not None \
+        else stable_seed(job.id, job.variant)
     cmd: List[str] = [cli.sd_cli]
     cmd += ["--diffusion-model", str(r["model"])]
     if r["llm"]:
@@ -300,9 +305,12 @@ def run_job(job: RenderJob, cli: argparse.Namespace,
             presets: Dict[str, Dict[str, Any]], out_dir: Path) -> Dict[str, Any]:
     folder = out_dir / job.id
     folder.mkdir(parents=True, exist_ok=True)
-    out_png = folder / f"{job.id}.png"
-    out_meta = folder / f"{job.id}.json"
-    tmp_png = folder / f"{job.id}.tmp.png"
+    # Con una sola variante se conserva el nombre simple <id>.png;
+    # con varias, cada variante es <id>-vNN.png dentro de la misma carpeta <id>/.
+    stem = f"{job.id}-v{job.variant:02d}" if job.variants > 1 else job.id
+    out_png = folder / f"{stem}.png"
+    out_meta = folder / f"{stem}.json"
+    tmp_png = folder / f"{stem}.tmp.png"
 
     if out_png.exists() and out_png.stat().st_size > 0 and not cli.overwrite:
         return {"id": job.id, "status": "skipped", "path": str(out_png)}
@@ -311,6 +319,8 @@ def run_job(job: RenderJob, cli: argparse.Namespace,
     started = time.time()
     result: Dict[str, Any] = {
         "id": job.id,
+        "variant": job.variant,
+        "variants": job.variants,
         "arco": job.arco,
         "capitulo": job.capitulo,
         "escena": job.escena,
@@ -346,11 +356,11 @@ def run_job(job: RenderJob, cli: argparse.Namespace,
             )
         except subprocess.TimeoutExpired:
             result["last_error"] = f"timeout a los {cli.timeout}s (intento {attempt}/{attempts})"
-            log(f"TIMEOUT {job.id} (intento {attempt})")
+            log(f"TIMEOUT {stem} (intento {attempt})")
             continue
         except OSError as exc:
             result["last_error"] = f"{exc} (intento {attempt}/{attempts})"
-            log(f"ERROR   {job.id}: {exc}")
+            log(f"ERROR   {stem}: {exc}")
             continue
 
         result["returncode"] = proc.returncode
@@ -364,13 +374,13 @@ def run_job(job: RenderJob, cli: argparse.Namespace,
             result["seconds"] = round(time.time() - started, 2)
             result["bytes"] = out_png.stat().st_size
             out_meta.write_text(json.dumps(result, indent=2, ensure_ascii=False), "utf-8")
-            log(f"OK      {job.id}  ({human_secs(result['seconds'])})")
+            log(f"OK      {stem}  ({human_secs(result['seconds'])})")
             return result
 
         tail = (proc.stderr or proc.stdout or "").strip().splitlines()
         result["last_error"] = (tail[-1] if tail else f"código {proc.returncode}") + \
             f" (intento {attempt}/{attempts})"
-        log(f"FALLA   {job.id}: {result['last_error']}")
+        log(f"FALLA   {stem}: {result['last_error']}")
 
     if tmp_png.exists():
         tmp_png.unlink()
@@ -406,6 +416,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--arco", nargs="*", default=None,
                    help="solo estos arcos (0..5, 6, 6b, 6c, 7)")
     p.add_argument("--limit", type=int, default=None, help="máximo de imágenes")
+
+    # Variantes (varias semillas por prompt, para escanear antes de un lote largo)
+    p.add_argument("--variants", type=int, default=None,
+                   help="semillas por prompt (sobrescribe el JSON; 1 = sin variantes)")
+    p.add_argument("--variant-index", type=int, default=None,
+                   help="renderizar solo esta variante (1..N), para repartir el trabajo")
 
     # Parámetros opcionales (sobrescriben preset y JSON)
     p.add_argument("--model", default=None, help="GGUF de difusión")
@@ -455,6 +471,21 @@ def main(argv: Optional[List[str]] = None) -> int:
     if cli.arco:
         wanted_arcos = {str(a) for a in cli.arco}
         jobs = [j for j in jobs if str(j.arco) in wanted_arcos]
+
+    # Expandir variantes: un trabajo por (prompt x variante)
+    if cli.variants is not None:
+        for j in jobs:
+            j.variants = max(1, cli.variants)
+    expanded: List[RenderJob] = []
+    for j in jobs:
+        if j.variants <= 1:
+            expanded.append(j)
+        else:
+            expanded.extend(replace(j, variant=k) for k in range(1, j.variants + 1))
+    jobs = expanded
+    if cli.variant_index is not None:
+        jobs = [j for j in jobs if j.variant == cli.variant_index]
+
     if cli.shuffle:
         import random
         random.Random(42).shuffle(jobs)
@@ -464,7 +495,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     out_dir = Path(cli.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    log(f"{len(jobs)} imágenes · preset {data.get('defaults', {}).get('preset')} · "
+    n_prompts = len({j.id for j in jobs})
+    log(f"{len(jobs)} imágenes ({n_prompts} prompts) · preset {data.get('defaults', {}).get('preset')} · "
         f"{cli.workers} workers · salida en {out_dir}/")
     if not jobs:
         log("Nada que hacer.")
@@ -499,7 +531,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                 logf.write(json.dumps(res, ensure_ascii=False) + "\n")
                 logf.flush()
                 done = sum(counts.values())
-                log(f"[{done}/{len(jobs)}] {res['status']:<8} {res['id']}")
+                log(f"[{done}/{len(jobs)}] {res['status']:<8} {res['id']}"
+                    + (f" v{res['variant']:02d}" if res.get("variants", 1) > 1 else ""))
 
     elapsed = time.time() - started
     summary = {

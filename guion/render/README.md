@@ -24,6 +24,7 @@ Ejemplos:
 | `a6c-e3.1-s1-la-tienda-despacio` | final 6c, escena 3.1 |
 
 Cada imagen se guarda en `renders/<id>/<id>.png` junto a `<id>.json` con el prompt y el comando.
+Con varias variantes, dentro de la misma carpeta: `renders/<id>/<id>-v01.png`, `<id>-v02.png`, …
 
 ## Reparto por arco
 
@@ -80,6 +81,7 @@ Todo lo del CLI sobrescribe el preset y el JSON por entrada.
 | `--ids`, `--arco`, `--limit`, `--shuffle` | selección del lote |
 | `--workers` | paralelismo (CPU: 1-2) |
 | `--timeout`, `--retry` | robustez por imagen |
+| `--variants`, `--variant-index` | semillas por prompt y selección de una sola variante |
 | `--overwrite` | re-renderizar lo ya existente |
 | `--max-runtime` | corte limpio (`90s`, `45m`, `8h`, `2d`, `8h30m`) |
 | `--verbose` | guarda stdout/stderr de `sd-cli` en el `.json` de cada imagen |
@@ -110,6 +112,60 @@ sd-cli --diffusion-model minimax_h3_image_pruned-UD-Q4_K_XL.gguf \
 Las rutas de pesos se pueden cambiar desde el CLI o sobrescribir el preset en `prompts.json`
 (clave `presets`). Para usar `--negative-prompt` se añade `negative_prompt` a la entrada del
 prompt; para desactivar el reescritor LLM, pasar `--llm ""`.
+
+## Variantes
+
+Por defecto cada prompt se renderiza con **3 semillas** (`defaults.variants` en el JSON):
+`<id>-v01.png`, `<id>-v02.png`, `<id>-v03.png`. Sirve para escanear semillas antes de
+comprometer un día entero de CPU.
+
+```bash
+# Barrido rápido de semillas: 4 variantes a media resolución
+python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json \
+    --arco 0 --variants 4 --width 512 --height 512 --workers 2
+
+# Una sola variante (para repartir el lote entre máquinas o entre días)
+python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json --variant-index 1
+python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json --variant-index 2
+
+# Lote definitivo sin variantes
+python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json --variants 1
+```
+
+Semillas: si hay semilla fija (JSON, `--seed`), las variantes son `seed`, `seed+1`, `seed+2`…
+(por defecto 42, 43, 44). Sin semilla fija, cada variante sale de un hash estable del id,
+de modo que siempre es reproducible.
+
+## Contact sheet
+
+`contact_sheet.py` compone hojas de miniaturas etiquetadas para revisar el lote de un vistazo.
+
+```bash
+# Estado del lote (sin dibujar)
+python3 contact_sheet.py --json prompts.json --renders renders --status
+
+# Plan de rodaje completo: una celda por prompt aunque aún no haya renders
+python3 contact_sheet.py --json prompts.json --renders renders --out-dir preview --variants 1
+
+# Contact sheet real, agrupado por arco, con caja de posición donde falte
+python3 contact_sheet.py --json prompts.json --renders renders --out-dir renders/_contact_sheets
+
+# Comparar las variantes de un prompt (fila = prompt, columna = variante)
+python3 contact_sheet.py --json prompts.json --renders renders --layout variations \
+    --ids a0-e1.1-s1-celda-numero-4 --variants 4
+```
+
+| flag | qué hace |
+|---|---|
+| `--layout {grid,variations}` | rejilla general o comparación de semillas por prompt |
+| `--group-by {arco,escena,none}` | cómo se parte en hojas (una hoja/página por grupo) |
+| `--cols --rows --thumb-w --thumb-h` | retícula y tamaño de miniatura (letterbox, sin deformar) |
+| `--missing {placeholder,skip}` | caja de posición marcada `pendiente`, u omitir |
+| `--variants` | nº de columnas en `variations` |
+| `--ids`, `--arco` | filtrar |
+| `--index` | JSON índice de hojas (`contact_sheet_index.json`) |
+
+Sale `sheet_arco-<n>_p<NN>.png` por página y `var_<id>.png` por prompt en modo variaciones.
 
 ## Ejecución larga
 

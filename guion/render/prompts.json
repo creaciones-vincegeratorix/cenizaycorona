@@ -10,7 +10,8 @@
     "preset": "qwen-turbo",
     "width": 1024,
     "height": 1024,
-    "seed": 42
+    "seed": 42,
+    "variants": 3
   },
   "style": {
     "global_suffix": "dark fantasy oil painting blended with cinematic matte painting, muted desaturated palette with selective warm accents, late-medieval European setting, dramatic chiaroscuro lighting, painterly visible brushwork, atmospheric haze, strong composition, highly detailed, no text, no watermark, no logo, no signature",
