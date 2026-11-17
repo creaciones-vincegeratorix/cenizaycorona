@@ -23,3 +23,8 @@ bundle.keystore
 __pycache__/
 *.pyc
 .DS_Store
+
+# artefactos de renderizado
+batch_render.log.jsonl
+renders/
+__pycache__/
