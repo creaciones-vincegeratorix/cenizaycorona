@@ -1,0 +1,25 @@
+# --- Salidas de compilación -----------------------------------------------
+build-output/
+*-dists/
+
+# --- Ren'Py: cachés y datos locales ---------------------------------------
+game/cache/
+game/saves/
+*.rpyc
+*.rpymc
+log.txt
+traceback.txt
+errors.txt
+
+# Nota: los .rpyc compilados se regeneran en cada build. Para conservar la
+# compatibilidad de partidas guardadas entre releases, usa el directorio
+# old-game/ (ver README.md).
+
+# --- Android: claves de firma (NUNCA commitear) ----------------------------
+android.keystore
+bundle.keystore
+
+# --- Sistema ---------------------------------------------------------------
+__pycache__/
+*.pyc
+.DS_Store
