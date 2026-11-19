@@ -1,34 +1,45 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-batch_render.py — Renderizado por lotes (CPU) de los prompts de "Ceniza y Corona".
+batch_render.py — Renderizado por lotes de "Ceniza y Corona" con `sd-cli`
+para Qwen-Image-2.1-Turbo (Q8_0) y MiniMax-H3-Image (Q8_0).
 
-Lee un JSON con los prompts de cada escena/subescena del guion y ejecuta `sd-cli`
-una vez por imagen y variante, en paralelo, con reanudación, reintentos y registro.
+Por defecto, ejecutar simplemente:
+    python3 guion/render/batch_render.py
+
+hace todo el flujo completo de forma reanudable:
+  1. Lee todo el esquema de `guion/render/prompts.json`:
+       * Los 18 personajes foreground (`characters`) -> PNG RGBA transparentes en `fg/<personaje>/`
+       * Las 222 escenas (`images`) -> PNG en `<id>/`
+  2. Fase 1 — `qwen` (`abenzerps/Qwen-Image-2.1-Turbo-Quantized`, Q8_0):
+       * Descarga automática de pesos faltantes vía `model_downloader.py`
+       * Renderiza todos los prompts en `<out-dir>/qwen/` con `sd-cli` optimizado
+         (`--sigmas qwen-image-2.1-turbo --steps 8 --cfg-scale 1.0 --sampling-method euler`)
+       * Personajes FG con salida RGBA nativa de Qwen-Image-2.1 + verificación/fallback alfa
+       * Ejecuta `contact_sheet.py` -> `<out-dir>/qwen/_contact_sheets/`
+  3. Fase 2 — `minimax` (`unsloth/MiniMax-H3-Image-GGUF`, Q8_0):
+       * Descarga automática de pesos faltantes vía `model_downloader.py`
+       * Renderiza todos los prompts en `<out-dir>/minimax/` con `sd-cli` optimizado
+         (`--sigmas minimax-h3-image --steps 6 --cfg-scale 1.0 --sampling-method euler --rng cpu`)
+       * Personajes FG aislados en verde croma (#00FF00) + extracción RGBA transparente
+       * Ejecuta `contact_sheet.py` -> `<out-dir>/minimax/_contact_sheets/`
 
 Ejemplos
 --------
-# Lote completo con el preset por defecto (qwen-turbo), 2 workers
-python batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json \
-    --out-dir renders --workers 2
+# Flujo completo por defecto (descarga si falta -> Qwen Q8_0 + contact sheet -> MiniMax Q8_0 + contact sheet)
+python3 guion/render/batch_render.py
 
-# Solo el arco 3, con el modelo MiniMax, sobrescribir lo ya renderizado
-python batch_render.py --sd-cli sd-cli --json prompts.json --arco 3 \
-    --preset minimax --overwrite
+# Ver qué descargaría y qué comandos ejecutaría sin descargar ni renderizar nada
+python3 guion/render/batch_render.py --dry-run
 
-# Ver qué se ejecutaría, sin ejecutar nada
-python batch_render.py --sd-cli sd-cli --json prompts.json --dry-run
+# Solo descargar los pesos Q8_0 (sin renderizar todavía)
+python3 guion/render/batch_render.py --download-only
 
-# Cortar limpio a las 8 horas (se reanuda en la siguiente pasada)
-python batch_render.py --sd-cli sd-cli --json prompts.json --max-runtime 8h
+# Solo personajes FG transparentes con ambos modelos, 1 variante
+python3 guion/render/batch_render.py --only fg --variants 1
 
-Notas
------
-* Solo CPU. Los presets ya llevan `--offload-to-cpu` / `--rng cpu`.
-* Cada imagen se guarda en `--out-dir/<id>/<id>.png`, donde `id` codifica
-  arco, escena, subescena y nombre (p. ej. `a3-e2.1-s1-puente-del-canal`).
-* Junto al PNG se escribe `<id>.json` con el prompt, el comando y los tiempos.
-* Si el PNG ya existe y no hay `--overwrite`, la imagen se salta (reanudable).
+# Solo un modelo y un arco concreto
+python3 guion/render/batch_render.py --models qwen --arco 0 --variants 1
 """
 
 from __future__ import annotations
@@ -47,55 +58,108 @@ import threading
 import time
 from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import contact_sheet  # noqa: E402
+import model_downloader  # noqa: E402
+import transparency  # noqa: E402
+
+
+DEFAULT_SD_CLI = "/home/erickfmm/programas/stable-diffusion.cpp/build/bin/sd-cli"
+DEFAULT_JSON = SCRIPT_DIR / "prompts.json"
+DEFAULT_OUT_DIR = SCRIPT_DIR / "renders"
+DEFAULT_MODELS_DIR = model_downloader.DEFAULT_MODELS_DIR
 
 
 # --------------------------------------------------------------------------- #
-# Presets de modelo
+# Presets optimizados según las model cards oficiales y stable-diffusion.cpp
 # --------------------------------------------------------------------------- #
 
 PRESETS: Dict[str, Dict[str, Any]] = {
-    # Qwen-Image-2.1-Turbo cuantizado (https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized)
-    "qwen-turbo": {
-        "model": "models/qwen-image-2.1-turbo-Q4_K_M.gguf",
-        "llm": "models/qwen3vl_8b_int8_convrot.safetensors",
-        "vae": "models/qwen_image_2.1_vae_bf16.safetensors",
+    # Qwen-Image-2.1-Turbo Quantized (https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized)
+    # Cuantizado de Qwen/Qwen-Image-2.1-Turbo:
+    #   - 8 pasos con schedule oficial `--sigmas qwen-image-2.1-turbo`
+    #   - CFG = 1.0 (sin negative prompt efectivo) · Euler · dimensiones múltiplos de 32
+    #   - Prefix KV cache activo por defecto en sd-cli; soporte nativo RGBA por prompt
+    "qwen": {
+        "folder": "qwen",
         "sigmas": "qwen-image-2.1-turbo",
         "steps": 8,
         "cfg_scale": 1.0,
         "sampling_method": "euler",
         "size_flags": ["--width", "--height"],
-        "seed_args": ["--seed", "{seed}"],
-        "extra": ["--offload-to-cpu"],
-        "negative_prompt_flag": "--negative-prompt",
+        "rng": "cpu",
+        "supports_negative_prompt": False,  # con CFG=1.0 el negative prompt no tiene efecto
+        "native_rgba": True,
         "width": 1024,
         "height": 1024,
+        "dim_multiple": 32,
     },
-    # MiniMax-H3-Image cuantizado (https://huggingface.co/unsloth/MiniMax-H3-Image-GGUF)
+    # MiniMax-H3-Image GGUF (https://huggingface.co/unsloth/MiniMax-H3-Image-GGUF)
+    # Cuantizado de MiniMaxAI/MiniMax-H3-Image:
+    #   - Estricto 6 pasos con `--sigmas minimax-h3-image`
+    #   - Estricto CFG = 1.0 (negative prompt NO soportado) · Euler · `--rng cpu`
+    #   - Dimensiones múltiplos de 32; VAE RGB -> FG con croma verde + alfa RGBA
     "minimax": {
-        "model": "minimax_h3_image_pruned-UD-Q4_K_XL.gguf",
-        "llm": "qwen3vl_32b_minimax_h3-Q4_K_M.gguf",
-        "vae": "diffusion_pytorch_model.safetensors",
+        "folder": "minimax",
         "sigmas": "minimax-h3-image",
         "steps": 6,
         "cfg_scale": 1.0,
         "sampling_method": "euler",
         "size_flags": ["-W", "-H"],
-        "seed_args": ["--rng", "cpu"],
-        "extra": [],
-        "negative_prompt_flag": "--negative-prompt",
+        "rng": "cpu",
+        "supports_negative_prompt": False,
+        "native_rgba": False,
         "width": 1024,
         "height": 1024,
+        "dim_multiple": 32,
     },
 }
 
 
 # --------------------------------------------------------------------------- #
-# Utilidades
+# Utilidades de sistema y formato
 # --------------------------------------------------------------------------- #
 
 _LOCK = threading.Lock()
 _STOP = threading.Event()
+
+
+def detect_physical_cores() -> int:
+    """Detecta núcleos físicos en Linux (ideal para GGML/AVX2 en CPUs con SMT)."""
+    try:
+        pairs = set()
+        phys_id: Optional[str] = None
+        core_id: Optional[str] = None
+        with open("/proc/cpuinfo", "r", encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    if phys_id is not None and core_id is not None:
+                        pairs.add((phys_id, core_id))
+                    phys_id = None
+                    core_id = None
+                elif line.startswith("physical id"):
+                    phys_id = line.split(":", 1)[1].strip()
+                elif line.startswith("core id"):
+                    core_id = line.split(":", 1)[1].strip()
+            if phys_id is not None and core_id is not None:
+                pairs.add((phys_id, core_id))
+        if pairs:
+            return len(pairs)
+    except OSError:
+        pass
+    return max(1, (os.cpu_count() or 4) // 2)
+
+
+def align_up(value: int, multiple: int = 32) -> int:
+    """Alinea dimensiones al múltiplo requerido por Qwen-Image-2.1 y MiniMax-H3-Image."""
+    if multiple <= 1:
+        return value
+    return ((int(value) + multiple - 1) // multiple) * multiple
 
 
 def human_secs(seconds: float) -> str:
@@ -128,7 +192,7 @@ def parse_duration(text: str) -> float:
 
 
 def stable_seed(*parts: Any) -> int:
-    """Semilla reproducible derivada del id (para que cada imagen sea distinta)."""
+    """Semilla reproducible derivada del id y la variante."""
     blob = "|".join(str(p) for p in parts).encode("utf-8")
     return int(hashlib.sha1(blob).hexdigest()[:8], 16) % (2**31 - 1)
 
@@ -140,7 +204,7 @@ def log(msg: str) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Modelo de datos de una imagen
+# Modelo de datos y construcción de trabajos desde todo el esquema de prompts.json
 # --------------------------------------------------------------------------- #
 
 @dataclass
@@ -148,7 +212,12 @@ class RenderJob:
     id: str
     prompt: str
     negative_prompt: str = ""
-    preset: str = "qwen-turbo"
+    model_key: str = "qwen"
+    kind: str = "scene"          # "fg" | "scene"
+    transparent: bool = False
+    is_symbolic: bool = False
+    style_suffix: str = ""
+    char_key: str = ""
     seed: Optional[int] = None
     variant: int = 1
     variants: int = 1
@@ -162,7 +231,7 @@ class RenderJob:
     llm: Optional[str] = None
     vae: Optional[str] = None
     extra_args: List[str] = field(default_factory=list)
-    # Metadatos del guion (solo para la carpeta y el registro)
+    # Metadatos del guion
     arco: Any = None
     capitulo: Any = None
     escena: Any = None
@@ -172,104 +241,270 @@ class RenderJob:
     archivo: str = ""
     notes: str = ""
 
+    def output_folder(self, model_out_dir: Path) -> Path:
+        if self.kind == "fg":
+            sub = self.char_key or (self.id[3:] if self.id.startswith("fg-") else self.id)
+            return model_out_dir / "fg" / sub
+        return model_out_dir / self.id
+
+    def stem(self) -> str:
+        base = self.char_key if (self.kind == "fg" and self.char_key) else self.id
+        return f"{base}-v{self.variant:02d}" if self.variants > 1 else base
+
+
+def _fg_style_for_character(char_key: str, style_cfg: Dict[str, Any]) -> str:
+    """
+    Estilo coherente con el guion pero limpio de menciones a escenarios/fondos
+    (como 'Japanese detention facility' o 'late-medieval European setting') para
+    que el modelo no pinte decorados detrás del sprite transparente.
+    """
+    if char_key == "kazuki_moderno":
+        return (
+            "gritty photorealistic cinematic character art, muted desaturated colours, "
+            "clean studio lighting, highly detailed, no text, no watermark"
+        )
+    return (
+        "dark fantasy oil painting character art, muted desaturated palette with "
+        "selective warm accents, painterly visible brushwork, dramatic chiaroscuro "
+        "lighting on the figure, highly detailed, no text, no watermark, no logo, no signature"
+    )
+
+
+def _normalize_char_description(char_key: str, raw_desc: str, all_chars: Dict[str, str]) -> str:
+    """
+    Si una descripción de variante empieza con referencia relativa ('the same priest's body...'),
+    la ancla brevemente para que el sprite standalone sea autocontenido.
+    """
+    desc = raw_desc.strip()
+    if char_key == "eberardo_poseido" and desc.lower().startswith("the same priest"):
+        return (
+            "Eberardo de Liria, 40, weathered village priest-healer with grey-streaked "
+            "dark brown hair and stubble, " + desc
+        )
+    return desc
+
 
 def build_jobs(data: Dict[str, Any], cli: argparse.Namespace) -> List[RenderJob]:
-    defaults = data.get("defaults", {})
-    presets = dict(PRESETS)
-    presets.update(data.get("presets", {}) or {})
-
-    raw = data.get("images") or data.get("scenes") or data.get("prompts")
-    if not raw:
-        raise SystemExit("El JSON no contiene la lista 'images'.")
+    """
+    Construye la lista completa de trabajos a partir de TODO el esquema de prompts.json:
+      - `characters`: 18 personajes foreground transparentes (`kind='fg'`, `transparent=True`)
+      - `fg_characters` (opcional): lista explícita de foregrounds si existe
+      - `images`: todas las escenas del guion (respetando `transparent`/`layer='fg'` si se indica)
+    """
+    defaults = data.get("defaults", {}) or {}
+    style_cfg = data.get("style", {}) or {}
+    default_variants = int(defaults.get("variants", 1))
+    default_seed = defaults.get("seed")
+    default_w = defaults.get("width", 1024)
+    default_h = defaults.get("height", 1024)
 
     jobs: List[RenderJob] = []
     seen: set = set()
-    for item in raw:
-        jid = item["id"]
-        if jid in seen:
-            raise SystemExit(f"ID duplicado en el JSON: {jid}")
-        seen.add(jid)
 
-        preset_name = item.get("preset", defaults.get("preset", "qwen-turbo"))
-        if preset_name not in presets and preset_name not in PRESETS:
-            raise SystemExit(f"{jid}: preset desconocido {preset_name!r}")
+    # 1) Personajes foreground (`characters`) -> SIEMPRE transparentes
+    if cli.only in ("all", "fg"):
+        characters = data.get("characters", {}) or {}
+        if isinstance(characters, dict):
+            for char_key, raw_desc in characters.items():
+                jid = char_key if char_key.startswith("fg-") else f"fg-{char_key}"
+                if jid in seen:
+                    raise SystemExit(f"ID duplicado en el JSON: {jid}")
+                seen.add(jid)
 
-        params = item.get("params", {}) or {}
-        jobs.append(
-            RenderJob(
-                id=jid,
-                prompt=item["prompt"].strip(),
-                negative_prompt=(
-                    item.get("negative_prompt", "") or params.get("negative_prompt", "")
-                ),
-                preset=preset_name,
-                seed=item.get("seed", params.get("seed", defaults.get("seed"))),
-                variants=int(item.get("variants", params.get(
-                    "variants", defaults.get("variants", 1)))),
-                width=item.get("width", params.get("width")),
-                height=item.get("height", params.get("height")),
-                steps=item.get("steps", params.get("steps")),
-                cfg_scale=item.get("cfg_scale", params.get("cfg_scale")),
-                sampling_method=item.get("sampling_method", params.get("sampling_method")),
-                sigmas=item.get("sigmas", params.get("sigmas")),
-                model=item.get("model", params.get("model")),
-                llm=item.get("llm", params.get("llm")),
-                vae=item.get("vae", params.get("vae")),
-                extra_args=list(item.get("extra_args", []) or params.get("extra_args", []) or []),
-                arco=item.get("arco"),
-                capitulo=item.get("capitulo"),
-                escena=item.get("escena"),
-                subescena=item.get("subescena"),
-                nombre=item.get("nombre", ""),
-                titulo=item.get("titulo", ""),
-                archivo=item.get("archivo", ""),
-                notes=item.get("notes", ""),
+                desc = _normalize_char_description(char_key, str(raw_desc), characters)
+                is_sym = char_key.endswith("_simbolo") or "only as an absence" in desc.lower()
+                jobs.append(
+                    RenderJob(
+                        id=jid,
+                        prompt=desc,
+                        kind="fg",
+                        transparent=True,
+                        is_symbolic=is_sym,
+                        style_suffix=_fg_style_for_character(char_key, style_cfg),
+                        char_key=char_key,
+                        seed=default_seed,
+                        variants=default_variants,
+                        width=cli.fg_width or default_w,
+                        height=cli.fg_height or default_h,
+                        arco="fg",
+                        nombre=char_key,
+                        titulo=f"FG · {char_key}",
+                        archivo=str(data.get("guion", "")),
+                        notes="Personaje foreground transparente (prompts.json -> characters)",
+                    )
+                )
+
+        # Lista opcional `fg_characters` por si se amplía el esquema en el futuro
+        for item in data.get("fg_characters", []) or []:
+            raw_id = item["id"]
+            char_key = raw_id[3:] if raw_id.startswith("fg-") else raw_id
+            jid = raw_id if raw_id.startswith("fg-") else f"fg-{raw_id}"
+            if jid in seen:
+                raise SystemExit(f"ID duplicado en el JSON: {jid}")
+            seen.add(jid)
+            params = item.get("params", {}) or {}
+            jobs.append(
+                RenderJob(
+                    id=jid,
+                    prompt=item["prompt"].strip(),
+                    negative_prompt=item.get("negative_prompt", "") or params.get("negative_prompt", ""),
+                    kind="fg",
+                    transparent=True,
+                    is_symbolic=bool(item.get("is_symbolic", False)),
+                    style_suffix=item.get("style_suffix", _fg_style_for_character(char_key, style_cfg)),
+                    char_key=char_key,
+                    seed=item.get("seed", params.get("seed", default_seed)),
+                    variants=int(item.get("variants", params.get("variants", default_variants))),
+                    width=item.get("width", params.get("width", cli.fg_width or default_w)),
+                    height=item.get("height", params.get("height", cli.fg_height or default_h)),
+                    steps=item.get("steps", params.get("steps")),
+                    cfg_scale=item.get("cfg_scale", params.get("cfg_scale")),
+                    sampling_method=item.get("sampling_method", params.get("sampling_method")),
+                    sigmas=item.get("sigmas", params.get("sigmas")),
+                    extra_args=list(item.get("extra_args", []) or params.get("extra_args", []) or []),
+                    arco=item.get("arco", "fg"),
+                    nombre=item.get("nombre", char_key),
+                    titulo=item.get("titulo", f"FG · {char_key}"),
+                    archivo=item.get("archivo", ""),
+                    notes=item.get("notes", ""),
+                )
             )
-        )
+
+    # 2) Escenas (`images`)
+    if cli.only in ("all", "scenes"):
+        raw = data.get("images") or data.get("scenes") or data.get("prompts") or []
+        for item in raw:
+            jid = item["id"]
+            if jid in seen:
+                raise SystemExit(f"ID duplicado en el JSON: {jid}")
+            seen.add(jid)
+
+            params = item.get("params", {}) or {}
+            is_fg = bool(
+                item.get("transparent", False)
+                or str(item.get("layer", "")).lower() in ("fg", "foreground", "character", "char")
+                or str(item.get("kind", "")).lower() in ("fg", "foreground", "character")
+            )
+            jobs.append(
+                RenderJob(
+                    id=jid,
+                    prompt=item["prompt"].strip(),
+                    negative_prompt=(
+                        item.get("negative_prompt", "") or params.get("negative_prompt", "")
+                    ),
+                    kind="fg" if is_fg else "scene",
+                    transparent=is_fg,
+                    seed=item.get("seed", params.get("seed", default_seed)),
+                    variants=int(item.get("variants", params.get("variants", default_variants))),
+                    width=item.get("width", params.get("width", default_w)),
+                    height=item.get("height", params.get("height", default_h)),
+                    steps=item.get("steps", params.get("steps")),
+                    cfg_scale=item.get("cfg_scale", params.get("cfg_scale")),
+                    sampling_method=item.get("sampling_method", params.get("sampling_method")),
+                    sigmas=item.get("sigmas", params.get("sigmas")),
+                    model=item.get("model", params.get("model")),
+                    llm=item.get("llm", params.get("llm")),
+                    vae=item.get("vae", params.get("vae")),
+                    extra_args=list(item.get("extra_args", []) or params.get("extra_args", []) or []),
+                    arco=item.get("arco", "fg" if is_fg else None),
+                    capitulo=item.get("capitulo"),
+                    escena=item.get("escena"),
+                    subescena=item.get("subescena"),
+                    nombre=item.get("nombre", ""),
+                    titulo=item.get("titulo", ""),
+                    archivo=item.get("archivo", ""),
+                    notes=item.get("notes", ""),
+                )
+            )
+
+    if not jobs:
+        raise SystemExit("No se encontraron prompts para renderizar en el JSON.")
     return jobs
 
 
 # --------------------------------------------------------------------------- #
-# Construcción del comando
+# Resolución de parámetros y construcción del comando `sd-cli`
 # --------------------------------------------------------------------------- #
 
-def resolve(job: RenderJob, cli: argparse.Namespace, presets: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
-    cfg = dict(PRESETS.get(job.preset, {}))
-    cfg.update(presets.get(job.preset, {}) or {})
+def resolve_runtime_params(
+    job: RenderJob,
+    cli: argparse.Namespace,
+    model_key: str,
+    model_paths: Dict[str, Path],
+    json_presets: Dict[str, Dict[str, Any]],
+) -> Dict[str, Any]:
+    cfg = dict(PRESETS[model_key])
+    # Permitir overrides por preset desde prompts.json si existen
+    for alias in (model_key, "qwen-turbo" if model_key == "qwen" else model_key):
+        if alias in json_presets:
+            for k, v in (json_presets[alias] or {}).items():
+                # No dejar que rutas viejas Q4 del JSON pisen el modelo Q8 gestionado
+                if k not in ("model", "llm", "vae"):
+                    cfg[k] = v
 
     def pick(job_val, cli_val, key, default):
-        if job_val is not None:
-            return job_val
         if cli_val is not None:
             return cli_val
+        if job_val is not None:
+            return job_val
         return cfg.get(key, default)
 
+    mult = int(cfg.get("dim_multiple", 32))
+    raw_w = int(pick(job.width, cli.width, "width", 1024))
+    raw_h = int(pick(job.height, cli.height, "height", 1024))
+
+    model_file = cli.model if cli.model is not None else (job.model or str(model_paths["model"]))
+    llm_file = cli.llm if cli.llm is not None else (job.llm or str(model_paths["llm"]))
+    vae_file = cli.vae if cli.vae is not None else (job.vae or str(model_paths["vae"]))
+
     return {
-        "model": pick(job.model, cli.model, "model", None),
-        "llm": pick(job.llm, cli.llm, "llm", None),
-        "vae": pick(job.vae, cli.vae, "vae", None),
+        "model": model_file,
+        "llm": llm_file,
+        "vae": vae_file,
         "sigmas": pick(job.sigmas, cli.sigmas, "sigmas", None),
-        "steps": pick(job.steps, cli.steps, "steps", None),
-        "cfg_scale": pick(job.cfg_scale, cli.cfg_scale, "cfg_scale", None),
-        "sampling_method": pick(job.sampling_method, cli.sampling_method,
-                                "sampling_method", "euler"),
-        "width": pick(job.width, cli.width, "width", 1024),
-        "height": pick(job.height, cli.height, "height", 1024),
-        "size_flags": cfg.get("size_flags", ["--width", "--height"]),
-        "seed_args": cfg.get("seed_args", ["--seed", "{seed}"]),
-        "extra": list(cfg.get("extra", []) or []),
-        "negative_prompt_flag": cfg.get("negative_prompt_flag", "--negative-prompt"),
+        "steps": int(pick(job.steps, cli.steps, "steps", 8)),
+        "cfg_scale": float(pick(job.cfg_scale, cli.cfg_scale, "cfg_scale", 1.0)),
+        "sampling_method": pick(job.sampling_method, cli.sampling_method, "sampling_method", "euler"),
+        "width": align_up(raw_w, mult),
+        "height": align_up(raw_h, mult),
+        "size_flags": cfg["size_flags"],
+        "rng": cfg.get("rng", "cpu"),
+        "supports_negative_prompt": bool(cfg.get("supports_negative_prompt", False)),
+        "native_rgba": bool(cfg.get("native_rgba", False)),
     }
 
 
-def build_command(job: RenderJob, cli: argparse.Namespace,
-                  presets: Dict[str, Dict[str, Any]], out_png: Path) -> List[str]:
-    r = resolve(job, cli, presets)
-    if not r["model"]:
-        raise SystemExit(f"{job.id}: falta el modelo de difusión (preset {job.preset!r}).")
+def effective_prompt(job: RenderJob, model_key: str) -> str:
+    if job.transparent:
+        return transparency.wrap_fg_prompt(
+            job.prompt,
+            model_key,
+            style_suffix=job.style_suffix,
+            is_symbolic=job.is_symbolic,
+        )
+    return job.prompt
 
-    seed = (job.seed + job.variant - 1) if job.seed is not None \
+
+def build_command(
+    job: RenderJob,
+    cli: argparse.Namespace,
+    model_key: str,
+    model_paths: Dict[str, Path],
+    json_presets: Dict[str, Dict[str, Any]],
+    out_png: Path,
+    threads: int,
+) -> Tuple[List[str], str, int]:
+    r = resolve_runtime_params(job, cli, model_key, model_paths, json_presets)
+    if not r["model"]:
+        raise SystemExit(f"{job.id}: falta el modelo de difusión ({model_key}).")
+
+    seed = (
+        (job.seed + job.variant - 1)
+        if job.seed is not None
         else stable_seed(job.id, job.variant)
+    )
+    prompt_text = effective_prompt(job, model_key)
+
     cmd: List[str] = [cli.sd_cli]
     cmd += ["--diffusion-model", str(r["model"])]
     if r["llm"]:
@@ -278,49 +513,102 @@ def build_command(job: RenderJob, cli: argparse.Namespace,
         cmd += ["--vae", str(r["vae"])]
     if r["sigmas"]:
         cmd += ["--sigmas", str(r["sigmas"])]
-    if r["steps"] is not None:
-        cmd += ["--steps", str(r["steps"])]
-    if r["cfg_scale"] is not None:
-        cmd += ["--cfg-scale", str(r["cfg_scale"])]
-    if r["sampling_method"]:
-        cmd += ["--sampling-method", str(r["sampling_method"])]
+    cmd += ["--steps", str(r["steps"])]
+    cmd += ["--cfg-scale", str(r["cfg_scale"])]
+    cmd += ["--sampling-method", str(r["sampling_method"])]
+
     sf = r["size_flags"]
     cmd += [sf[0], str(r["width"]), sf[1], str(r["height"])]
-    cmd += [a.replace("{seed}", str(seed)) for a in r["seed_args"]]
-    cmd += r["extra"]
-    if job.negative_prompt and r["negative_prompt_flag"]:
-        cmd += [r["negative_prompt_flag"], job.negative_prompt]
+    cmd += ["--rng", str(r["rng"]), "--seed", str(seed)]
+
+    if threads > 0:
+        cmd += ["-t", str(threads)]
+    if cli.backend and cli.backend != "auto":
+        cmd += ["--backend", cli.backend]
+    if cli.params_backend:
+        cmd += ["--params-backend", cli.params_backend]
+    if cli.offload_to_cpu:
+        cmd += ["--offload-to-cpu"]
+    if cli.flash_attn:
+        cmd += ["--flash-attn", cli.flash_attn]
+    if not cli.no_mmap:
+        cmd += ["--mmap"]
+    if cli.vae_tiling:
+        cmd += ["--vae-tiling"]
+    if model_key == "qwen" and cli.qwen_prefix_cache_type:
+        cmd += ["--model-args", f"qwen_image_2_1_prefix_cache_type={cli.qwen_prefix_cache_type}"]
+
+    # Solo pasar negative prompt si el modelo lo soporta y CFG > 1.0
+    if job.negative_prompt and r["supports_negative_prompt"] and r["cfg_scale"] > 1.0:
+        cmd += ["--negative-prompt", job.negative_prompt]
+
     if cli.extra_args:
         cmd += shlex.split(cli.extra_args)
     cmd += job.extra_args
-    cmd += ["-p", job.prompt, "-o", str(out_png)]
-    return cmd
+    cmd += ["-p", prompt_text, "-o", str(out_png)]
+    return cmd, prompt_text, seed
 
 
 # --------------------------------------------------------------------------- #
-# Ejecución
+# Ejecución de un trabajo individual
 # --------------------------------------------------------------------------- #
 
-def run_job(job: RenderJob, cli: argparse.Namespace,
-            presets: Dict[str, Dict[str, Any]], out_dir: Path) -> Dict[str, Any]:
-    folder = out_dir / job.id
-    folder.mkdir(parents=True, exist_ok=True)
-    # Con una sola variante se conserva el nombre simple <id>.png;
-    # con varias, cada variante es <id>-vNN.png dentro de la misma carpeta <id>/.
-    stem = f"{job.id}-v{job.variant:02d}" if job.variants > 1 else job.id
+def run_job(
+    job: RenderJob,
+    cli: argparse.Namespace,
+    model_key: str,
+    model_paths: Dict[str, Path],
+    json_presets: Dict[str, Dict[str, Any]],
+    model_out_dir: Path,
+    threads: int,
+) -> Dict[str, Any]:
+    folder = job.output_folder(model_out_dir)
+    stem = job.stem()
     out_png = folder / f"{stem}.png"
     out_meta = folder / f"{stem}.json"
     tmp_png = folder / f"{stem}.tmp.png"
 
+    # Reanudable: si ya existe, verificar transparencia si es personaje FG
     if out_png.exists() and out_png.stat().st_size > 0 and not cli.overwrite:
-        return {"id": job.id, "status": "skipped", "path": str(out_png)}
+        if job.transparent and not cli.dry_run:
+            alpha_info = transparency.ensure_transparent_png(
+                out_png,
+                model_key,
+                backend=cli.alpha_backend,
+                keep_raw=cli.keep_raw_fg,
+            )
+            return {
+                "id": job.id,
+                "model": model_key,
+                "kind": job.kind,
+                "variant": job.variant,
+                "variants": job.variants,
+                "status": "skipped",
+                "path": str(out_png),
+                "alpha": alpha_info,
+            }
+        return {
+            "id": job.id,
+            "model": model_key,
+            "kind": job.kind,
+            "variant": job.variant,
+            "variants": job.variants,
+            "status": "skipped",
+            "path": str(out_png),
+        }
 
-    cmd = build_command(job, cli, presets, tmp_png)
+    cmd, prompt_text, seed = build_command(
+        job, cli, model_key, model_paths, json_presets, tmp_png, threads
+    )
     started = time.time()
     result: Dict[str, Any] = {
         "id": job.id,
+        "model": model_key,
+        "kind": job.kind,
+        "transparent": job.transparent,
         "variant": job.variant,
         "variants": job.variants,
+        "seed": seed,
         "arco": job.arco,
         "capitulo": job.capitulo,
         "escena": job.escena,
@@ -328,8 +616,8 @@ def run_job(job: RenderJob, cli: argparse.Namespace,
         "nombre": job.nombre,
         "titulo": job.titulo,
         "archivo": job.archivo,
-        "preset": job.preset,
-        "prompt": job.prompt,
+        "prompt": prompt_text,
+        "raw_prompt": job.prompt,
         "negative_prompt": job.negative_prompt,
         "command": " ".join(shlex.quote(c) for c in cmd),
         "output": str(out_png),
@@ -339,6 +627,7 @@ def run_job(job: RenderJob, cli: argparse.Namespace,
         result["status"] = "dry-run"
         return result
 
+    folder.mkdir(parents=True, exist_ok=True)
     attempts = max(1, cli.retry + 1)
     for attempt in range(1, attempts + 1):
         if _STOP.is_set():
@@ -356,11 +645,11 @@ def run_job(job: RenderJob, cli: argparse.Namespace,
             )
         except subprocess.TimeoutExpired:
             result["last_error"] = f"timeout a los {cli.timeout}s (intento {attempt}/{attempts})"
-            log(f"TIMEOUT {stem} (intento {attempt})")
+            log(f"TIMEOUT [{model_key}] {stem} (intento {attempt})")
             continue
         except OSError as exc:
             result["last_error"] = f"{exc} (intento {attempt}/{attempts})"
-            log(f"ERROR   {stem}: {exc}")
+            log(f"ERROR   [{model_key}] {stem}: {exc}")
             continue
 
         result["returncode"] = proc.returncode
@@ -370,17 +659,38 @@ def run_job(job: RenderJob, cli: argparse.Namespace,
 
         if proc.returncode == 0 and tmp_png.exists() and tmp_png.stat().st_size > 0:
             tmp_png.replace(out_png)
+            if job.transparent:
+                try:
+                    alpha_info = transparency.ensure_transparent_png(
+                        out_png,
+                        model_key,
+                        backend=cli.alpha_backend,
+                        keep_raw=cli.keep_raw_fg,
+                    )
+                    result["alpha"] = alpha_info
+                except Exception as exc:
+                    result["last_error"] = f"error transparencia RGBA: {exc}"
+                    log(f"FALLA   [{model_key}] {stem}: {result['last_error']}")
+                    continue
+
             result["status"] = "ok"
             result["seconds"] = round(time.time() - started, 2)
             result["bytes"] = out_png.stat().st_size
             out_meta.write_text(json.dumps(result, indent=2, ensure_ascii=False), "utf-8")
-            log(f"OK      {stem}  ({human_secs(result['seconds'])})")
+            alpha_tag = ""
+            if job.transparent and "alpha" in result:
+                am = result["alpha"].get("alpha_method", "?")
+                tr = result["alpha"].get("transparent_ratio", 0.0) * 100
+                alpha_tag = f"  [RGBA {am} {tr:.0f}% trans]"
+            log(f"OK      [{model_key}] {stem}  ({human_secs(result['seconds'])}){alpha_tag}")
             return result
 
         tail = (proc.stderr or proc.stdout or "").strip().splitlines()
-        result["last_error"] = (tail[-1] if tail else f"código {proc.returncode}") + \
-            f" (intento {attempt}/{attempts})"
-        log(f"FALLA   {stem}: {result['last_error']}")
+        result["last_error"] = (
+            (tail[-1] if tail else f"código {proc.returncode}")
+            + f" (intento {attempt}/{attempts})"
+        )
+        log(f"FALLA   [{model_key}] {stem}: {result['last_error']}")
 
     if tmp_png.exists():
         tmp_png.unlink()
@@ -391,43 +701,315 @@ def run_job(job: RenderJob, cli: argparse.Namespace,
 
 
 # --------------------------------------------------------------------------- #
-# Principal
+# Contact sheet automático por modelo
+# --------------------------------------------------------------------------- #
+
+def run_contact_sheet_for_model(
+    model_key: str,
+    model_out_dir: Path,
+    cli: argparse.Namespace,
+) -> int:
+    cs_out = model_out_dir / "_contact_sheets"
+    cs_argv: List[str] = [
+        "--renders", str(model_out_dir),
+        "--json", str(cli.json_path),
+        "--out-dir", str(cs_out),
+        "--title-prefix", f"Ceniza y Corona [{model_key}]",
+        "--only", cli.only,
+        "--missing", cli.contact_sheet_missing,
+    ]
+    if cli.variants is not None:
+        cs_argv += ["--variants", str(cli.variants)]
+    if cli.ids:
+        cs_argv += ["--ids", *cli.ids]
+    if cli.arco:
+        cs_argv += ["--arco", *[str(a) for a in cli.arco]]
+
+    if cli.dry_run:
+        log(f"[{model_key}] DRY-RUN contact_sheet.py {' '.join(shlex.quote(a) for a in cs_argv)}")
+        return 0
+
+    log(f"[{model_key}] Generando contact sheets en {cs_out}/ ...")
+    rc = contact_sheet.main(cs_argv)
+    if rc != 0:
+        log(f"[{model_key}] AVISO: contact_sheet.py terminó con código {rc}")
+    return rc
+
+
+# --------------------------------------------------------------------------- #
+# Fase completa de un modelo
+# --------------------------------------------------------------------------- #
+
+def run_model_phase(
+    model_key: str,
+    base_jobs: List[RenderJob],
+    cli: argparse.Namespace,
+    json_presets: Dict[str, Dict[str, Any]],
+    out_root: Path,
+    models_dir: Path,
+    threads: int,
+    deadline: Optional[float],
+) -> Tuple[int, Dict[str, Any]]:
+    quant = cli.qwen_quant if model_key == "qwen" else cli.minimax_quant
+    llm_var = cli.qwen_llm if model_key == "qwen" else cli.minimax_llm
+    vae_var = "bf16" if model_key == "qwen" else cli.minimax_vae
+
+    log("=" * 72)
+    log(
+        f"FASE MODELO: {model_key.upper()}  "
+        f"(quant={quant}, llm={llm_var}, vae={vae_var}, threads={threads}, workers={cli.workers})"
+    )
+    log("=" * 72)
+
+    # 1. Servicio de descarga / resolución de rutas locales
+    model_paths = model_downloader.ensure_model_files(
+        model_key,
+        models_dir=models_dir,
+        quant=quant,
+        llm_variant=llm_var,
+        vae_variant=vae_var,
+        download=(not cli.skip_download and not cli.dry_run),
+        verify_sha256=cli.verify_sha256,
+        dry_run=cli.dry_run,
+        hf_token=cli.hf_token,
+    )
+
+    if cli.download_only:
+        return 0, {"model": model_key, "status": "downloaded"}
+
+    # Validar que el binario sd-cli exista (salvo en dry-run)
+    if not cli.dry_run and not Path(cli.sd_cli).exists():
+        raise SystemExit(
+            f"No se encuentra el binario sd-cli en: {cli.sd_cli}\n"
+            "Compílalo o indica la ruta correcta con --sd-cli."
+        )
+
+    model_out_dir = out_root / PRESETS[model_key]["folder"]
+    if not cli.dry_run:
+        model_out_dir.mkdir(parents=True, exist_ok=True)
+
+    jobs = [replace(j, model_key=model_key) for j in base_jobs]
+    n_fg = len({j.id for j in jobs if j.transparent})
+    n_scenes = len({j.id for j in jobs if not j.transparent})
+    log(
+        f"[{model_key}] {len(jobs)} imágenes ({n_fg} personajes FG transparentes + "
+        f"{n_scenes} escenas) · salida en {model_out_dir}/"
+    )
+
+    if cli.dry_run:
+        sample_fg = next((j for j in jobs if j.transparent), None)
+        sample_sc = next((j for j in jobs if not j.transparent), None)
+        for label, sample in (("FG transparente", sample_fg), ("Escena", sample_sc)):
+            if sample is not None:
+                res = run_job(sample, cli, model_key, model_paths, json_presets, model_out_dir, threads)
+                log(f"[{model_key}] Ejemplo comando ({label} · {sample.id}):\n  {res['command']}")
+        if not cli.no_contact_sheet:
+            run_contact_sheet_for_model(model_key, model_out_dir, cli)
+        return 0, {
+            "model": model_key,
+            "total": len(jobs),
+            "fg_prompts": n_fg,
+            "scene_prompts": n_scenes,
+            "counts": {"dry-run": len(jobs)},
+            "out_dir": str(model_out_dir),
+        }
+
+    started = time.time()
+    results: List[Dict[str, Any]] = []
+    counts = {"ok": 0, "skipped": 0, "failed": 0, "cancelled": 0, "dry-run": 0}
+    log_path = (
+        Path(cli.log_file)
+        if cli.log_file
+        else model_out_dir / "batch_render.log.jsonl"
+    )
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with log_path.open("a", encoding="utf-8") as logf:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=cli.workers) as pool:
+            futures = {
+                pool.submit(
+                    run_job, j, cli, model_key, model_paths, json_presets, model_out_dir, threads
+                ): j
+                for j in jobs
+            }
+            for fut in concurrent.futures.as_completed(futures):
+                if deadline and time.time() > deadline:
+                    log("Tiempo máximo (--max-runtime) alcanzado: cancelando lo pendiente.")
+                    _STOP.set()
+                try:
+                    res = fut.result()
+                except Exception as exc:  # pragma: no cover
+                    j = futures[fut]
+                    res = {"id": j.id, "model": model_key, "status": "failed", "last_error": repr(exc)}
+                results.append(res)
+                counts[res["status"]] = counts.get(res["status"], 0) + 1
+                logf.write(json.dumps(res, ensure_ascii=False) + "\n")
+                logf.flush()
+                done = sum(counts.values())
+                log(
+                    f"[{model_key} {done}/{len(jobs)}] {res['status']:<8} {res['id']}"
+                    + (f" v{res['variant']:02d}" if res.get("variants", 1) > 1 else "")
+                )
+
+    elapsed = time.time() - started
+    summary = {
+        "model": model_key,
+        "quant": quant,
+        "llm": llm_var,
+        "vae": vae_var,
+        "total": len(jobs),
+        "fg_prompts": n_fg,
+        "scene_prompts": n_scenes,
+        "counts": counts,
+        "elapsed": human_secs(elapsed),
+        "out_dir": str(model_out_dir),
+        "log_file": str(log_path),
+        "finished_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+    }
+    (model_out_dir / "_summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False), "utf-8"
+    )
+    log(f"[{model_key}] Terminado en {human_secs(elapsed)} · {counts}")
+
+    # 2. Contact sheet automático al terminar todas las imágenes de este modelo
+    if not cli.no_contact_sheet:
+        run_contact_sheet_for_model(model_key, model_out_dir, cli)
+
+    failed = [r for r in results if r["status"] == "failed"]
+    if failed:
+        log(f"[{model_key}] {len(failed)} fallidas (ver {log_path}). Relanza el comando para reintentar.")
+    return (1 if failed else 0), summary
+
+
+# --------------------------------------------------------------------------- #
+# CLI principal
 # --------------------------------------------------------------------------- #
 
 def duration_type(text: str) -> float:
     return parse_duration(text)
 
 
-def main(argv: Optional[List[str]] = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        description="Renderiza por lotes los prompts de Ceniza y Corona con sd-cli (solo CPU).",
+        description=(
+            "Renderiza por lotes todos los prompts (personajes FG transparentes + escenas) "
+            "de Ceniza y Corona con sd-cli, primero con Qwen-Image-2.1-Turbo (Q8_0) "
+            "y después con MiniMax-H3-Image (Q8_0), generando contact sheets al terminar cada modelo."
+        ),
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    p.add_argument("--sd-cli", required=True, help="ruta al binario sd-cli")
-    p.add_argument("--json", required=True, dest="json_path", help="ruta al JSON de prompts")
-    p.add_argument("--out-dir", default="renders", help="carpeta base de salida")
-    p.add_argument("--workers", type=int, default=2,
-                   help="procesos sd-cli en paralelo (CPU: 1-2 recomendado)")
 
-    # Preset y selección
-    p.add_argument("--preset", default=None, choices=sorted(set(PRESETS)),
-                   help="preset de modelo (por defecto, el del JSON)")
-    p.add_argument("--ids", nargs="*", default=None, help="solo estos ids")
+    # Rutas por defecto listas para ejecutar `python3 batch_render.py` sin argumentos
+    p.add_argument("--sd-cli", default=DEFAULT_SD_CLI, help="ruta al binario sd-cli")
+    p.add_argument("--json", default=str(DEFAULT_JSON), dest="json_path",
+                   help="ruta al JSON de prompts")
+    p.add_argument("--out-dir", default=str(DEFAULT_OUT_DIR),
+                   help="carpeta base donde se crean qwen/ y minimax/")
+    p.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR),
+                   help="carpeta donde el servicio descarga/lee los pesos")
+
+    # Selección de modelos (por defecto: primero qwen, luego minimax)
+    p.add_argument(
+        "--models",
+        nargs="+",
+        default=["qwen", "minimax"],
+        choices=["qwen", "minimax"],
+        help="orden de modelos a ejecutar",
+    )
+    p.add_argument(
+        "--preset",
+        default=None,
+        choices=["qwen", "qwen-turbo", "minimax"],
+        help="atajo compatible hacia atrás para ejecutar solo un modelo",
+    )
+
+    # Cuantizaciones y servicio de descarga (Q8_0 por defecto para máxima calidad)
+    p.add_argument(
+        "--qwen-quant",
+        default=model_downloader.DEFAULT_QUANTS["qwen"],
+        choices=list(model_downloader.QWEN_DIFFUSION_SPECS.keys()),
+        help="cuantización del DiT Qwen-Image-2.1-Turbo",
+    )
+    p.add_argument(
+        "--qwen-llm",
+        default=model_downloader.DEFAULT_LLM_VARIANTS["qwen"],
+        choices=list(model_downloader.QWEN_LLM_SPECS.keys()),
+        help="text encoder Qwen3-VL-8B",
+    )
+    p.add_argument(
+        "--minimax-quant",
+        default=model_downloader.DEFAULT_QUANTS["minimax"],
+        choices=list(model_downloader.MINIMAX_DIFFUSION_SPECS.keys()),
+        help="cuantización del DiT MiniMax-H3-Image",
+    )
+    p.add_argument(
+        "--minimax-llm",
+        default=model_downloader.DEFAULT_LLM_VARIANTS["minimax"],
+        choices=list(model_downloader.MINIMAX_LLM_SPECS.keys()),
+        help="text encoder Qwen3-VL-32B de MiniMax-H3",
+    )
+    p.add_argument(
+        "--minimax-vae",
+        default=model_downloader.DEFAULT_VAE_VARIANTS["minimax"],
+        choices=list(model_downloader.MINIMAX_VAE_SPECS.keys()),
+        help="VAE de MiniMax-H3-Image",
+    )
+    p.add_argument("--download-only", action="store_true",
+                   help="solo descarga los modelos seleccionados y termina")
+    p.add_argument("--skip-download", action="store_true",
+                   help="no intenta descargar pesos faltantes (modo offline)")
+    p.add_argument("--verify-sha256", action="store_true",
+                   help="verifica SHA-256 al descargar los pesos")
+    p.add_argument("--hf-token", default=None,
+                   help="token opcional de Hugging Face (o env HF_TOKEN)")
+
+    # Selección de prompts del esquema JSON
+    p.add_argument("--only", choices=["all", "fg", "scenes"], default="all",
+                   help="qué partes del esquema renderizar (fg=personajes transparentes, scenes=escenas)")
+    p.add_argument("--ids", nargs="*", default=None, help="solo estos ids (ej. fg-eberardo a0-e1.1-s1-celda-numero-4)")
     p.add_argument("--arco", nargs="*", default=None,
-                   help="solo estos arcos (0..5, 6, 6b, 6c, 7)")
-    p.add_argument("--limit", type=int, default=None, help="máximo de imágenes")
-
-    # Variantes (varias semillas por prompt, para escanear antes de un lote largo)
+                   help="solo estos arcos (fg, 0..5, 6, 6b, 6c, 7)")
+    p.add_argument("--limit", type=int, default=None, help="máximo de imágenes por modelo")
     p.add_argument("--variants", type=int, default=None,
                    help="semillas por prompt (sobrescribe el JSON; 1 = sin variantes)")
     p.add_argument("--variant-index", type=int, default=None,
-                   help="renderizar solo esta variante (1..N), para repartir el trabajo")
+                   help="renderizar solo esta variante (1..N)")
 
-    # Parámetros opcionales (sobrescriben preset y JSON)
-    p.add_argument("--model", default=None, help="GGUF de difusión")
-    p.add_argument("--llm", default=None, help="modelo de lenguaje (rewriter); vacío para omitir")
-    p.add_argument("--vae", default=None, help="VAE")
-    p.add_argument("--sigmas", default=None, help="tabla de sigmas")
+    # Transparencia FG
+    p.add_argument("--fg-width", type=int, default=None,
+                   help="ancho específico para personajes FG (múltiplo de 32; default: width del JSON)")
+    p.add_argument("--fg-height", type=int, default=None,
+                   help="alto específico para personajes FG (múltiplo de 32; default: height del JSON)")
+    p.add_argument("--alpha-backend", choices=["auto", "rembg", "chromakey"], default="auto",
+                   help="motor de extracción alfa cuando el modelo no produce RGBA nativo")
+    p.add_argument("--keep-raw-fg", action="store_true",
+                   help="conservar copia .raw.png antes de extraer fondo en FG")
+
+    # Optimización CPU / sd-cli
+    p.add_argument("--workers", type=int, default=1,
+                   help="procesos sd-cli en paralelo (1 recomendado en CPU para MiniMax Q8_0)")
+    p.add_argument("--threads", type=int, default=None,
+                   help="hilos CPU por proceso sd-cli (default: núcleos físicos / workers)")
+    p.add_argument("--backend", default="auto",
+                   help="backend de ejecución de sd-cli (p. ej. auto, cpu, cuda0)")
+    p.add_argument("--params-backend", default=None,
+                   help="colocación de pesos de sd-cli (p. ej. te=disk para poca RAM)")
+    p.add_argument("--offload-to-cpu", action="store_true",
+                   help="añadir --offload-to-cpu (útil en sistemas con GPU de poca VRAM)")
+    p.add_argument("--flash-attn", default="auto",
+                   help="modo --flash-attn de sd-cli (auto activa FA en CPU sin probe)")
+    p.add_argument("--no-mmap", action="store_true",
+                   help="desactivar --mmap en sd-cli")
+    p.add_argument("--vae-tiling", action="store_true",
+                   help="activar --vae-tiling (útil para resoluciones > 2048px o poca memoria)")
+    p.add_argument("--qwen-prefix-cache-type", default=None,
+                   help="override opcional para qwen_image_2_1_prefix_cache_type (ej. q8_0, f16, f32)")
+
+    # Overrides manuales de muestreo / pesos
+    p.add_argument("--model", default=None, help="ruta manual a diffusion-model")
+    p.add_argument("--llm", default=None, help="ruta manual a llm; vacío para omitir")
+    p.add_argument("--vae", default=None, help="ruta manual a vae")
+    p.add_argument("--sigmas", default=None, help="override de tabla de sigmas")
     p.add_argument("--steps", type=int, default=None)
     p.add_argument("--cfg-scale", type=float, default=None)
     p.add_argument("--sampling-method", default=None)
@@ -436,76 +1018,96 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--seed", type=int, default=None, help="semilla fija para todas las imágenes")
     p.add_argument("--extra-args", default="", help="argumentos extra para sd-cli")
 
+    # Contact sheet automático
+    p.add_argument("--no-contact-sheet", action="store_true",
+                   help="no ejecutar contact_sheet.py tras terminar cada modelo")
+    p.add_argument("--contact-sheet-missing", choices=["placeholder", "skip"], default="placeholder",
+                   help="modo --missing al invocar contact_sheet.py")
+
     # Comportamiento del lote
-    p.add_argument("--timeout", type=int, default=1800, help="timeout por imagen (s)")
+    p.add_argument("--timeout", type=int, default=3600, help="timeout por imagen (s)")
     p.add_argument("--retry", type=int, default=1, help="reintentos por imagen")
     p.add_argument("--overwrite", action="store_true", help="volver a renderizar lo existente")
-    p.add_argument("--dry-run", action="store_true", help="imprimir comandos sin ejecutar")
-    p.add_argument("--verbose", action="store_true", help="guardar stdout/stderr de sd-cli")
+    p.add_argument("--dry-run", action="store_true",
+                   help="mostrar plan de descarga, comandos y contact sheet sin ejecutar nada")
+    p.add_argument("--verbose", action="store_true", help="guardar stdout/stderr de sd-cli en el .json")
     p.add_argument("--shuffle", action="store_true", help="orden aleatorio del lote")
     p.add_argument("--max-runtime", type=duration_type, default=None,
-                   help="detenerse limpiamente tras este tiempo (ej.: 8h, 2d)")
-    p.add_argument("--log-file", default="batch_render.log.jsonl", help="registro JSONL")
+                   help="detenerse limpiamente tras este tiempo total (ej.: 8h, 2d)")
+    p.add_argument("--log-file", default=None,
+                   help="ruta JSONL global (default: <out-dir>/<modelo>/batch_render.log.jsonl)")
 
+    return p
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    p = build_parser()
     cli = p.parse_args(argv)
 
-    if cli.llm == "":
-        cli.llm = ""  # se omite el flag --llm
-
-    data = json.loads(Path(cli.json_path).read_text("utf-8"))
-    presets = dict(PRESETS)
-    presets.update(data.get("presets", {}) or {})
+    # Resolver orden de modelos (preservando orden y sin duplicados)
     if cli.preset:
-        data.setdefault("defaults", {})["preset"] = cli.preset
+        model_order = [model_downloader.normalize_model_key(cli.preset)]
+    else:
+        model_order = []
+        for m in cli.models:
+            mk = model_downloader.normalize_model_key(m)
+            if mk not in model_order:
+                model_order.append(mk)
 
-    jobs = build_jobs(data, cli)
-    if cli.preset:
-        for j in jobs:
-            j.preset = cli.preset
+    # Calcular hilos óptimos por worker (núcleos físicos / workers)
+    phys_cores = detect_physical_cores()
+    workers = max(1, cli.workers)
+    cli.workers = workers
+    threads = cli.threads if cli.threads is not None else max(1, phys_cores // workers)
+
+    # Leer esquema completo de prompts.json
+    json_path = Path(cli.json_path)
+    data = json.loads(json_path.read_text("utf-8"))
+    json_presets = data.get("presets", {}) or {}
+
+    base_jobs = build_jobs(data, cli)
     if cli.seed is not None:
-        for j in jobs:
+        for j in base_jobs:
             j.seed = cli.seed
     if cli.ids:
         wanted = set(cli.ids)
-        jobs = [j for j in jobs if j.id in wanted]
+        base_jobs = [j for j in base_jobs if j.id in wanted or j.char_key in wanted]
     if cli.arco:
-        wanted_arcos = {str(a) for a in cli.arco}
-        jobs = [j for j in jobs if str(j.arco) in wanted_arcos]
+        wanted_arcos = {str(a).lower() for a in cli.arco}
+        base_jobs = [j for j in base_jobs if str(j.arco).lower() in wanted_arcos]
 
-    # Expandir variantes: un trabajo por (prompt x variante)
+    # Expandir variantes
     if cli.variants is not None:
-        for j in jobs:
+        for j in base_jobs:
             j.variants = max(1, cli.variants)
     expanded: List[RenderJob] = []
-    for j in jobs:
+    for j in base_jobs:
         if j.variants <= 1:
             expanded.append(j)
         else:
             expanded.extend(replace(j, variant=k) for k in range(1, j.variants + 1))
-    jobs = expanded
+    base_jobs = expanded
     if cli.variant_index is not None:
-        jobs = [j for j in jobs if j.variant == cli.variant_index]
+        base_jobs = [j for j in base_jobs if j.variant == cli.variant_index]
 
     if cli.shuffle:
         import random
-        random.Random(42).shuffle(jobs)
+        random.Random(42).shuffle(base_jobs)
     if cli.limit:
-        jobs = jobs[: cli.limit]
+        base_jobs = base_jobs[: cli.limit]
 
-    out_dir = Path(cli.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_root = Path(cli.out_dir)
+    models_dir = Path(cli.models_dir)
 
-    n_prompts = len({j.id for j in jobs})
-    log(f"{len(jobs)} imágenes ({n_prompts} prompts) · preset {data.get('defaults', {}).get('preset')} · "
-        f"{cli.workers} workers · salida en {out_dir}/")
-    if not jobs:
-        log("Nada que hacer.")
+    log(
+        f"Ceniza y Corona · modelos={model_order} · "
+        f"{len(base_jobs)} imágenes/modelo · CPU cores físicos={phys_cores} · "
+        f"workers={workers} · threads/worker={threads}"
+    )
+
+    if not base_jobs and not cli.download_only:
+        log("Nada que hacer con los filtros indicados.")
         return 0
-
-    started = time.time()
-    deadline = started + cli.max_runtime if cli.max_runtime else None
-    results: List[Dict[str, Any]] = []
-    counts = {"ok": 0, "skipped": 0, "failed": 0, "cancelled": 0, "dry-run": 0}
 
     def _sig_handler(signum, frame):  # noqa: ARG001
         log("Señal recibida: cancelando lo pendiente (lo ya renderizado se conserva).")
@@ -514,43 +1116,47 @@ def main(argv: Optional[List[str]] = None) -> int:
     signal.signal(signal.SIGINT, _sig_handler)
     signal.signal(signal.SIGTERM, _sig_handler)
 
-    log_path = Path(cli.log_file)
-    with log_path.open("a", encoding="utf-8") as logf:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=cli.workers) as pool:
-            futures = {pool.submit(run_job, j, cli, presets, out_dir): j for j in jobs}
-            for fut in concurrent.futures.as_completed(futures):
-                if deadline and time.time() > deadline:
-                    _STOP.set()
-                try:
-                    res = fut.result()
-                except Exception as exc:  # pragma: no cover
-                    j = futures[fut]
-                    res = {"id": j.id, "status": "failed", "last_error": repr(exc)}
-                results.append(res)
-                counts[res["status"]] = counts.get(res["status"], 0) + 1
-                logf.write(json.dumps(res, ensure_ascii=False) + "\n")
-                logf.flush()
-                done = sum(counts.values())
-                log(f"[{done}/{len(jobs)}] {res['status']:<8} {res['id']}"
-                    + (f" v{res['variant']:02d}" if res.get("variants", 1) > 1 else ""))
+    started = time.time()
+    deadline = started + cli.max_runtime if cli.max_runtime else None
+    overall_rc = 0
+    phase_summaries: List[Dict[str, Any]] = []
 
-    elapsed = time.time() - started
-    summary = {
-        "total": len(jobs),
-        "counts": counts,
-        "elapsed": human_secs(elapsed),
-        "out_dir": str(out_dir),
-        "log_file": str(log_path),
-        "finished_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-    }
-    (out_dir / "_summary.json").write_text(
-        json.dumps(summary, indent=2, ensure_ascii=False), "utf-8"
-    )
-    log(f"Terminado en {human_secs(elapsed)} · {counts}")
-    failed = [r for r in results if r["status"] == "failed"]
-    if failed:
-        log(f"{len(failed)} fallidas (ver {log_path}). Relanza el mismo comando para reintentar.")
-    return 1 if failed else 0
+    for model_key in model_order:
+        if _STOP.is_set():
+            log(f"Omitiendo fase {model_key} por detención solicitada.")
+            break
+        rc, summary = run_model_phase(
+            model_key,
+            base_jobs,
+            cli,
+            json_presets,
+            out_root,
+            models_dir,
+            threads,
+            deadline,
+        )
+        phase_summaries.append(summary)
+        if rc != 0:
+            overall_rc = 1
+
+    if not cli.dry_run and not cli.download_only:
+        out_root.mkdir(parents=True, exist_ok=True)
+        (out_root / "_batch_summary.json").write_text(
+            json.dumps(
+                {
+                    "models": model_order,
+                    "elapsed": human_secs(time.time() - started),
+                    "phases": phase_summaries,
+                    "finished_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+                },
+                indent=2,
+                ensure_ascii=False,
+            ),
+            "utf-8",
+        )
+
+    log(f"Proceso completo finalizado en {human_secs(time.time() - started)}.")
+    return overall_rc
 
 
 if __name__ == "__main__":

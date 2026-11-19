@@ -24,7 +24,11 @@ __pycache__/
 *.pyc
 .DS_Store
 
-# artefactos de renderizado
+# artefactos de renderizado y pesos descargados
 batch_render.log.jsonl
 renders/
+guion/render/models/
+*.gguf
+*.safetensors
+*.part
 __pycache__/

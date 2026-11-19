@@ -1,176 +1,101 @@
-# Render de imágenes por escena — Ceniza y Corona
+# Render de imágenes por escena y personajes FG — Ceniza y Corona
 
-Dos archivos:
+Pipeline completo en Python para renderizar **todo el esquema de `prompts.json`**
+(18 personajes foreground transparentes + 222 escenas = **240 prompts**) usando
+`/home/erickfmm/programas/stable-diffusion.cpp/build/bin/sd-cli`, primero con
+**Qwen-Image-2.1-Turbo (`Q8_0`)** y después con **MiniMax-H3-Image (`Q8_0`)**,
+generando automáticamente los *contact sheets* al terminar cada modelo.
 
-- `prompts.json` — **222 prompts** (uno o más por escena/subescena) con personajes, fondo,
-  colores, composición, luz y estilo detallados.
-- `batch_render.py` — lanza `sd-cli` en **CPU**, por lotes, en paralelo, con reanudación.
+## Archivos
 
-> **Reglas de contenido aplicadas en los prompts:** las escenas de violencia sexual y contra
-> menores **no se representan**. Se resuelven con composiciones simbólicas (una corona de
-> papel sola, una cama vacía, una puerta cerrada, una lámpara apagada, un juguete).
-> Sin desnudez, sin sexualización, sin gore. El horror es atmosférico.
+- `prompts.json` — Esquema completo: `characters` (**18 personajes FG**) + `images` (**222 escenas**).
+- `batch_render.py` — Orquestador por lotes (por defecto corre `qwen` -> contact sheet -> `minimax` -> contact sheet).
+- `model_downloader.py` — Servicio de descarga resumible desde Hugging Face (verifica tamaños / SHA-256, sin duplicar caché).
+- `transparency.py` — Envoltorio de prompts RGBA/croma verde y verificación/extracción de transparencia para personajes FG.
+- `contact_sheet.py` — Generador de hojas de contactos (con damero en miniaturas RGBA para validar transparencia).
 
-## Convención de IDs
+## Uso rápido
 
-`a{arco}-e{escena}-s{subescena}-{nombre}`
-
-Ejemplos:
-
-| id | significado |
-|---|---|
-| `a0-e1.1-s1-celda-numero-4` | arco 0, escena 1.1, subescena 1 |
-| `a3-e4.4-s2-mentira` | arco 3, escena 4.4 (variante B), subescena 2 |
-| `a6c-e3.1-s1-la-tienda-despacio` | final 6c, escena 3.1 |
-
-Cada imagen se guarda en `renders/<id>/<id>.png` junto a `<id>.json` con el prompt y el comando.
-Con varias variantes, dentro de la misma carpeta: `renders/<id>/<id>-v01.png`, `<id>-v02.png`, …
-
-## Reparto por arco
-
-| arco | prompts |
-|---|---|
-| 0 Introducción | 12 |
-| 1 Un nuevo mundo | 30 |
-| 2 Escape | 35 |
-| 3 Viaje al continente demoníaco | 31 |
-| 4 Logro ser el señor demonio | 23 |
-| 5 Guerra contra los humanos | 20 |
-| 6 Overlord (final) | 14 |
-| 6b Héroe victoria (final) | 22 |
-| 6c Héroe muere y paz (final) | 17 |
-| 7 Finales malos | 18 |
-| **Total** | **222** |
-
-## Uso
+Basta con ejecutar `batch_render.py` sin argumentos desde cualquier carpeta:
 
 ```bash
-# Lote completo, 2 workers en CPU, reanudable
-python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json \
-    --out-dir renders --workers 2
-
-# Probar qué se ejecutaría, sin ejecutar
-python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json --dry-run
-
-# Solo el arco 3
-python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json --arco 3
-
-# Solo unas imágenes concretas
-python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json \
-    --ids a0-e1.1-s1-celda-numero-4 a6c-e4.5-s1-la-firma
-
-# Otro modelo (MiniMax-H3)
-python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json --preset minimax
-
-# Parar limpio a las 8 horas y reanudar después con el mismo comando
-python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json --max-runtime 8h
+# Flujo completo: descarga pesos Q8_0 si faltan -> Qwen + contact sheet -> MiniMax + contact sheet
+python3 guion/render/batch_render.py
 ```
 
-## Parámetros opcionales
-
-Todo lo del CLI sobrescribe el preset y el JSON por entrada.
-
-| flag | qué hace |
-|---|---|
-| `--preset {qwen-turbo,minimax}` | plantilla de flags de `sd-cli` (ver abajo) |
-| `--model/--llm/--vae/--sigmas` | rutas de pesos y tabla de sigmas |
-| `--steps --cfg-scale --sampling-method` | muestreo |
-| `--width --height` | tamaño de lienzo |
-| `--seed` | semilla fija para todas (por defecto, semilla derivada del id) |
-| `--extra-args` | cualquier flag extra para `sd-cli` |
-| `--ids`, `--arco`, `--limit`, `--shuffle` | selección del lote |
-| `--workers` | paralelismo (CPU: 1-2) |
-| `--timeout`, `--retry` | robustez por imagen |
-| `--variants`, `--variant-index` | semillas por prompt y selección de una sola variante |
-| `--overwrite` | re-renderizar lo ya existente |
-| `--max-runtime` | corte limpio (`90s`, `45m`, `8h`, `2d`, `8h30m`) |
-| `--verbose` | guarda stdout/stderr de `sd-cli` en el `.json` de cada imagen |
-| `--log-file` | registro JSONL (por defecto `batch_render.log.jsonl`) |
-
-## Presets
-
-**`qwen-turbo`** — Qwen-Image-2.1-Turbo (`abenzerps/Qwen-Image-2.1-Turbo-Quantized`)
-
-```
-sd-cli --diffusion-model models/qwen-image-2.1-turbo-Q4_K_M.gguf \
-  --llm models/qwen3vl_8b_int8_convrot.safetensors \
-  --vae models/qwen_image_2.1_vae_bf16.safetensors \
-  --sigmas qwen-image-2.1-turbo --steps 8 --cfg-scale 1.0 --sampling-method euler \
-  --width 1024 --height 1024 --seed 42 --offload-to-cpu -p "<prompt>" -o out.png
-```
-
-**`minimax`** — MiniMax-H3-Image (`unsloth/MiniMax-H3-Image-GGUF`)
-
-```
-sd-cli --diffusion-model minimax_h3_image_pruned-UD-Q4_K_XL.gguf \
-  --vae diffusion_pytorch_model.safetensors \
-  --llm qwen3vl_32b_minimax_h3-Q4_K_M.gguf \
-  -p "<prompt>" -W 1024 -H 1024 --cfg-scale 1.0 --steps 6 --sampling-method euler \
-  --sigmas minimax-h3-image --rng cpu -o out.png
-```
-
-Las rutas de pesos se pueden cambiar desde el CLI o sobrescribir el preset en `prompts.json`
-(clave `presets`). Para usar `--negative-prompt` se añade `negative_prompt` a la entrada del
-prompt; para desactivar el reescritor LLM, pasar `--llm ""`.
-
-## Variantes
-
-Por defecto cada prompt se renderiza con **3 semillas** (`defaults.variants` en el JSON):
-`<id>-v01.png`, `<id>-v02.png`, `<id>-v03.png`. Sirve para escanear semillas antes de
-comprometer un día entero de CPU.
+Para comprobar todo antes de descargar o renderizar:
 
 ```bash
-# Barrido rápido de semillas: 4 variantes a media resolución
-python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json \
-    --arco 0 --variants 4 --width 512 --height 512 --workers 2
+# Ver qué pesos descargaría, URLs exactas y espacio libre (NO descarga nada)
+python3 guion/render/model_downloader.py --check
 
-# Una sola variante (para repartir el lote entre máquinas o entre días)
-python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json --variant-index 1
-python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json --variant-index 2
+# Simular el lote completo (NO descarga ni ejecuta sd-cli)
+python3 guion/render/batch_render.py --dry-run
 
-# Lote definitivo sin variantes
-python3 batch_render.py --sd-cli ./build/bin/sd-cli --json prompts.json --variants 1
+# Descargar los pesos Q8_0 por adelantado cuando quieras
+python3 guion/render/batch_render.py --download-only
 ```
 
-Semillas: si hay semilla fija (JSON, `--seed`), las variantes son `seed`, `seed+1`, `seed+2`…
-(por defecto 42, 43, 44). Sin semilla fija, cada variante sale de un hash estable del id,
-de modo que siempre es reproducible.
+## Estructura de salida
 
-## Contact sheet
+Por defecto (`--out-dir guion/render/renders`), cada modelo guarda sus resultados en su propia carpeta:
 
-`contact_sheet.py` compone hojas de miniaturas etiquetadas para revisar el lote de un vistazo.
+```text
+guion/render/renders/
+├── qwen/
+│   ├── fg/<personaje>/<personaje>-v01.png      # PNG RGBA transparente (nativo Qwen-Image-2.1 + verificación)
+│   ├── <scene-id>/<scene-id>-v01.png           # Escenas del guion
+│   ├── _contact_sheets/                        # Generado automáticamente al terminar Qwen
+│   ├── _summary.json
+│   └── batch_render.log.jsonl
+├── minimax/
+│   ├── fg/<personaje>/<personaje>-v01.png      # PNG RGBA transparente (croma #00FF00 + rembg/despill)
+│   ├── <scene-id>/<scene-id>-v01.png
+│   ├── _contact_sheets/                        # Generado automáticamente al terminar MiniMax
+│   ├── _summary.json
+│   └── batch_render.log.jsonl
+└── _batch_summary.json
+```
+
+## Modelos y pesos Q8_0 por defecto
+
+Los pesos se descargan bajo `guion/render/models/<modelo>/` (configurable con `--models-dir`):
+
+### 1. `qwen` — Qwen-Image-2.1-Turbo (`abenzerps/Qwen-Image-2.1-Turbo-Quantized`, base `Qwen/Qwen-Image-2.1-Turbo`)
+- **DiT (`Q8_0`)**: `qwen-image-2.1-turbo-Q8_0.gguf` (7.16 GiB · LPIPS 0.0351 vs BF16, PSNR 30.34 dB)
+- **Text Encoder (8-bit)**: `text_encoders/qwen3vl_8b_int8_convrot.safetensors` (8.71 GiB)
+- **VAE**: `vae/qwen_image_2.1_vae_bf16.safetensors` (644 MiB)
+- **Parámetros optimizados (`sd-cli`)**:
+  `--sigmas qwen-image-2.1-turbo --steps 8 --cfg-scale 1.0 --sampling-method euler --rng cpu --flash-attn auto --mmap -t <cores_fisicos>`
+- **Transparencia FG**: usa el envoltorio RGBA oficial (`This is an RGBA image with transparency. ... The image has alpha channel and the background is transparent.`) + verificación automática de canal alfa (y fallback si saliera opaco).
+
+### 2. `minimax` — MiniMax-H3-Image (`unsloth/MiniMax-H3-Image-GGUF`, base `MiniMaxAI/MiniMax-H3-Image`)
+- **DiT (`Q8_0`)**: `minimax_h3_image_pruned-Q8_0.gguf` (20.51 GiB · LPIPS 0.083 vs BF16, PSNR 26.8 dB)
+- **Text Encoder**: `qwen3vl_32b_minimax_h3-Q4_K_M.gguf` desde `unsloth/MiniMax-H3-GGUF` (16.97 GiB; opcional `--minimax-llm int8_convrot` de `Comfy-Org/MiniMax-H3-Image`)
+- **VAE**: `vae/diffusion_pytorch_model.safetensors` desde `MiniMaxAI/MiniMax-H3-Image` (2.18 GiB, FP32 oficial; opcional `--minimax-vae fp16`)
+- **Parámetros optimizados (`sd-cli`)**:
+  `--sigmas minimax-h3-image --steps 6 --cfg-scale 1.0 --sampling-method euler --rng cpu --flash-attn auto --mmap -t <cores_fisicos>` (sin `--negative-prompt`, no soportado por MiniMax-H3-Image)
+- **Transparencia FG**: aísla el personaje sobre pantalla verde croma `#00FF00` sin sombras y convierte el PNG a RGBA transparente con `rembg` (si está instalado) o con el motor integrado de Pillow (flood-fill desde bordes + despill de verde + suavizado de contorno).
+
+## Ejemplos útiles
 
 ```bash
-# Estado del lote (sin dibujar)
-python3 contact_sheet.py --json prompts.json --renders renders --status
+# Renderizar solo personajes FG transparentes (ambos modelos, 1 variante)
+python3 guion/render/batch_render.py --only fg --variants 1
 
-# Plan de rodaje completo: una celda por prompt aunque aún no haya renders
-python3 contact_sheet.py --json prompts.json --renders renders --out-dir preview --variants 1
+# Renderizar solo el arco 0 con ambos modelos
+python3 guion/render/batch_render.py --arco 0 --variants 1
 
-# Contact sheet real, agrupado por arco, con caja de posición donde falte
-python3 contact_sheet.py --json prompts.json --renders renders --out-dir renders/_contact_sheets
+# Solo un modelo (ej. qwen) y guardar en ./qwen/ directamente
+python3 guion/render/batch_render.py --models qwen --out-dir .
 
-# Comparar las variantes de un prompt (fila = prompt, columna = variante)
-python3 contact_sheet.py --json prompts.json --renders renders --layout variations \
-    --ids a0-e1.1-s1-celda-numero-4 --variants 4
+# Si hay poca RAM al usar MiniMax Q8_0, descargar el text encoder desde disco tras codificar
+python3 guion/render/batch_render.py --models minimax --params-backend te=disk
+
+# Comprobar transparencia de todos los PNG generados en fg/
+python3 guion/render/transparency.py --check guion/render/renders/qwen/fg
+python3 guion/render/transparency.py --check guion/render/renders/minimax/fg
+
+# Estado de avance de un modelo sin regenerar hojas
+python3 guion/render/contact_sheet.py --renders guion/render/renders/qwen --status
 ```
-
-| flag | qué hace |
-|---|---|
-| `--layout {grid,variations}` | rejilla general o comparación de semillas por prompt |
-| `--group-by {arco,escena,none}` | cómo se parte en hojas (una hoja/página por grupo) |
-| `--cols --rows --thumb-w --thumb-h` | retícula y tamaño de miniatura (letterbox, sin deformar) |
-| `--missing {placeholder,skip}` | caja de posición marcada `pendiente`, u omitir |
-| `--variants` | nº de columnas en `variations` |
-| `--ids`, `--arco` | filtrar |
-| `--index` | JSON índice de hojas (`contact_sheet_index.json`) |
-
-Sale `sheet_arco-<n>_p<NN>.png` por página y `var_<id>.png` por prompt en modo variaciones.
-
-## Ejecución larga
-
-- **Reanudable**: si `renders/<id>/<id>.png` existe y no está vacío, se salta.
-- **Reintentos**: `--retry` (por defecto 1) y `--timeout` por imagen.
-- **Corte limpio**: `--max-runtime` o Ctrl-C cancelan lo pendiente y conservan lo hecho.
-- **Registro**: cada resultado se añade a `batch_render.log.jsonl` y al final se escribe
-  `renders/_summary.json`. Relanzar el mismo comando reintenta solo las fallidas.
