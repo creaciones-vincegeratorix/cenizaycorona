@@ -9,8 +9,9 @@ generando automáticamente los *contact sheets* al terminar cada modelo.
 ## Archivos
 
 - `prompts.json` — Esquema completo: `characters` (**18 personajes FG**) + `images` (**222 escenas**).
-- `batch_render.py` — Orquestador por lotes (por defecto corre `qwen` -> contact sheet -> `minimax` -> contact sheet).
+- `batch_render.py` — Orquestador por lotes (por defecto corre `qwen` -> contact sheet -> `minimax` -> contact sheet; con `--model nanobanana` usa la ruta API de Google AI Studio).
 - `model_downloader.py` — Servicio de descarga resumible desde Hugging Face (verifica tamaños / SHA-256, sin duplicar caché).
+- `nanobanana_api.py` — Cliente Google AI Studio (Gemini API) para Nano Banana (`AISTUDIO_API_KEY` en `.env`) con chequeo previo de límites y rate-limiter adaptativo RPM/RPD.
 - `transparency.py` — Envoltorio de prompts RGBA/croma verde y verificación/extracción de transparencia para personajes FG.
 - `contact_sheet.py` — Generador de hojas de contactos (con damero en miniaturas RGBA para validar transparencia).
 
@@ -76,6 +77,77 @@ Los pesos se descargan bajo `guion/render/models/<modelo>/` (configurable con `-
 - **Parámetros optimizados (`sd-cli`)**:
   `--sigmas minimax-h3-image --steps 6 --cfg-scale 1.0 --sampling-method euler --rng cpu --flash-attn auto --mmap -t <cores_fisicos>` (sin `--negative-prompt`, no soportado por MiniMax-H3-Image)
 - **Transparencia FG**: aísla el personaje sobre pantalla verde croma `#00FF00` sin sombras y convierte el PNG a RGBA transparente con `rembg` (si está instalado) o con el motor integrado de Pillow (flood-fill desde bordes + despill de verde + suavizado de contorno).
+
+### 3. `nanobanana` — Ruta alternativa vía API Google AI Studio (`--model nanobanana`)
+
+Ruta separada que **solo se ejecuta cuando pasas explícitamente `--model nanobanana`** (no interfiere con la ejecución por defecto `qwen` → `minimax`).
+
+- **Clave**: lee `AISTUDIO_API_KEY` desde `.env` (raíz del repo, `guion/render/.env` o `--env-file`). `.env` está protegido en `.gitignore`.
+- **Selector de modelo interno** (`--inner-model` / `--api-model` / `--nanobanana-model` o sufijo `--model nanobanana:<alias>`):
+  - `2.1` / `nanobanana` *(default)* → `gemini-nano-banana-2.1` (Nano Banana 2.1)
+  - `flash` / `2` / `nanobanana2` → `gemini-3.1-flash-image` (Nano Banana 2 Flash)
+  - `flash-preview` → `gemini-3.1-flash-image-preview`
+  - `flash-lite` / `lite` → `gemini-3.1-flash-lite-image` (Nano Banana 2 Lite)
+  - `pro` / `3-pro` → `gemini-3-pro-image` (Nano Banana Pro)
+  - `pro-preview` → `gemini-3-pro-image-preview`
+  - `2.5` / `flash-2.5` / `1` / `legacy` → `gemini-2.5-flash-image`
+  - O cualquier ID directo de AI Studio (ej. `gemini-3-pro-image`).
+- **Comprobación previa, respeto de límites y ejecución continua hasta terminar**:
+  1. Antes de generar imágenes, verifica la clave, disponibilidad del modelo, `inputTokenLimit`/`outputTokenLimit`, cuenta los tokens del prompt más largo (`:countTokens`, gratuito) y revisa el presupuesto diario persistente (`_rate_state.json`, reiniciado a medianoche Pacific Time).
+  2. Respeta `--rpm` (ventana móvil de 60s + espaciado suave) y `--rpd` (tope diario local).
+  3. **Permanece ejecutándose hasta terminar** (`--stay-until-finish`, activo por defecto):
+     - Ante `HTTP 429` transitorio (RPM/IPM) o `5xx`/red: respeta `retryDelay`/`Retry-After` + backoff acotado (`--max-backoff`, default 300s) y reduce adaptativamente el RPM sin abortar el lote.
+     - Ante límite diario `RPD` (local o `PerDay` de la API): actualiza los contact sheets parciales, espera hasta la próxima medianoche Pacific Time (+90s) y reanuda automáticamente hasta completar el 100% (puedes usar `--stop-on-daily-limit` si prefieres que salga al agotar el día).
+  4. **Reanudación tras error de cuota 0 (`limit: 0`)**:
+     - Conserva intactas todas las imágenes ya generadas, limpia cualquier `.tmp.png`, guarda `_resume_info.json` y `_contact_sheets/` con el avance y permite **reanudar exactamente donde quedó** relanzando el mismo comando una vez habilitada la facturación/cuota.
+     - Si además pasas `--wait-on-zero-limit 300` (en segundos), el proceso permanece vivo en espera, recarga `.env` en cada intento (por si actualizas `AISTUDIO_API_KEY` o activas billing) y continúa automáticamente.
+- **Logging estándar (`logging`)**: todos los scripts usan el módulo estándar `logging` de Python, en nivel **`DEBUG` por defecto** (`--log-level DEBUG|INFO|WARNING|ERROR`), con vaciado inmediato de buffer por línea para ver el progreso en tiempo real bajo `nohup`.
+- **Salida**: `guion/render/renders/nanobanana/` (personajes FG transparentes en `fg/<personaje>/` + escenas + `_contact_sheets/` automático).
+
+```bash
+# Comprobar límites primero (0 coste, no genera imágenes)
+python3 guion/render/batch_render.py --model nanobanana --inner-model flash --check-limits
+python3 guion/render/batch_render.py --model nanobanana:pro --check-limits
+
+# Simular lote Nano Banana sin llamar a generateContent
+python3 guion/render/batch_render.py --model nanobanana --inner-model pro --dry-run --variants 1
+
+# Cambiar modelo interno (flash, pro, lite, 2.1...) respetando límites hasta terminar
+python3 guion/render/batch_render.py --model nanobanana --inner-model flash --rpm 10 --rpd 1000
+python3 guion/render/batch_render.py --model nanobanana --inner-model pro --rpm 5 --rpd 1000
+python3 guion/render/batch_render.py --model nanobanana:lite --rpm 15 --rpd 1000
+```
+
+### Ejecución en segundo plano con `nohup` (log personalizado, p. ej. `gemini.nohup.out`)
+
+Recomendado para lotes completos que se quedan corriendo hasta terminar (incluyendo esperas de cuota o reinicios diarios):
+
+```bash
+# Lanzar en segundo plano con logging DEBUG sin buffer hacia gemini.nohup.out
+PYTHONUNBUFFERED=1 nohup python3 -u guion/render/batch_render.py \
+  --model nanobanana \
+  --inner-model flash \
+  --rpm 10 \
+  --rpd 1000 \
+  --log-level DEBUG \
+  > gemini.nohup.out 2>&1 &
+
+# Ver el PID y seguir el log en tiempo real
+echo $!
+tail -f gemini.nohup.out
+
+# Con Nano Banana Pro + espera/recarga de .env si aparece limit: 0
+PYTHONUNBUFFERED=1 nohup python3 -u guion/render/batch_render.py \
+  --model nanobanana:pro \
+  --rpm 5 \
+  --rpd 500 \
+  --wait-on-zero-limit 300 \
+  --log-level DEBUG \
+  > gemini.nohup.out 2>&1 &
+
+# Detener limpiamente conservando lo ya generado (y reanudar luego con el mismo comando)
+kill -TERM <PID>
+```
 
 ## Ejemplos útiles
 

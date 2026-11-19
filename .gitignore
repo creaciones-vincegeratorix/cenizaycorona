@@ -15,6 +15,11 @@ errors.txt
 # compatibilidad de partidas guardadas entre releases, usa el directorio
 # old-game/ (ver README.md).
 
+# --- Secretos / variables de entorno (NUNCA commitear) ---------------------
+.env
+.env.*
+!.env.example
+
 # --- Android: claves de firma (NUNCA commitear) ----------------------------
 android.keystore
 bundle.keystore

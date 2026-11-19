@@ -33,11 +33,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import re
 import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
+
+logger = logging.getLogger("contact_sheet")
 
 try:
     from PIL import Image, ImageDraw, ImageFont
@@ -372,7 +375,17 @@ def main(argv: Optional[List[str]] = None) -> int:
                    help="imprime el estado del lote y termina, sin dibujar")
     p.add_argument("--index", default=None,
                    help="ruta de un JSON índice (default: <out-dir>/contact_sheet_index.json)")
+    p.add_argument("--log-level", default="DEBUG", choices=["DEBUG", "INFO", "WARNING", "ERROR"])
     args = p.parse_args(argv)
+
+    if not logging.getLogger().handlers:
+        logging.basicConfig(
+            level=getattr(logging, args.log_level.upper(), logging.DEBUG),
+            format="%(asctime)s [%(levelname)-5s] [%(name)s] %(message)s",
+            datefmt="%Y-%m-%d %H:%M:%S",
+            stream=sys.stdout,
+        )
+        logging.getLogger("PIL").setLevel(logging.WARNING)
 
     renders = Path(args.renders)
     out_dir = Path(args.out_dir) if args.out_dir else renders / "_contact_sheets"
@@ -409,21 +422,21 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.status:
         renderizados = sum(1 for v in found.values() for p_item in v.values() if p_item)
         previstas = sum(len(v) for v in found.values())
-        print(f"prompts en el plan                : {len(found)}")
-        print(f"imágenes previstas (con variantes): {previstas}")
-        print(f"imágenes renderizadas             : {renderizados}")
-        print(f"variantes por prompt              : {total_variants}")
+        logger.info("prompts en el plan                : %d", len(found))
+        logger.info("imágenes previstas (con variantes): %d", previstas)
+        logger.info("imágenes renderizadas             : %d", renderizados)
+        logger.info("variantes por prompt              : %d", total_variants)
         for a in ARCO_ORDER:
             ids = [k for k in found if arco_of(k) == a]
             if not ids:
                 continue
             hechas = sum(1 for k in ids for p_item in found[k].values() if p_item)
             prev = sum(len(found[k]) for k in ids)
-            print(f"  arco {a:<3} {hechas:>4}/{prev:<4} imágenes · {len(ids):>3} prompts")
+            logger.info("  arco %-3s %4d/%-4d imágenes · %3d prompts", a, hechas, prev, len(ids))
         return 0
 
     if not found:
-        print(f"No hay prompts en {args.json_path} ni renders en {renders}/.", file=sys.stderr)
+        logger.warning("No hay prompts en %s ni renders en %s/.", args.json_path, renders)
         return 0
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -438,11 +451,12 @@ def main(argv: Optional[List[str]] = None) -> int:
             out = out_dir / f"var_{pid}.png"
             sheet.save(out)
             index.append({"id": pid, "sheet": str(out), "variants": sorted(vars_map)})
-            print(f"[{n}/{len(found)}] {out}")
+            logger.debug("[%d/%d] %s", n, len(found), out)
         (Path(args.index) if args.index else out_dir / "contact_sheet_index.json").write_text(
             json.dumps({"layout": "variations", "sheets": index}, indent=2, ensure_ascii=False),
             "utf-8",
         )
+        logger.info("%d hojas de variaciones en %s/", len(index), out_dir)
         return 0
 
     # --- grid: hojas agrupadas ---------------------------------------------
@@ -488,7 +502,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 "items": [i[0] for i in chunk],
                 "variants": [i[1] for i in chunk],
             })
-            print(f"[{key} pág {page_no}] {out}  ({len(chunk)} celdas)")
+            logger.debug("[%s pág %d] %s (%d celdas)", key, page_no, out, len(chunk))
 
     (Path(args.index) if args.index else out_dir / "contact_sheet_index.json").write_text(
         json.dumps(
@@ -503,7 +517,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         ),
         "utf-8",
     )
-    print(f"\n{len(index)} hojas en {out_dir}/ · índice: contact_sheet_index.json")
+    logger.info("%d hojas en %s/ · índice: contact_sheet_index.json", len(index), out_dir)
     return 0
 
 

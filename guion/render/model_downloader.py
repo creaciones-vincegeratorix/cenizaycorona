@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import logging
 import os
 import shutil
 import sys
@@ -47,6 +48,8 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
+
+logger = logging.getLogger("model_downloader")
 
 try:
     import requests  # type: ignore
@@ -465,7 +468,7 @@ def download_file(
     """Descarga un archivo de Hugging Face con reanudación (.part) y reintentos."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     if is_file_complete(dest, spec, verify_sha256=verify_sha256):
-        print(f"[download] OK existente: {dest} ({human_bytes(dest.stat().st_size)})", flush=True)
+        logger.info("OK existente: %s (%s)", dest, human_bytes(dest.stat().st_size))
         return dest
 
     part = dest.with_name(dest.name + ".part")
@@ -482,10 +485,14 @@ def download_file(
         headers = _build_headers(offset, token)
         started = time.time()
         last_print = 0.0
-        print(
-            f"[download] {spec.repo_id}/{spec.remote_path} -> {dest.name} "
-            f"(intento {attempt}/{retries}, desde {human_bytes(offset)})",
-            flush=True,
+        logger.info(
+            "Descargando %s/%s -> %s (intento %d/%d, desde %s)",
+            spec.repo_id,
+            spec.remote_path,
+            dest.name,
+            attempt,
+            retries,
+            human_bytes(offset),
         )
 
         try:
@@ -562,23 +569,23 @@ def download_file(
             break
         except Exception as exc:
             sys.stdout.write("\n")
-            print(f"[download] ERROR en {dest.name} (intento {attempt}/{retries}): {exc}", file=sys.stderr, flush=True)
+            logger.error("Error en %s (intento %d/%d): %s", dest.name, attempt, retries, exc)
             if attempt >= retries:
                 raise RuntimeError(f"No se pudo descargar {spec.url}: {exc}") from exc
             time.sleep(min(30, 2 ** attempt))
 
     if verify_sha256 and spec.sha256:
-        print(f"[download] Verificando SHA-256 de {dest.name}...", flush=True)
+        logger.info("Verificando SHA-256 de %s...", dest.name)
         got = compute_sha256(part)
         if got.lower() != spec.sha256.lower():
             raise RuntimeError(
                 f"SHA-256 inválido para {dest.name}: esperado {spec.sha256}, obtenido {got}. "
                 f"Borra {part} y reintenta."
             )
-        print(f"[download] SHA-256 OK: {dest.name}", flush=True)
+        logger.info("SHA-256 OK: %s", dest.name)
 
     part.replace(dest)
-    print(f"[download] Listo: {dest} ({human_bytes(dest.stat().st_size)})", flush=True)
+    logger.info("Listo: %s (%s)", dest, human_bytes(dest.stat().st_size))
     return dest
 
 
@@ -673,21 +680,25 @@ def ensure_model_files(
 
     if dry_run or not download:
         tag = "DRY-RUN" if dry_run else "SKIP-DOWNLOAD"
-        print(
-            f"[download] {tag} ({mk}): faltarían {len(missing)} archivo(s) "
-            f"({human_bytes(needed_bytes)}; libre en disco: {human_bytes(free_bytes)})",
-            flush=True,
+        logger.info(
+            "%s (%s): faltarían %d archivo(s) (%s; libre en disco: %s)",
+            tag,
+            mk,
+            len(missing),
+            human_bytes(needed_bytes),
+            human_bytes(free_bytes),
         )
         for role, spec, dest in missing:
-            print(f"  - [{role}] {spec.url} -> {dest} ({human_bytes(spec.size_bytes)})", flush=True)
+            logger.debug("  - [%s] %s -> %s (%s)", role, spec.url, dest, human_bytes(spec.size_bytes))
         return paths
 
     if free_bytes < needed_bytes + 512 * 1024 * 1024:
-        print(
-            f"[download] AVISO espacio justo para {mk}: faltan {human_bytes(needed_bytes)}, "
-            f"libres {human_bytes(free_bytes)} en {probe_dir}",
-            file=sys.stderr,
-            flush=True,
+        logger.warning(
+            "Espacio justo para %s: faltan %s, libres %s en %s",
+            mk,
+            human_bytes(needed_bytes),
+            human_bytes(free_bytes),
+            probe_dir,
         )
 
     for role, spec, dest in missing:
@@ -766,7 +777,17 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     p.add_argument("--retries", type=int, default=5, help="reintentos por archivo")
     p.add_argument("--hf-token", default=None, help="token opcional de Hugging Face (o env HF_TOKEN)")
+    p.add_argument("--log-level", default="DEBUG", choices=["DEBUG", "INFO", "WARNING", "ERROR"])
     args = p.parse_args(argv)
+
+    logging.basicConfig(
+        level=getattr(logging, args.log_level.upper(), logging.DEBUG),
+        format="%(asctime)s [%(levelname)-5s] [%(name)s] %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+        stream=sys.stdout,
+        force=True,
+    )
+    logging.getLogger("urllib3").setLevel(logging.WARNING)
 
     models_dir = Path(args.models_dir)
     quants = {"qwen": args.qwen_quant, "minimax": args.minimax_quant}
@@ -785,11 +806,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     probe = probe if probe.exists() else Path(".")
     free_bytes = shutil.disk_usage(probe).free
 
-    print(f"Carpeta de modelos : {models_dir}")
-    print(f"Tamaño total       : {human_bytes(total_bytes)}")
-    print(f"Pendiente descargar: {human_bytes(missing_bytes)}")
-    print(f"Espacio libre disco: {human_bytes(free_bytes)}")
-    print()
+    logger.info("Carpeta de modelos : %s", models_dir)
+    logger.info("Tamaño total       : %s", human_bytes(total_bytes))
+    logger.info("Pendiente descargar: %s", human_bytes(missing_bytes))
+    logger.info("Espacio libre disco: %s", human_bytes(free_bytes))
     for row in rows:
         spec: ModelFileSpec = row["spec"]  # type: ignore[assignment]
         status = "OK" if row["complete"] else (
@@ -797,12 +817,16 @@ def main(argv: Optional[List[str]] = None) -> int:
             if int(row["partial_bytes"]) > 0
             else "FALTA"
         )
-        print(
-            f"  [{row['model_key']:<7} {row['role']:<5}] {status:<18} "
-            f"{human_bytes(spec.size_bytes):>10}  {row['path']}"
+        logger.info(
+            "  [%-7s %-5s] %-18s %10s  %s",
+            row["model_key"],
+            row["role"],
+            status,
+            human_bytes(spec.size_bytes),
+            row["path"],
         )
         if args.check or args.dry_run:
-            print(f"      URL: {spec.url}")
+            logger.debug("      URL: %s", spec.url)
 
     if args.check or args.dry_run:
         return 0

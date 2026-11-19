@@ -40,6 +40,12 @@ python3 guion/render/batch_render.py --only fg --variants 1
 
 # Solo un modelo y un arco concreto
 python3 guion/render/batch_render.py --models qwen --arco 0 --variants 1
+
+# Ruta alternativa vía API Google AI Studio (Nano Banana, clave AISTUDIO_API_KEY en .env):
+# 1) Comprobar límites primero sin gastar cuota
+python3 guion/render/batch_render.py --model nanobanana --check-limits
+# 2) Generar imágenes respetando límites RPM/RPD -> renders/nanobanana/ + contact sheet
+python3 guion/render/batch_render.py --model nanobanana --rpm 10 --rpd 1000
 """
 
 from __future__ import annotations
@@ -48,6 +54,7 @@ import argparse
 import concurrent.futures
 import hashlib
 import json
+import logging
 import os
 import re
 import shlex
@@ -66,6 +73,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import contact_sheet  # noqa: E402
 import model_downloader  # noqa: E402
+import nanobanana_api  # noqa: E402
 import transparency  # noqa: E402
 
 
@@ -197,10 +205,48 @@ def stable_seed(*parts: Any) -> int:
     return int(hashlib.sha1(blob).hexdigest()[:8], 16) % (2**31 - 1)
 
 
-def log(msg: str) -> None:
-    with _LOCK:
-        ts = time.strftime("%H:%M:%S")
-        print(f"[{ts}] {msg}", flush=True)
+logger = logging.getLogger("batch_render")
+
+
+class _FlushingStreamHandler(logging.StreamHandler):
+    """StreamHandler que vacía el buffer en cada línea (ideal para nohup > archivo.out)."""
+
+    def emit(self, record: logging.LogRecord) -> None:
+        super().emit(record)
+        self.flush()
+
+
+def setup_logging(level_name: str = "DEBUG", log_output: Optional[str] = None) -> None:
+    """Configura el sistema estándar `logging` (por defecto en nivel DEBUG)."""
+    level = getattr(logging, str(level_name).upper(), logging.DEBUG)
+    fmt = logging.Formatter(
+        fmt="%(asctime)s [%(levelname)-5s] [%(name)s] %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+    )
+    root = logging.getLogger()
+    root.setLevel(level)
+    root.handlers.clear()
+
+    stream_handler = _FlushingStreamHandler(sys.stdout)
+    stream_handler.setLevel(level)
+    stream_handler.setFormatter(fmt)
+    root.addHandler(stream_handler)
+
+    if log_output:
+        log_path = Path(log_output)
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        file_handler = logging.FileHandler(log_path, encoding="utf-8")
+        file_handler.setLevel(level)
+        file_handler.setFormatter(fmt)
+        root.addHandler(file_handler)
+
+    # Evitar ruido binario de librerías de terceros mientras nuestros módulos quedan en DEBUG
+    logging.getLogger("urllib3").setLevel(logging.WARNING)
+    logging.getLogger("PIL").setLevel(logging.WARNING)
+
+
+def log(msg: str, level: int = logging.INFO) -> None:
+    logger.log(level, "%s", msg)
 
 
 # --------------------------------------------------------------------------- #
@@ -882,6 +928,557 @@ def run_model_phase(
 
 
 # --------------------------------------------------------------------------- #
+# Ruta alternativa API: Nano Banana (Google AI Studio, clave AISTUDIO_API_KEY)
+# --------------------------------------------------------------------------- #
+
+def run_nanobanana_job(
+    job: RenderJob,
+    cli: argparse.Namespace,
+    client: nanobanana_api.NanoBananaClient,
+    model_out_dir: Path,
+    *,
+    stay_until_finish: bool = True,
+    on_before_daily_sleep=None,
+) -> Dict[str, Any]:
+    folder = job.output_folder(model_out_dir)
+    stem = job.stem()
+    out_png = folder / f"{stem}.png"
+    out_meta = folder / f"{stem}.json"
+    tmp_png = folder / f"{stem}.tmp.png"
+
+    if out_png.exists() and out_png.stat().st_size > 0 and not cli.overwrite:
+        if job.transparent and not cli.dry_run:
+            alpha_info = transparency.ensure_transparent_png(
+                out_png,
+                "nanobanana",
+                backend=cli.alpha_backend,
+                keep_raw=cli.keep_raw_fg,
+            )
+            logger.debug("[nanobanana] Saltando existente (FG verificado): %s", out_png)
+            return {
+                "id": job.id,
+                "model": "nanobanana",
+                "api_model": client.model_id,
+                "kind": job.kind,
+                "variant": job.variant,
+                "variants": job.variants,
+                "status": "skipped",
+                "path": str(out_png),
+                "alpha": alpha_info,
+            }
+        logger.debug("[nanobanana] Saltando existente: %s", out_png)
+        return {
+            "id": job.id,
+            "model": "nanobanana",
+            "api_model": client.model_id,
+            "kind": job.kind,
+            "variant": job.variant,
+            "variants": job.variants,
+            "status": "skipped",
+            "path": str(out_png),
+        }
+
+    seed = (
+        (job.seed + job.variant - 1)
+        if job.seed is not None
+        else stable_seed(job.id, job.variant)
+    )
+    prompt_text = effective_prompt(job, "nanobanana")
+    width = int(cli.width if cli.width is not None else (job.width or 1024))
+    height = int(cli.height if cli.height is not None else (job.height or 1024))
+    aspect = nanobanana_api.map_aspect_ratio(width, height, override=cli.nanobanana_aspect)
+    img_size = nanobanana_api.map_image_size(width, height, override=cli.nanobanana_size)
+
+    started = time.time()
+    result: Dict[str, Any] = {
+        "id": job.id,
+        "model": "nanobanana",
+        "api_model": client.model_id,
+        "kind": job.kind,
+        "transparent": job.transparent,
+        "variant": job.variant,
+        "variants": job.variants,
+        "seed": seed,
+        "aspect_ratio": aspect,
+        "image_size": img_size if client.model_id in nanobanana_api.MODELS_WITH_IMAGE_SIZE else None,
+        "arco": job.arco,
+        "capitulo": job.capitulo,
+        "escena": job.escena,
+        "subescena": job.subescena,
+        "nombre": job.nombre,
+        "titulo": job.titulo,
+        "archivo": job.archivo,
+        "prompt": prompt_text,
+        "raw_prompt": job.prompt,
+        "output": str(out_png),
+    }
+
+    if cli.dry_run:
+        result["status"] = "dry-run"
+        return result
+
+    if _STOP.is_set():
+        result["status"] = "cancelled"
+        result["seconds"] = round(time.time() - started, 2)
+        return result
+
+    folder.mkdir(parents=True, exist_ok=True)
+    logger.debug(
+        "[nanobanana] Iniciando %s (api_model=%s, aspect=%s, size=%s, seed=%s, fg=%s)",
+        stem,
+        client.model_id,
+        aspect,
+        img_size,
+        seed,
+        job.transparent,
+    )
+    try:
+        api_meta = client.generate_image(
+            prompt_text,
+            tmp_png,
+            width=width,
+            height=height,
+            aspect_ratio=cli.nanobanana_aspect,
+            image_size=cli.nanobanana_size,
+            seed=seed,
+            max_retries=cli.api_retries,
+            stay_until_finish=stay_until_finish,
+            max_backoff=cli.max_backoff,
+            wait_on_zero_limit=cli.wait_on_zero_limit,
+            env_file=Path(cli.env_file) if cli.env_file else None,
+            on_before_daily_sleep=on_before_daily_sleep,
+        )
+    except nanobanana_api.QuotaZeroError as exc:
+        if tmp_png.exists():
+            tmp_png.unlink()
+        _STOP.set()
+        result["status"] = "quota_zero"
+        result["retryable"] = True
+        result["last_error"] = str(exc)
+        result["seconds"] = round(time.time() - started, 2)
+        out_meta.write_text(json.dumps(result, indent=2, ensure_ascii=False), "utf-8")
+        logger.error("CUOTA-0 [nanobanana] %s: %s", stem, exc)
+        return result
+    except nanobanana_api.DailyQuotaExhaustedError as exc:
+        if tmp_png.exists():
+            tmp_png.unlink()
+        _STOP.set()
+        result["status"] = "quota_stopped"
+        result["retryable"] = True
+        result["last_error"] = str(exc)
+        result["seconds"] = round(time.time() - started, 2)
+        out_meta.write_text(json.dumps(result, indent=2, ensure_ascii=False), "utf-8")
+        logger.warning("CUOTA   [nanobanana] %s: %s", stem, exc)
+        return result
+    except nanobanana_api.ContentBlockedError as exc:
+        if tmp_png.exists():
+            tmp_png.unlink()
+        result["status"] = "blocked"
+        result["retryable"] = False
+        result["last_error"] = str(exc)
+        result["seconds"] = round(time.time() - started, 2)
+        out_meta.write_text(json.dumps(result, indent=2, ensure_ascii=False), "utf-8")
+        logger.warning("BLOQ    [nanobanana] %s: %s", stem, exc)
+        return result
+    except InterruptedError:
+        if tmp_png.exists():
+            tmp_png.unlink()
+        result["status"] = "cancelled"
+        result["retryable"] = True
+        result["seconds"] = round(time.time() - started, 2)
+        return result
+    except Exception as exc:
+        if tmp_png.exists():
+            tmp_png.unlink()
+        result["status"] = "failed"
+        result["retryable"] = True
+        result["last_error"] = str(exc)
+        result["seconds"] = round(time.time() - started, 2)
+        out_meta.write_text(json.dumps(result, indent=2, ensure_ascii=False), "utf-8")
+        logger.error("FALLA   [nanobanana] %s: %s", stem, exc)
+        return result
+
+    tmp_png.replace(out_png)
+    result["api"] = api_meta
+
+    if job.transparent:
+        try:
+            alpha_info = transparency.ensure_transparent_png(
+                out_png,
+                "nanobanana",
+                backend=cli.alpha_backend,
+                keep_raw=cli.keep_raw_fg,
+            )
+            result["alpha"] = alpha_info
+        except Exception as exc:
+            result["status"] = "failed"
+            result["retryable"] = False
+            result["last_error"] = f"error transparencia RGBA: {exc}"
+            result["seconds"] = round(time.time() - started, 2)
+            out_meta.write_text(json.dumps(result, indent=2, ensure_ascii=False), "utf-8")
+            logger.error("FALLA   [nanobanana] %s: %s", stem, result["last_error"])
+            return result
+
+    result["status"] = "ok"
+    result["seconds"] = round(time.time() - started, 2)
+    result["bytes"] = out_png.stat().st_size
+    out_meta.write_text(json.dumps(result, indent=2, ensure_ascii=False), "utf-8")
+    alpha_tag = ""
+    if job.transparent and "alpha" in result:
+        am = result["alpha"].get("alpha_method", "?")
+        tr = result["alpha"].get("transparent_ratio", 0.0) * 100
+        alpha_tag = f"  [RGBA {am} {tr:.0f}% trans]"
+    logger.info(
+        "OK      [nanobanana] %s (%s) [model=%s, req_hoy=%s, rpm=%s]%s",
+        stem,
+        human_secs(result["seconds"]),
+        client.model_id,
+        api_meta.get("requests_today"),
+        api_meta.get("effective_rpm"),
+        alpha_tag,
+    )
+    return result
+
+
+def run_nanobanana_phase(
+    base_jobs: List[RenderJob],
+    cli: argparse.Namespace,
+    out_root: Path,
+    deadline: Optional[float],
+) -> Tuple[int, Dict[str, Any]]:
+    api_model = nanobanana_api.resolve_api_model(cli.nanobanana_model)
+    model_out_dir = out_root / "nanobanana"
+    stay_until_finish = not cli.stop_on_daily_limit
+
+    logger.info("=" * 72)
+    logger.info(
+        "FASE MODELO: NANOBANANA (Google AI Studio API) "
+        "(api_model=%s, rpm=%s, rpd=%s, stay_until_finish=%s, workers=%d)",
+        api_model,
+        cli.rpm,
+        cli.rpd,
+        stay_until_finish,
+        cli.workers,
+    )
+    logger.info("=" * 72)
+
+    try:
+        api_key, key_source = nanobanana_api.load_aistudio_api_key(
+            env_file=Path(cli.env_file) if cli.env_file else None
+        )
+    except nanobanana_api.NanoBananaError as exc:
+        raise SystemExit(str(exc)) from exc
+
+    jobs = [replace(j, model_key="nanobanana") for j in base_jobs]
+    n_fg = len({j.id for j in jobs if j.transparent})
+    n_scenes = len({j.id for j in jobs if not j.transparent})
+
+    def _is_done(job: RenderJob) -> bool:
+        p = job.output_folder(model_out_dir) / f"{job.stem()}.png"
+        return p.exists() and p.stat().st_size > 0
+
+    pending_jobs = [j for j in jobs if cli.overwrite or not _is_done(j)]
+
+    limiter = nanobanana_api.ApiRateLimiter(
+        rpm=cli.rpm,
+        rpd=cli.rpd,
+        min_delay=cli.min_delay,
+        state_path=model_out_dir / "_rate_state.json",
+        model_id=api_model,
+        stop_event=_STOP,
+        deadline=deadline,
+    )
+    client = nanobanana_api.NanoBananaClient(
+        api_key,
+        key_source=key_source,
+        model_id=api_model,
+        limiter=limiter,
+        timeout=cli.api_timeout,
+    )
+
+    # 1. VERIFICAR LÍMITES PRIMERO (gratuito: GET /models + :countTokens + estado RPD)
+    longest_prompt = max(
+        (effective_prompt(j, "nanobanana") for j in (pending_jobs or jobs)),
+        key=len,
+        default="",
+    )
+    limit_report: Optional[nanobanana_api.LimitCheckReport] = None
+    if not (cli.dry_run and cli.skip_limits_check):
+        logger.info("[nanobanana] Verificando clave (%s), modelo y límites en AI Studio...", key_source)
+        try:
+            limit_report = client.check_limits(
+                sample_prompt=longest_prompt or None,
+                pending_jobs=len(pending_jobs),
+                stay_until_finish=stay_until_finish,
+            )
+        except Exception as exc:
+            if cli.dry_run:
+                logger.warning("[nanobanana] Dry-run sin conexión al comprobar límites: %s", exc)
+            else:
+                raise SystemExit(f"[nanobanana] Fallo al comprobar límites antes de crear: {exc}") from exc
+
+    if limit_report is not None:
+        rl = limit_report.rate_limits
+        logger.info(
+            "[nanobanana] Key=%s (%s) · Modelo=%s (%s)",
+            limit_report.key_masked,
+            limit_report.key_source,
+            limit_report.model_id,
+            limit_report.display_name,
+        )
+        logger.info(
+            "[nanobanana] Tokens límite: in=%d / out=%d · prompt más largo=%s tokens",
+            limit_report.input_token_limit,
+            limit_report.output_token_limit,
+            limit_report.sample_prompt_tokens,
+        )
+        logger.info(
+            "[nanobanana] Rate limit: RPM=%s · RPD hoy (%s PT)=%d/%s · pendientes=%d",
+            rl["configured_rpm"],
+            rl["pacific_date"],
+            rl["requests_today"],
+            rl["rpd_limit"] or "ilimitado",
+            len(pending_jobs),
+        )
+        logger.info("[nanobanana] Modelos Nano Banana disponibles: %s", ", ".join(limit_report.available_image_models))
+        for w in limit_report.warnings:
+            logger.warning("[nanobanana] %s", w)
+
+        if not cli.dry_run:
+            model_out_dir.mkdir(parents=True, exist_ok=True)
+            (model_out_dir / "_limits_check.json").write_text(
+                json.dumps(limit_report.to_dict(), indent=2, ensure_ascii=False),
+                "utf-8",
+            )
+
+        if cli.check_limits:
+            return 0, {
+                "model": "nanobanana",
+                "api_model": api_model,
+                "status": "limits-checked",
+                "limits": limit_report.to_dict(),
+            }
+
+        rem = rl.get("rpd_remaining")
+        if rem is not None and rem <= 0 and pending_jobs and not cli.dry_run and not stay_until_finish:
+            logger.warning("[nanobanana] Límite diario RPD ya agotado hoy y --stop-on-daily-limit activo.")
+            return 1, {
+                "model": "nanobanana",
+                "api_model": api_model,
+                "status": "quota_stopped",
+                "limits": limit_report.to_dict(),
+            }
+
+    logger.info(
+        "[nanobanana] %d imágenes (%d personajes FG transparentes + %d escenas · %d pendientes) · salida en %s/",
+        len(jobs),
+        n_fg,
+        n_scenes,
+        len(pending_jobs),
+        model_out_dir,
+    )
+
+    if cli.dry_run:
+        sample_fg = next((j for j in jobs if j.transparent), None)
+        sample_sc = next((j for j in jobs if not j.transparent), None)
+        for label, sample in (("FG transparente", sample_fg), ("Escena", sample_sc)):
+            if sample is not None:
+                res = run_nanobanana_job(sample, cli, client, model_out_dir, stay_until_finish=stay_until_finish)
+                logger.info(
+                    "[nanobanana] Ejemplo API (%s · %s): POST %s/models/%s:generateContent "
+                    "aspectRatio=%s imageSize=%s seed=%s",
+                    label,
+                    sample.id,
+                    nanobanana_api.API_BASE,
+                    api_model,
+                    res["aspect_ratio"],
+                    res["image_size"],
+                    res["seed"],
+                )
+                logger.debug("[nanobanana] Prompt ejemplo (%s): %s", sample.id, res["prompt"])
+        if not cli.no_contact_sheet:
+            run_contact_sheet_for_model("nanobanana", model_out_dir, cli)
+        return 0, {
+            "model": "nanobanana",
+            "api_model": api_model,
+            "total": len(jobs),
+            "fg_prompts": n_fg,
+            "scene_prompts": n_scenes,
+            "counts": {"dry-run": len(jobs)},
+            "out_dir": str(model_out_dir),
+        }
+
+    model_out_dir.mkdir(parents=True, exist_ok=True)
+    started = time.time()
+    all_results: Dict[Tuple[str, int], Dict[str, Any]] = {}
+    counts: Dict[str, int] = {
+        "ok": 0,
+        "skipped": 0,
+        "failed": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "quota_stopped": 0,
+        "quota_zero": 0,
+        "dry-run": 0,
+    }
+    log_path = (
+        Path(cli.log_file)
+        if cli.log_file
+        else model_out_dir / "batch_render.log.jsonl"
+    )
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Callback para actualizar contact sheets antes de una espera nocturna / pausa de cuota
+    _pause_lock = threading.Lock()
+
+    def _on_before_pause() -> None:
+        with _pause_lock:
+            if not cli.no_contact_sheet:
+                logger.info("[nanobanana] Actualizando contact sheets parciales antes de esperar...")
+                run_contact_sheet_for_model("nanobanana", model_out_dir, cli)
+
+    # Respetar concurrencia segura para API (el RateLimiter serializa el pacing entre hilos)
+    api_workers = max(1, min(cli.workers, 4))
+    pass_no = 0
+    jobs_to_run = list(jobs)
+
+    with log_path.open("a", encoding="utf-8") as logf:
+        while jobs_to_run and not _STOP.is_set():
+            pass_no += 1
+            if pass_no > 1:
+                logger.info(
+                    "[nanobanana] Pasada %d: reintentando %d trabajo(s) pendiente(s) hasta completar...",
+                    pass_no,
+                    len(jobs_to_run),
+                )
+            retry_next_pass: List[RenderJob] = []
+            with concurrent.futures.ThreadPoolExecutor(max_workers=api_workers) as pool:
+                futures = {
+                    pool.submit(
+                        run_nanobanana_job,
+                        j,
+                        cli,
+                        client,
+                        model_out_dir,
+                        stay_until_finish=stay_until_finish,
+                        on_before_daily_sleep=_on_before_pause,
+                    ): j
+                    for j in jobs_to_run
+                }
+                for fut in concurrent.futures.as_completed(futures):
+                    j = futures[fut]
+                    if deadline and time.time() > deadline:
+                        logger.warning("Tiempo máximo (--max-runtime) alcanzado: cancelando lo pendiente.")
+                        _STOP.set()
+                    try:
+                        res = fut.result()
+                    except Exception as exc:  # pragma: no cover
+                        res = {
+                            "id": j.id,
+                            "model": "nanobanana",
+                            "variant": j.variant,
+                            "variants": j.variants,
+                            "status": "failed",
+                            "retryable": True,
+                            "last_error": repr(exc),
+                        }
+                    all_results[(j.id, j.variant)] = res
+                    logf.write(json.dumps(res, ensure_ascii=False) + "\n")
+                    logf.flush()
+
+                    if res["status"] == "failed" and res.get("retryable", False):
+                        retry_next_pass.append(j)
+
+                    done_now = sum(1 for r in all_results.values() if r["status"] in ("ok", "skipped"))
+                    logger.info(
+                        "[nanobanana %d/%d] %-13s %s%s",
+                        done_now,
+                        len(jobs),
+                        res["status"],
+                        res["id"],
+                        f" v{res['variant']:02d}" if res.get("variants", 1) > 1 else "",
+                    )
+
+            if not stay_until_finish or not retry_next_pass or _STOP.is_set():
+                break
+            cooldown = min(cli.max_backoff, 15.0 * pass_no)
+            logger.warning(
+                "[nanobanana] Quedan %d trabajo(s) con error transitorio; esperando %.0fs antes de nueva pasada...",
+                len(retry_next_pass),
+                cooldown,
+            )
+            limiter._interruptible_sleep(cooldown)
+            # Solo volver a intentar los que siguen sin PNG completo en disco
+            jobs_to_run = [j for j in retry_next_pass if not _is_done(j)]
+
+    # Recalcular conteos finales por (id, variant)
+    for r in all_results.values():
+        st = r["status"]
+        counts[st] = counts.get(st, 0) + 1
+
+    remaining_after = [j.id for j in jobs if not _is_done(j)]
+    elapsed = time.time() - started
+    summary = {
+        "model": "nanobanana",
+        "api_model": api_model,
+        "stay_until_finish": stay_until_finish,
+        "passes": pass_no,
+        "total": len(jobs),
+        "completed_on_disk": len(jobs) - len(remaining_after),
+        "remaining_on_disk": len(remaining_after),
+        "fg_prompts": n_fg,
+        "scene_prompts": n_scenes,
+        "counts": counts,
+        "rate_limits": limiter.snapshot(),
+        "elapsed": human_secs(elapsed),
+        "out_dir": str(model_out_dir),
+        "log_file": str(log_path),
+        "finished_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+    }
+    (model_out_dir / "_summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False), "utf-8"
+    )
+
+    if remaining_after:
+        resume_info = {
+            "resumable": True,
+            "reason": (
+                "quota_zero"
+                if counts.get("quota_zero", 0) > 0
+                else ("quota_stopped" if counts.get("quota_stopped", 0) > 0 else "incomplete")
+            ),
+            "api_model": api_model,
+            "completed": len(jobs) - len(remaining_after),
+            "remaining": len(remaining_after),
+            "next_ids": remaining_after[:20],
+            "updated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "hint": "Relanza el mismo comando para reanudar automáticamente desde la siguiente imagen pendiente.",
+        }
+        (model_out_dir / "_resume_info.json").write_text(
+            json.dumps(resume_info, indent=2, ensure_ascii=False), "utf-8"
+        )
+        logger.warning(
+            "[nanobanana] Quedaron %d/%d imágenes pendientes (causa=%s). "
+            "Lo ya generado se conserva en %s/; relanza el mismo comando para reanudar.",
+            len(remaining_after),
+            len(jobs),
+            resume_info["reason"],
+            model_out_dir,
+        )
+    else:
+        resume_file = model_out_dir / "_resume_info.json"
+        if resume_file.exists():
+            resume_file.unlink()
+        logger.info("[nanobanana] 100%% completado en %s · %s", human_secs(elapsed), counts)
+
+    if not cli.no_contact_sheet:
+        run_contact_sheet_for_model("nanobanana", model_out_dir, cli)
+
+    bad = [r for r in all_results.values() if r["status"] in ("failed", "quota_stopped", "quota_zero", "blocked")]
+    return (1 if bad or remaining_after else 0), summary
+
+
+# --------------------------------------------------------------------------- #
 # CLI principal
 # --------------------------------------------------------------------------- #
 
@@ -908,18 +1505,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR),
                    help="carpeta donde el servicio descarga/lee los pesos")
 
-    # Selección de modelos (por defecto: primero qwen, luego minimax)
+    # Selección de modelos (por defecto: primero qwen, luego minimax; nanobanana solo si se pide explícitamente)
     p.add_argument(
         "--models",
         nargs="+",
         default=["qwen", "minimax"],
-        choices=["qwen", "minimax"],
-        help="orden de modelos a ejecutar",
+        choices=["qwen", "minimax", "nanobanana"],
+        help="orden de modelos a ejecutar (por defecto locales: qwen luego minimax)",
     )
     p.add_argument(
         "--preset",
         default=None,
-        choices=["qwen", "qwen-turbo", "minimax"],
+        choices=["qwen", "qwen-turbo", "minimax", "nanobanana"],
         help="atajo compatible hacia atrás para ejecutar solo un modelo",
     )
 
@@ -1005,8 +1602,73 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--qwen-prefix-cache-type", default=None,
                    help="override opcional para qwen_image_2_1_prefix_cache_type (ej. q8_0, f16, f32)")
 
-    # Overrides manuales de muestreo / pesos
-    p.add_argument("--model", default=None, help="ruta manual a diffusion-model")
+    # Ruta alternativa API: Nano Banana (Google AI Studio, clave AISTUDIO_API_KEY en .env)
+    p.add_argument(
+        "--nanobanana-model",
+        "--api-model",
+        "--inner-model",
+        dest="nanobanana_model",
+        default=None,
+        help=(
+            "modelo interno de Nano Banana en AI Studio "
+            f"(default: {nanobanana_api.DEFAULT_API_MODEL}; "
+            "alias: 2.1, flash, flash-lite, lite, pro, 2.5 o ID gemini-...)"
+        ),
+    )
+    p.add_argument("--nanobanana-size", default="auto", choices=["auto", "1K", "2K", "4K"],
+                   help="imageConfig.imageSize para Nano Banana")
+    p.add_argument("--nanobanana-aspect", default="auto",
+                   help="imageConfig.aspectRatio para Nano Banana (auto o 1:1, 16:9, 3:4, ...)")
+    p.add_argument("--env-file", default=None,
+                   help="ruta al archivo .env con AISTUDIO_API_KEY (default: autodetección .env)")
+    p.add_argument("--rpm", type=float, default=10.0,
+                   help="límite de peticiones/imágenes por minuto para Nano Banana API")
+    p.add_argument("--rpd", type=int, default=1000,
+                   help="límite diario de peticiones (RPD, reinicio medianoche PT; 0 = sin tope local)")
+    p.add_argument("--min-delay", type=float, default=0.0,
+                   help="espera mínima adicional en segundos entre llamadas a la API")
+    p.add_argument(
+        "--stay-until-finish",
+        action="store_true",
+        default=True,
+        help="permanece ejecutándose hasta terminar todas las imágenes (espera reinicio diario PT y reintenta 429/5xx)",
+    )
+    p.add_argument(
+        "--stop-on-daily-limit",
+        action="store_true",
+        help="detiene el proceso al alcanzar RPD diario en vez de esperar hasta medianoche PT",
+    )
+    p.add_argument(
+        "--wait-on-zero-limit",
+        type=float,
+        default=0.0,
+        help="si >0, ante cuota 0 (limit: 0) espera N segundos y recarga .env en bucle en vez de salir para reanudar manual",
+    )
+    p.add_argument(
+        "--max-backoff",
+        type=float,
+        default=300.0,
+        help="espera máxima (s) por backoff exponencial ante 429/5xx/red",
+    )
+    p.add_argument("--check-limits", action="store_true",
+                   help="con --model nanobanana: comprueba clave, modelo y límites y termina sin crear imágenes")
+    p.add_argument("--skip-limits-check", action="store_true",
+                   help="solo en --dry-run offline: omite la llamada de verificación de límites")
+    p.add_argument("--api-timeout", type=int, default=180, help="timeout HTTP por imagen en Nano Banana API (s)")
+    p.add_argument("--api-retries", type=int, default=5,
+                   help="reintentos ante 429/5xx cuando --stop-on-daily-limit desactiva el modo infinito")
+
+    # Overrides manuales de muestreo / pesos (o selector explícito `--model nanobanana`)
+    p.add_argument(
+        "--model",
+        default=None,
+        help=(
+            "usa `--model nanobanana` (o `nanobanana:flash`, `nanobanana:pro`, `nanobanana:lite`, "
+            "`nanobanana:2.1`) para API AI Studio, o una ruta .gguf local para sd-cli"
+        ),
+    )
+    p.add_argument("--diffusion-model", dest="diffusion_model", default=None,
+                   help="ruta manual explícita al diffusion-model local de sd-cli")
     p.add_argument("--llm", default=None, help="ruta manual a llm; vacío para omitir")
     p.add_argument("--vae", default=None, help="ruta manual a vae")
     p.add_argument("--sigmas", default=None, help="override de tabla de sigmas")
@@ -1035,7 +1697,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-runtime", type=duration_type, default=None,
                    help="detenerse limpiamente tras este tiempo total (ej.: 8h, 2d)")
     p.add_argument("--log-file", default=None,
-                   help="ruta JSONL global (default: <out-dir>/<modelo>/batch_render.log.jsonl)")
+                   help="ruta JSONL global de resultados (default: <out-dir>/<modelo>/batch_render.log.jsonl)")
+    p.add_argument("--log-level", default="DEBUG", choices=["DEBUG", "INFO", "WARNING", "ERROR"],
+                   help="nivel estándar de logging (por defecto DEBUG)")
+    p.add_argument("--log-output", default=None,
+                   help="archivo opcional donde duplicar el log de texto (además de stdout/nohup)")
 
     return p
 
@@ -1043,16 +1709,34 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Optional[List[str]] = None) -> int:
     p = build_parser()
     cli = p.parse_args(argv)
+    setup_logging(level_name=cli.log_level, log_output=cli.log_output)
+    _STOP.clear()
 
-    # Resolver orden de modelos (preservando orden y sin duplicados)
-    if cli.preset:
-        model_order = [model_downloader.normalize_model_key(cli.preset)]
+    # Resolver orden de modelos (preservando orden y sin duplicados).
+    # Ruta explícita API: `--model nanobanana` (o alias Nano Banana) activa solo el flujo API.
+    if nanobanana_api.is_nanobanana_selector(cli.model):
+        if not cli.nanobanana_model:
+            cli.nanobanana_model = nanobanana_api.resolve_api_model(cli.model)
+        cli.model = cli.diffusion_model
+        model_order = ["nanobanana"]
+    elif cli.preset:
+        preset_low = cli.preset.strip().lower()
+        model_order = (
+            ["nanobanana"]
+            if preset_low == "nanobanana"
+            else [model_downloader.normalize_model_key(cli.preset)]
+        )
     else:
+        if cli.diffusion_model and not cli.model:
+            cli.model = cli.diffusion_model
         model_order = []
         for m in cli.models:
-            mk = model_downloader.normalize_model_key(m)
+            mk = "nanobanana" if m.strip().lower() == "nanobanana" else model_downloader.normalize_model_key(m)
             if mk not in model_order:
                 model_order.append(mk)
+
+    if not cli.nanobanana_model:
+        cli.nanobanana_model = nanobanana_api.DEFAULT_API_MODEL
 
     # Calcular hilos óptimos por worker (núcleos físicos / workers)
     phys_cores = detect_physical_cores()
@@ -1125,21 +1809,29 @@ def main(argv: Optional[List[str]] = None) -> int:
         if _STOP.is_set():
             log(f"Omitiendo fase {model_key} por detención solicitada.")
             break
-        rc, summary = run_model_phase(
-            model_key,
-            base_jobs,
-            cli,
-            json_presets,
-            out_root,
-            models_dir,
-            threads,
-            deadline,
-        )
+        if model_key == "nanobanana":
+            rc, summary = run_nanobanana_phase(
+                base_jobs,
+                cli,
+                out_root,
+                deadline,
+            )
+        else:
+            rc, summary = run_model_phase(
+                model_key,
+                base_jobs,
+                cli,
+                json_presets,
+                out_root,
+                models_dir,
+                threads,
+                deadline,
+            )
         phase_summaries.append(summary)
         if rc != 0:
             overall_rc = 1
 
-    if not cli.dry_run and not cli.download_only:
+    if not cli.dry_run and not cli.download_only and not cli.check_limits:
         out_root.mkdir(parents=True, exist_ok=True)
         (out_root / "_batch_summary.json").write_text(
             json.dumps(

@@ -31,10 +31,13 @@ from __future__ import annotations
 
 import argparse
 import collections
+import logging
 import statistics
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+logger = logging.getLogger("transparency")
 
 try:
     from PIL import Image
@@ -458,6 +461,14 @@ def ensure_transparent_png(
     tmp.replace(path)
 
     after = inspect_alpha(result_img)
+    logger.debug(
+        "RGBA aplicado en %s (model=%s, method=%s, trans=%.1f%%, border=%.1f%%)",
+        path,
+        model_key,
+        method,
+        after["transparent_ratio"] * 100.0,
+        after["border_transparent_ratio"] * 100.0,
+    )
     return {
         "transparent": True,
         "alpha_method": method,
@@ -477,14 +488,24 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--check", action="store_true", help="solo inspeccionar transparencia sin modificar")
     p.add_argument("--backend", choices=["auto", "rembg", "chromakey"], default="auto")
     p.add_argument("--keep-raw", action="store_true", help="guardar copia .raw.png antes de quitar fondo")
+    p.add_argument("--log-level", default="DEBUG", choices=["DEBUG", "INFO", "WARNING", "ERROR"])
     args = p.parse_args(argv)
+
+    if not logging.getLogger().handlers:
+        logging.basicConfig(
+            level=getattr(logging, args.log_level.upper(), logging.DEBUG),
+            format="%(asctime)s [%(levelname)-5s] [%(name)s] %(message)s",
+            datefmt="%Y-%m-%d %H:%M:%S",
+            stream=sys.stdout,
+        )
+        logging.getLogger("PIL").setLevel(logging.WARNING)
 
     target = Path(args.target)
     files = sorted(target.rglob("*.png")) if target.is_dir() else [target]
     files = [f for f in files if not f.name.endswith((".tmp.png", ".raw.png"))]
 
     if not files:
-        print(f"No se encontraron PNG en {target}", file=sys.stderr)
+        logger.error("No se encontraron PNG en %s", target)
         return 1
 
     bad = 0
@@ -495,10 +516,13 @@ def main(argv: Optional[List[str]] = None) -> int:
             ok = info["has_real_transparency"]
             if not ok:
                 bad += 1
-            print(
-                f"{'OK   ' if ok else 'OPACO'} {f}  "
-                f"mode={info['mode']} trans={info['transparent_ratio']*100:.1f}% "
-                f"border={info['border_transparent_ratio']*100:.1f}%"
+            logger.info(
+                "%s %s  mode=%s trans=%.1f%% border=%.1f%%",
+                "OK   " if ok else "OPACO",
+                f,
+                info["mode"],
+                info["transparent_ratio"] * 100.0,
+                info["border_transparent_ratio"] * 100.0,
             )
         else:
             dest = Path(args.output) if (args.output and len(files) == 1) else f
@@ -506,9 +530,12 @@ def main(argv: Optional[List[str]] = None) -> int:
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 Image.open(f).save(dest, format="PNG")
             res = ensure_transparent_png(dest, "manual", backend=args.backend, keep_raw=args.keep_raw)
-            print(
-                f"{'OK   ' if res['verified_rgba'] else 'AVISO'} {dest}  "
-                f"method={res['alpha_method']} trans={res['transparent_ratio']*100:.1f}%"
+            logger.info(
+                "%s %s  method=%s trans=%.1f%%",
+                "OK   " if res["verified_rgba"] else "AVISO",
+                dest,
+                res["alpha_method"],
+                res["transparent_ratio"] * 100.0,
             )
     return 1 if (args.check and bad > 0) else 0
 
