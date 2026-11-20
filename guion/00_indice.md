@@ -10,6 +10,7 @@ trono que no calma nada.
 |---|---|---|---|
 | `00_biblia.md` | — | Mundo, magia, personajes, formato, reglas de contenido | 1.964 |
 | `00_estilo.md` | — | Referencia de estilo y voz | 379 |
+| `00_musica_bgm.md` | — | Biblia sonora y 48 prompts detallados de música BGM para Gemini | 12.113 |
 | `0-introduccion.md` | 0 | Vida pasada, ejecución, el umbral (4 capítulos) | 7.161 |
 | `1-un-nuevo-mundo.md` | 1 | Despertar, la casa, la huida (6 capítulos) | 10.173 |
 | `2-escape.md` | 2 | Persecución, Ashwick, el gremio (6 capítulos) | 11.076 |
