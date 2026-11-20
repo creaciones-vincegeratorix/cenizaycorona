@@ -2,13 +2,13 @@
 ## options.rpy — Configuración del juego y del proceso de compilación.
 
 ## Nombre del juego, mostrado en el menú principal y en la barra de título.
-define config.name = _("Visual Novel AI")
+define config.name = _("Ceniza y Corona")
 
 ## Mostrar el nombre sobre el menú principal.
 define gui.show_name = True
 
 ## Versión del juego.
-define config.version = "0.1.0"
+define config.version = "0.0.1-pre"
 
 ## Nombre usado para los directorios y ejecutables de las distribuciones.
 ## Sin espacios, dos puntos ni punto y coma.
@@ -19,10 +19,18 @@ define config.save_directory = "VisualNovelAI-1765320000"
 
 ## Modo desarrollador: activo desde el SDK, desactivado en las builds.
 define config.developer = "auto"
+define config.check_conflicting_properties = True
 
 ## Tamaño de las miniaturas de guardado (se muestran en Cargar/Guardar).
 define config.thumbnail_width = 364
 define config.thumbnail_height = 170
+
+## Transiciones por defecto.
+define config.enter_transition = dissolve
+define config.exit_transition = dissolve
+define config.intra_transition = dissolve
+define config.after_load_transition = None
+define config.end_game_transition = fade
 
 ################################################################################
 ## Compilación.
@@ -35,9 +43,14 @@ init python:
     ## No incluir los archivos de pruebas en las distribuciones.
     build.classify("game/test_*.rpy", None)
 
-    ## No empaquetar artefactos de builds anteriores, secretos ni toolchain.
+    ## No empaquetar artefactos de builds anteriores, secretos, guion fuente ni toolchain.
     build.classify("build-output/**", None)
     build.classify("android.keystore", None)
     build.classify("bundle.keystore", None)
     build.classify("docker/**", None)
+    build.classify("guion/**", None)
+    build.classify("build.sh", None)
+    build.classify("README.md", None)
+    build.classify(".env", None)
+    build.classify(".env.*", None)
     build.classify(".gitignore", None)

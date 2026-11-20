@@ -3,11 +3,11 @@
     "google_play_key": null,
     "google_play_salt": null,
     "heap_size": null,
-    "icon_name": "Visual Novel AI",
+    "icon_name": "Ceniza y Corona",
     "include_pil": false,
     "include_sqlite": false,
     "layout": null,
-    "name": "Visual Novel AI",
+    "name": "Ceniza y Corona",
     "numeric_version": 1,
     "orientation": "sensorLandscape",
     "package": "com.erickfmm.visualnovelai",
@@ -19,5 +19,5 @@
     "update_always": true,
     "update_icons": true,
     "update_keystores": true,
-    "version": "0.1.0"
+    "version": "0.0.1-pre"
 }

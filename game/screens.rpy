@@ -1,10 +1,8 @@
 ################################################################################
-## screens.rpy — Pantallas de Visual Novel AI.
+## screens.rpy — Pantallas de Ceniza y Corona.
 ##
-## Adaptado del esqueleto estándar de Ren'Py, sin imágenes: todo se dibuja
-## con colores definidos en gui.rpy. Las pantallas mantienen los ids y
-## nombres de estilo estándar (say/choice/input/...) para que sea fácil
-## reemplazarlas más adelante por la GUI generada por el launcher.
+## Fondo oscuro con letras blancas, sin imágenes obligatorias. Incluye el
+## selector de conjunto de imágenes (Qwen / MiniMax) en Preferencias.
 
 ################################################################################
 ## Diálogo.
@@ -18,7 +16,7 @@ screen say(who, what):
         id "window"
 
         vbox:
-            spacing 14
+            spacing 12
 
             if who is not None:
 
@@ -111,7 +109,7 @@ screen navigation():
 
     vbox:
         style_prefix "navigation"
-        spacing 14
+        spacing 12
 
         if main_menu:
 
@@ -279,16 +277,40 @@ screen preferences():
     use game_menu(_("Preferencias"), scroll="viewport"):
 
         vbox:
-            spacing 8
+            spacing 10
+
+            ## Selector del conjunto de imágenes renderizadas (qwen / minimax).
+            vbox:
+                style_prefix "radio"
+                spacing 8
+
+                label _("Conjunto de imágenes"):
+                    style "pref_label"
+
+                hbox:
+                    spacing 14
+
+                    textbutton _("Qwen"):
+                        id "pref_qwen"
+                        action SetField(persistent, "image_set", "qwen")
+
+                    textbutton _("MiniMax"):
+                        id "pref_minimax"
+                        action SetField(persistent, "image_set", "minimax")
+
+                text vn_image_set_status() style "pref_note"
 
             vbox:
                 style_prefix "radio"
+                spacing 8
 
                 label _("Pantalla"):
                     style "pref_label"
 
-                textbutton _("Ventana") action Preference("display", "window")
-                textbutton _("Pantalla completa") action Preference("display", "fullscreen")
+                hbox:
+                    spacing 14
+                    textbutton _("Ventana") action Preference("display", "window")
+                    textbutton _("Pantalla completa") action Preference("display", "fullscreen")
 
             vbox:
                 style_prefix "check"
@@ -394,6 +416,8 @@ screen about():
 
             text "[config.name!t] — versión [config.version]":
                 style "pref_label"
+
+            text _("Novela visual isekai oscura con múltiples finales. Compatible con conjuntos de imágenes generados por Qwen y MiniMax (pantalla en negro si no hay imágenes disponibles).") style "help_text"
 
             text _("Hecho con el motor Ren'Py, libre y gratuito.") style "help_text"
 

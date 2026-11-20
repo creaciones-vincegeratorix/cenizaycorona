@@ -1,0 +1,57 @@
+################################################################################
+## personajes.rpy — Definiciones de personajes de "Ceniza y Corona".
+##
+## Todos los colores están ajustados para máxima legibilidad (tonos claros)
+## sobre la interfaz de fondo oscuro.
+
+## Protagonista y voces internas
+define k = Character("Kazuki", color="#ffffff")
+define kn = Character("Kazuki", color="#d8d8e4", what_italic=True)
+define ke = Character("Kazuki (Eberardo)", color="#e6dfd3")
+define kv = Character("Kazuki (Vorgath)", color="#ebb594")
+define eb = Character("Eberardo", color="#b8d4ea")
+define eb_int = Character("Eberardo (voz interna)", color="#a3c4e0", what_italic=True)
+
+## Personajes principales
+define sera = Character("Sera", color="#c6def2")
+define vorgath = Character("Vorgath", color="#e69673")
+define elena = Character("Elena", color="#f0c89c")
+define mara = Character("Mara", color="#dec9ba")
+define luz = Character("Luz", color="#f5ebd1")
+define ren = Character("Ren", color="#add5fa")
+define romelia = Character("Romelia", color="#ebc09b")
+define varga = Character("General Varga", color="#cbd4de")
+define duran = Character("Duran", color="#cfc0b0")
+
+## Aliados, corte, Iglesia y figuras recurrentes
+define liora = Character("Princesa Liora", color="#f0dbab")
+define veyra = Character("Sabia Veyra", color="#cad8eb")
+define aya = Character("Aya", color="#e3d3ba")
+define kadee = Character("Kadee", color="#dbc4ad")
+define vhessa = Character("Vhessa", color="#e6b3a3")
+define brune = Character("Brune", color="#c4ccd6")
+define mirelle = Character("Mirelle", color="#dccbe8")
+define orven = Character("Orven", color="#becab9")
+define ishida = Character("Guardia Ishida", color="#bcc4cf")
+define harada = Character("Harada", color="#c0c8d4")
+define gorr = Character("Gorr", color="#e0a287")
+define gorza = Character("Gorza", color="#e89e82")
+define dagna = Character("Dagna", color="#dec5a4")
+define corvin = Character("Corvin", color="#cfbca4")
+define brusco = Character("Brusco", color="#c4baad")
+define ojo_viejo = Character("Ojo Viejo", color="#bdd1c5")
+define zarn = Character("Zarn", color="#ccc0b0")
+define elia = Character("Sacerdotisa Elia", color="#dce8f5")
+define dario = Character("Dario", color="#ccc2b4")
+define vek = Character("Vek", color="#de9a82")
+define anselmo = Character("Padre Anselmo", color="#d6cdc0")
+define borek = Character("Capitán Borek", color="#c4ccd6")
+define henri = Character("Príncipe Henri", color="#edd7a1")
+define marta = Character("Old Marta", color="#d4cabd")
+define balo = Character("Balo", color="#ccb89f")
+define vess = Character("Barón Vess", color="#d9bda6")
+define urag = Character("Urag", color="#db9b86")
+define kurama = Character("Kurama", color="#b4cde0")
+define velk = Character("Velk", color="#cfa38f")
+define tessak = Character("Tessak", color="#d6a78d")
+define olena = Character("Sabia Olena", color="#cdd8e8")
