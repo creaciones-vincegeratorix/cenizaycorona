@@ -1,0 +1,30 @@
+# Prompts detallados de imágenes por arco — Ceniza y Corona
+
+Exportación en Markdown de todos los prompts detallados de `guion/render/prompts.json`: **18 personajes foreground** + **222 escenas** = **240 prompts** listos para copiar y pegar.
+
+## Carpetas por arco
+
+| Carpeta | Contenido | Prompts |
+|---|---|---:|
+| [`00-personajes-fg/`](00-personajes-fg/) | Personajes foreground transparentes (`characters`) | 18 |
+| [`0-introduccion/`](0-introduccion/) | Arco 0 — Introducción | 12 |
+| [`1-un-nuevo-mundo/`](1-un-nuevo-mundo/) | Arco 1 — Un nuevo mundo | 30 |
+| [`2-escape/`](2-escape/) | Arco 2 — Escape | 35 |
+| [`3-viaje-al-continente-demoniaco/`](3-viaje-al-continente-demoniaco/) | Arco 3 — Viaje al Continente Demoníaco | 31 |
+| [`4-logro-ser-el-senor-demonio/`](4-logro-ser-el-senor-demonio/) | Arco 4 — Logro ser el Señor Demonio | 23 |
+| [`5-guerra-contra-los-humanos/`](5-guerra-contra-los-humanos/) | Arco 5 — Guerra contra los humanos | 20 |
+| [`6-overlord/`](6-overlord/) | Arco 6 — Overlord | 14 |
+| [`6b-heroe-victoria/`](6b-heroe-victoria/) | Arco 6b — Héroe victoria | 22 |
+| [`6c-heroe-muerte-paz/`](6c-heroe-muerte-paz/) | Arco 6c — Héroe muerte y paz | 17 |
+| [`7-finales-malos/`](7-finales-malos/) | Arco 7 — Finales malos | 18 |
+
+## Referencia de estilo global
+
+- **Sufijo global (fantasía oscura):** `dark fantasy oil painting blended with cinematic matte painting, muted desaturated palette with selective warm accents, late-medieval European setting, dramatic chiaroscuro lighting, painterly visible brushwork, atmospheric haze, strong composition, highly detailed, no text, no watermark, no logo, no signature`
+- **Sufijo Arco 0 (Tokio moderno):** `gritty cinematic film still, photorealistic, muted desaturated colours, harsh fluorescent and sodium-vapour lighting, Japanese detention facility, anamorphic 35mm look, shallow depth of field, oppressive stillness, no text, no watermark`
+- **Paleta:** grises fríos, marrones de lana y madera, negro de tinta, blanco hueso; acentos cálidos de lámpara de aceite, brasa y sangre seca; azul-verdoso de maná para la magia
+- **Composición:** planos cerrados y ahogados para la intimidad forzada; planos generales picados para el cráter y la guerra; horizontes bajos para los monstruos
+
+## Nota de contenido
+
+> Las escenas de violencia sexual y contra menores NO se representan: se resuelven con composiciones simbólicas (una corona de papel sola, una cama vacía, una puerta cerrada, una lámpara apagada). Sin desnudez, sin sexualización, sin gore explícito. El horror es atmosférico.
