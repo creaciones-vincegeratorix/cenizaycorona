@@ -105,7 +105,9 @@ Esto comprime los assets, compila desktop + Android, crea el tag anotado,
 redacta `build-output/release-notes-<tag>.md` (aviso de pre-release, resumen
 de `--notes`, **detalle de los commits asociados** desde el tag anterior y
 tabla de artefactos con SHA-256) y publica una GitHub Release con todos los
-artefactos adjuntos. El tag por defecto es `v<config.version>`.
+artefactos adjuntos. El tag por defecto es `v<config.version>`. Si la release
+ya existe en GitHub, `--release` actualiza sus artefactos y notas en su lugar
+(útil tras corregir bugs sin publicar otra versión).
 
 ## Estructura del proyecto
 

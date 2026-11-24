@@ -129,6 +129,8 @@ RELEASE (tag + GitHub Release, todo en local con `gh`)
                      lo sube, redacta las notas de release con el detalle de
                      commits asociados y publica una GitHub Release (pre-release
                      si el tag contiene pre/alpha/beta/rc) con los artefactos.
+                     Si la release ya existe en GitHub, se actualizan sus
+                     artefactos y notas (el tag se reubica en HEAD).
   --notes FILE       Markdown con el resumen de novedades que se incrusta en las
                      notas (opcional; se redacta un texto por defecto si falta).
 
@@ -305,7 +307,15 @@ run_release() {
 
   command -v gh >/dev/null 2>&1 || die "--release necesita GitHub CLI (gh) en el PATH del host."
   gh auth status >/dev/null 2>&1 || die "gh no está autenticado (ejecuta 'gh auth login')."
-  git rev-parse -q --verify "refs/tags/$tag" >/dev/null 2>&1 && die "el tag $tag ya existe."
+
+  ## Si la release ya existe en GitHub se ACTUALIZAN sus artefactos y notas
+  ## (útil tras corregir bugs sin crear otra versión); si no, se crea.
+  local update=0
+  if gh release view "$tag" >/dev/null 2>&1; then
+    update=1
+  else
+    git rev-parse -q --verify "refs/tags/$tag" >/dev/null 2>&1 && die "el tag $tag ya existe."
+  fi
 
   local -a artifacts=()
   mapfile -t artifacts < <(find "$OUTPUT_DIR" -type f \
@@ -320,8 +330,10 @@ run_release() {
   fi
 
   ## Detalle de commits asociados: desde el tag anterior (si lo hay) hasta HEAD.
+  ## --exclude "$tag": en modo actualización el propio tag ya existe en el
+  ## historial y no debe aparecer como "tag anterior".
   local prev range
-  prev="$(git describe --tags --abbrev=0 HEAD 2>/dev/null || true)"
+  prev="$(git describe --tags --abbrev=0 --exclude "$tag" HEAD 2>/dev/null || true)"
   range="${prev:+$prev..}HEAD"
 
   local notes="$OUTPUT_DIR/release-notes-$tag.md"
@@ -356,20 +368,29 @@ run_release() {
   } > "$notes"
   log "Notas de release redactadas en $notes"
 
-  log "Creando tag anotado $tag…"
-  git tag -a "$tag" -m "Ceniza y Corona $tag"
-  git push origin HEAD
-  git push origin "refs/tags/$tag"
+  if [[ $update -eq 1 ]]; then
+    log "La release $tag ya existe: actualizando artefactos y notas…"
+    git tag -fa "$tag" -m "Ceniza y Corona $tag" HEAD
+    git push origin HEAD
+    git push -f origin "refs/tags/$tag"
+    gh release upload "$tag" --clobber "${artifacts[@]}"
+    gh release edit "$tag" --notes-file "$notes"
+  else
+    log "Creando tag anotado $tag…"
+    git tag -a "$tag" -m "Ceniza y Corona $tag"
+    git push origin HEAD
+    git push origin "refs/tags/$tag"
 
-  local -a prerelease=()
-  case "$tag" in
-    *pre*|*alpha*|*beta*|*rc*) prerelease=(--prerelease) ;;
-  esac
-  log "Publicando GitHub Release $tag con ${#artifacts[@]} artefactos…"
-  gh release create "$tag" "${prerelease[@]}" \
-    --title "Ceniza y Corona $tag" \
-    --notes-file "$notes" \
-    "${artifacts[@]}"
+    local -a prerelease=()
+    case "$tag" in
+      *pre*|*alpha*|*beta*|*rc*) prerelease=(--prerelease) ;;
+    esac
+    log "Publicando GitHub Release $tag con ${#artifacts[@]} artefactos…"
+    gh release create "$tag" "${prerelease[@]}" \
+      --title "Ceniza y Corona $tag" \
+      --notes-file "$notes" \
+      "${artifacts[@]}"
+  fi
   log "Release publicada: $(gh release view "$tag" --json url -q .url 2>/dev/null || echo "$tag")"
 }
 
