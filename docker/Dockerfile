@@ -2,9 +2,11 @@
 ################################################################################
 ## Toolchain de compilación para Visual Novel AI.
 ##
-## Dos imágenes (stages), construidas por build.sh:
+## Tres imágenes (stages), construidas por build.sh:
 ##   - renpy-desktop : Debian + Ren'Py SDK + RAPT  (Windows / Linux x64)
 ##   - renpy-android : renpy-desktop + JDK 21 + Android SDK  (APK / AAB)
+##   - renpy-assets  : renpy-desktop + ffmpeg/imagemagick/pngquant/optipng
+##                     (compresión de renders y BGM a game/, ver tools/prepare_assets.py)
 ##
 ## Argumentos sobreescribibles:
 ##   docker build --build-arg RENPY_VERSION=8.5.3 ...
@@ -126,3 +128,20 @@ RUN echo "/opt/android-sdk" > /opt/renpy-sdk/rapt/sdk.txt \
     && /opt/renpy-sdk/rapt/project/gradlew -p /opt/renpy-sdk/rapt/project --no-daemon help > /dev/null \
     && rm -rf /opt/gradle-home/daemon /opt/renpy-sdk/rapt/project/.gradle \
     && chmod -R a+rwX /opt/renpy-sdk /opt/gradle-home
+
+################################################################################
+## Stage 3: herramientas de compresión de assets (imágenes y audio).
+##
+## OJO: se declara DESPUÉS de renpy-android a propósito. Cualquier capa nueva
+## en renpy-desktop invalidaría la caché de renpy-android (JDK + Android SDK,
+## ~2 GB de descarga); al ser un stage posterior, las dos etapas pesadas
+## conservan su caché y sólo se construye esta capa pequeña.
+
+FROM renpy-desktop AS renpy-assets
+
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        ffmpeg \
+        imagemagick \
+        pngquant \
+        optipng \
+    && rm -rf /var/lib/apt/lists/*

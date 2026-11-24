@@ -10,6 +10,7 @@ que en el host sólo necesitas Docker y `build.sh`.
 - Docker (daemon en ejecución y tu usuario en el grupo `docker`)
 - `bash` y `sed` (estándar en Linux)
 - Opcional: `adb` (Android platform-tools) para `--install`
+- Opcional: GitHub CLI (`gh`) autenticada para publicar releases (`--release`)
 
 ## Primer uso
 
@@ -48,11 +49,63 @@ Opciones principales (lista completa en `./build.sh --help`):
 | `--test` | Smoke test headless (testsuite `smoke`) antes de compilar |
 | `--install` | Instala el APK vía `adb` (dispositivo conectado al host) |
 | `--clean` | Borra `build-output/` antes de compilar |
+| `--assets-only` | Sólo comprime los assets a `game/` (sin compilar) |
+| `--clean-assets` | Regenera todos los assets aunque estén al día |
+| `--skip-assets` | No toca los assets (usa los ya generados en `game/`) |
+| `--release [TAG]` | Compila y publica tag + GitHub Release con los artefactos |
+| `--notes FILE` | Resumen de novedades (Markdown) para las notas de release |
 | `--renpy-version 8.5.3` | Cambia la versión del SDK (reconstruye imagen) |
 | `--rebuild-image` / `--no-cache` | Control de las imágenes Docker |
 | `--shell` | Shell bash dentro de la imagen del target (debug) |
 
 Las salidas quedan en `build-output/<target>/`.
+
+## Assets generados (imágenes y música)
+
+Antes de compilar, `build.sh` comprime las fuentes de `guion/` dentro de la
+imagen Docker `vnai-renpy-assets` y las copia a `game/`. **Estos archivos
+generados no se suben a git**: se regeneran en cada compilación.
+
+| Origen | Destino en `game/` | Formato |
+|---|---|---|
+| `guion/render/renders/<modelo>/<escena>/…` | `images/renders/<conjunto>/<escena>/<escena>.jpg` | JPEG 720×720 |
+| `guion/render/renders/<modelo>/fg/<pj>/…` | `images/renders/<conjunto>/fg/<pj>/<pj>.png` | PNG con alfa (pngquant + optipng) |
+| `guion/bgm/*.mp3` | `audio/bgm/<nombre>.ogg` | Ogg Vorbis |
+
+Se preparan los conjuntos **qwen-v1** (por defecto), **qwen-v2**, **qwen-v3**
+(las tres variantes `-v01/-v02/-v03` de `renders/qwen/`), **minimax** y
+**nanobanana** (aún sin renders: aparecen en Preferencias como no disponibles).
+El jugador los cambia en tiempo real en Preferencias → «Conjunto de imágenes».
+
+Parámetros tuneables por variable de entorno (o flags de
+`tools/prepare_assets.py`):
+
+| Variable | Default | Descripción |
+|---|---|---|
+| `IMG_SIZE` | `720` | Lado máximo en píxeles de escenas y sprites (cuadrado) |
+| `JPG_QUALITY` | `82` | Calidad JPEG de las escenas (1-100) |
+| `PNG_QUALITY` | `70-90` | Rango de calidad `pngquant` de los sprites FG |
+| `OGG_QUALITY` | `5` | Calidad Vorbis (`-q:a`) de la música (0-10) |
+| `ASSETS_JOBS` | nº de CPU | Procesos de compresión en paralelo |
+
+```bash
+# Regenerar todos los assets a 1024 px y máxima calidad JPEG:
+IMG_SIZE=1024 JPG_QUALITY=95 ./build.sh --assets-only --clean-assets
+```
+
+## Publicar una release
+
+Todo en local (nunca en CI/CD); requiere GitHub CLI (`gh`) autenticada:
+
+```bash
+./build.sh --target all --release v0.0.2-pre --notes mis-notas.md
+```
+
+Esto comprime los assets, compila desktop + Android, crea el tag anotado,
+redacta `build-output/release-notes-<tag>.md` (aviso de pre-release, resumen
+de `--notes`, **detalle de los commits asociados** desde el tag anterior y
+tabla de artefactos con SHA-256) y publica una GitHub Release con todos los
+artefactos adjuntos. El tag por defecto es `v<config.version>`.
 
 ## Estructura del proyecto
 
@@ -67,8 +120,10 @@ game/
   audio/bgm|sfx|voice/← música, efectos, voces
 android.json          ← configuración Android (package, versión, orientación…)
 android-icon_*.png    ← icono adaptativo Android (432x432)
-docker/Dockerfile     ← imágenes: renpy-desktop y renpy-android
-build.sh              ← CLI de compilación
+docker/Dockerfile     ← imágenes: renpy-desktop, renpy-android y renpy-assets
+build.sh              ← CLI de compilación (assets → build → release)
+tools/prepare_assets.py ← compresión de renders y BGM a game/ (en Docker)
+guion/                ← guion, prompts y renders fuente (no van al juego tal cual)
 ```
 
 ## Instalar en Android (Redmi 14C y similares)

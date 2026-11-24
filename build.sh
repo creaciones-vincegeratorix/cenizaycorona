@@ -8,6 +8,12 @@
 # El proyecto (game/, android.json, etc.) vive en este repositorio; el motor
 # Ren'Py y todo el toolchain (JDK 21 + Android SDK) viven en las imágenes
 # Docker definidas en docker/Dockerfile.
+#
+# Antes de compilar, los assets de guion/ se comprimen dentro de la imagen
+# Docker 'renpy-assets' y se copian a game/ (imágenes JPG/PNG y BGM en OGG);
+# esos archivos generados NO se suben a git. Con --release se crea el tag y la
+# GitHub Release con los artefactos y el detalle de commits (todo en local,
+# nunca en CI/CD).
 
 set -euo pipefail
 
@@ -21,6 +27,13 @@ RENPY_VERSION="${RENPY_VERSION:-8.6.0}"
 ANDROID_PLATFORM="${ANDROID_PLATFORM:-android-36}"
 CMDLINE_TOOLS_VERSION="${CMDLINE_TOOLS_VERSION:-11076708}"
 IMAGE_PREFIX="${IMAGE_PREFIX:-vnai-renpy}"
+
+## Parámetros "tuneables" de la compresión de assets (ver tools/prepare_assets.py).
+IMG_SIZE="${IMG_SIZE:-720}"             # lado máx. (px) de escenas y sprites FG
+JPG_QUALITY="${JPG_QUALITY:-82}"        # calidad JPEG de las escenas (1-100)
+PNG_QUALITY="${PNG_QUALITY:-70-90}"     # rango de calidad pngquant de los FG
+OGG_QUALITY="${OGG_QUALITY:-5}"         # calidad Vorbis -q:a de la música (0-10)
+ASSETS_JOBS="${ASSETS_JOBS:-}"           # procesos en paralelo ("" = nº de CPU)
 
 RENPY_SDK="/opt/renpy-sdk"
 DEFAULT_ABIS=("arm64-v8a" "armeabi-v7a")
@@ -43,6 +56,12 @@ DO_INSTALL=0
 REBUILD_IMAGE=0
 DO_SHELL=0
 NO_CACHE=""
+DO_ASSETS=1
+CLEAN_ASSETS=0
+ASSETS_ONLY=0
+DO_RELEASE=0
+RELEASE_TAG=""
+NOTES_FILE=""
 
 # -----------------------------------------------------------------------------
 # Ayuda
@@ -90,17 +109,48 @@ OPCIONES GENERALES
   --shell            Abre una shell bash dentro de la imagen (debug).
   -h, --help         Esta ayuda.
 
+PREPARACIÓN DE ASSETS (automática antes de compilar)
+  Comprime guion/render/renders/ y guion/bgm/ dentro de la imagen Docker
+  'renpy-assets' y los copia a game/ para la compilación:
+    escenas  -> game/images/renders/<conjunto>/<id>/<id>.jpg   (JPG, 720x720)
+    sprites  -> game/images/renders/<conjunto>/fg/<pj>/<pj>.png (PNG + alfa)
+    música   -> game/audio/bgm/<nombre>.ogg                    (Ogg Vorbis)
+  Estos archivos generados NO se suben a git: se regeneran en cada build.
+  Conjuntos preparados (el jugador los cambia en Preferencias):
+    qwen-v1 (por defecto), qwen-v2, qwen-v3, minimax, nanobanana
+    (los renders de minimax y nanobanana aún no existen: opciones sin imágenes)
+
+  --assets-only      Sólo prepara los assets (no compila; no requiere --target).
+  --clean-assets     Regenera todos los assets aunque estén al día.
+  --skip-assets      No toca los assets (usa los ya generados en game/).
+
+RELEASE (tag + GitHub Release, todo en local con `gh`)
+  --release [TAG]    Tras compilar: crea el tag anotado (default: v<config.version>),
+                     lo sube, redacta las notas de release con el detalle de
+                     commits asociados y publica una GitHub Release (pre-release
+                     si el tag contiene pre/alpha/beta/rc) con los artefactos.
+  --notes FILE       Markdown con el resumen de novedades que se incrusta en las
+                     notas (opcional; se redacta un texto por defecto si falta).
+
 VARIABLES DE ENTORNO
   RENPY_VERSION          (8.6.0)   Versión del SDK.
   ANDROID_PLATFORM       (android-36) Plataforma Android instalada en la imagen.
   CMDLINE_TOOLS_VERSION  (11076708) Versión de Android command-line tools.
   IMAGE_PREFIX           (vnai-renpy) Prefijo de los tags de imagen.
 
+PARÁMETROS TUNEABLES DE COMPRESIÓN (env, o flags de tools/prepare_assets.py)
+  IMG_SIZE           (720)     Lado máximo en px de escenas y sprites (cuadrado).
+  JPG_QUALITY        (82)      Calidad JPEG de las escenas (1-100).
+  PNG_QUALITY        (70-90)   Rango de calidad pngquant de los sprites FG.
+  OGG_QUALITY        (5)       Calidad Vorbis (-q:a) de la música (0-10).
+  ASSETS_JOBS        (nº CPU)  Procesos de compresión en paralelo.
+
 SALIDAS
   build-output/android/VisualNovelAI-<ver>-<abi>.apk   (o .aab / -combined / -universal)
   build-output/windows/VisualNovelAI-<ver>-win.zip
   build-output/linux/VisualNovelAI-<ver>-linux.tar.bz2
   build-output/desktop/VisualNovelAI-<ver>-pc.zip
+  build-output/release-notes-<tag>.md                  (con --release)
 
 PRIMER USO
   Las imágenes Docker se construyen automáticamente en la primera compilación
@@ -108,6 +158,7 @@ PRIMER USO
   en la raíz del repositorio; se generan automáticamente la primera vez
   (alias "android", contraseña "android") y no se suben al repositorio.
   Si piensas publicar actualizaciones, haz copia segura de android.keystore.
+  --release necesita GitHub CLI (`gh`) autenticada (gh auth login).
 
 EJEMPLOS
   ./build.sh --target android                        # 2 APKs: arm64 + armv7
@@ -118,6 +169,9 @@ EJEMPLOS
   ./build.sh --target windows
   ./build.sh --target desktop --output dist
   ./build.sh --clean --target android --abis "arm64-v8a" --install
+  ./build.sh --assets-only --clean-assets            # regenera game/images y ogg
+  IMG_SIZE=1024 JPG_QUALITY=90 ./build.sh --assets-only   # assets más pesados
+  ./build.sh --target all --release v0.0.2-pre --notes notas.md   # compila y publica
 EOF
 }
 
@@ -151,6 +205,15 @@ while [[ $# -gt 0 ]]; do
     --rebuild-image)    REBUILD_IMAGE=1; shift ;;
     --no-cache)         NO_CACHE="--no-cache"; shift ;;
     --shell)            DO_SHELL=1; shift ;;
+    --assets-only)      ASSETS_ONLY=1; shift ;;
+    --clean-assets)     CLEAN_ASSETS=1; shift ;;
+    --skip-assets)      DO_ASSETS=0; shift ;;
+    --release)          DO_RELEASE=1
+                        if [[ $# -ge 2 && "$2" != -* ]]; then RELEASE_TAG="$2"; shift; fi
+                        shift ;;
+    --release=*)        DO_RELEASE=1; RELEASE_TAG="${1#*=}"; shift ;;
+    --notes)            NOTES_FILE="${2:?falta valor para --notes}"; shift 2 ;;
+    --notes=*)          NOTES_FILE="${1#*=}"; shift ;;
     -h|--help)          usage; exit 0 ;;
     *)                  usage >&2; die "opción desconocida: $1" ;;
   esac
@@ -158,6 +221,7 @@ done
 
 IMG_DESKTOP="${IMAGE_PREFIX}-desktop:${RENPY_VERSION}"
 IMG_ANDROID="${IMAGE_PREFIX}-android:${RENPY_VERSION}"
+IMG_ASSETS="${IMAGE_PREFIX}-assets:${RENPY_VERSION}"
 
 # -----------------------------------------------------------------------------
 # Helpers Docker
@@ -215,6 +279,98 @@ run_test() {
   log "Smoke test headless (testsuite 'smoke', bajo xvfb)…"
   docker_run "$IMG_DESKTOP" "" "xvfb-run -a $RENPY_SDK/renpy.sh /work test smoke"
   log "Smoke test OK."
+}
+
+# -----------------------------------------------------------------------------
+# Assets: compresión de renders y BGM a game/ (generados; NO se suben a git)
+# -----------------------------------------------------------------------------
+prepare_assets() {
+  local clean_flag=""
+  [[ $CLEAN_ASSETS -eq 1 ]] && clean_flag="--clean"
+  [[ -n "$ASSETS_JOBS" ]] && export ASSETS_JOBS
+  log "Comprimiendo assets a game/ (IMG_SIZE=${IMG_SIZE}px, JPG_QUALITY=$JPG_QUALITY, PNG_QUALITY=$PNG_QUALITY, OGG_QUALITY=$OGG_QUALITY)…"
+  ensure_image "$IMG_ASSETS" renpy-assets
+  docker_run "$IMG_ASSETS" \
+    "IMG_SIZE=$IMG_SIZE JPG_QUALITY=$JPG_QUALITY PNG_QUALITY=$PNG_QUALITY OGG_QUALITY=$OGG_QUALITY ASSETS_JOBS=$ASSETS_JOBS" \
+    "python3 /work/tools/prepare_assets.py --root /work $clean_flag"
+}
+
+# -----------------------------------------------------------------------------
+# Release: tag anotado + GitHub Release con artefactos y notas (vía gh, en local)
+# -----------------------------------------------------------------------------
+run_release() {
+  local tag="$RELEASE_TAG"
+  [[ -z "$tag" ]] && tag="v$(game_version)"
+  case "$tag" in v*) ;; *) tag="v$tag" ;; esac
+
+  command -v gh >/dev/null 2>&1 || die "--release necesita GitHub CLI (gh) en el PATH del host."
+  gh auth status >/dev/null 2>&1 || die "gh no está autenticado (ejecuta 'gh auth login')."
+  git rev-parse -q --verify "refs/tags/$tag" >/dev/null 2>&1 && die "el tag $tag ya existe."
+
+  local -a artifacts=()
+  mapfile -t artifacts < <(find "$OUTPUT_DIR" -type f \
+    \( -name '*.apk' -o -name '*.aab' -o -name '*.zip' -o -name '*.tar.bz2' \) | sort)
+  [[ ${#artifacts[@]} -gt 0 ]] || die "no hay artefactos en $OUTPUT_DIR/ que publicar."
+
+  if [[ -n "$NOTES_FILE" && ! -f "$NOTES_FILE" ]]; then
+    die "no existe el archivo de notas: $NOTES_FILE"
+  fi
+  if [[ -n "$(git status --porcelain)" ]]; then
+    log "AVISO: hay cambios sin commitear; el tag apuntará al último commit hecho."
+  fi
+
+  ## Detalle de commits asociados: desde el tag anterior (si lo hay) hasta HEAD.
+  local prev range
+  prev="$(git describe --tags --abbrev=0 HEAD 2>/dev/null || true)"
+  range="${prev:+$prev..}HEAD"
+
+  local notes="$OUTPUT_DIR/release-notes-$tag.md"
+  {
+    echo "# Ceniza y Corona — $tag"
+    echo
+    case "$tag" in
+      *pre*|*alpha*|*beta*|*rc*)
+        echo "> ⚠️ **Pre-release**: versión de vista previa; puede contener errores."
+        echo ;;
+    esac
+    echo "## Novedades"
+    echo
+    if [[ -n "$NOTES_FILE" ]]; then
+      cat "$NOTES_FILE"
+    else
+      echo "Consulta la lista de commits asociados para el detalle de los cambios."
+    fi
+    echo
+    echo "## Commits asociados${prev:+ ($prev → HEAD)}"
+    echo
+    git log --pretty='- `%h` %s (%an, %ad)' --date=short "$range"
+    echo
+    echo "## Artefactos"
+    echo
+    echo "| Archivo | Tamaño | SHA-256 |"
+    echo "|---|---|---|"
+    local f
+    for f in "${artifacts[@]}"; do
+      echo "| $(basename "$f") | $(du -h "$f" | cut -f1) | \`$(sha256sum "$f" | cut -d' ' -f1)\` |"
+    done
+  } > "$notes"
+  log "Notas de release redactadas en $notes"
+
+  log "Creando tag anotado $tag…"
+  git tag -a "$tag" -m "Ceniza y Corona $tag"
+  git push origin HEAD
+  git push origin "refs/tags/$tag"
+
+  local -a prerelease=()
+  case "$tag" in
+    *pre*|*alpha*|*beta*|*rc*) prerelease=(--prerelease) ;;
+  esac
+  log "Publicando GitHub Release $tag con ${#artifacts[@]} artefactos…"
+  gh release create "$tag" "${prerelease[@]}" \
+    --title "Ceniza y Corona $tag" \
+    --notes-file "$notes" \
+    "${artifacts[@]}"
+  log "Release publicada: $(gh release view "$tag" --json url -q .url 2>/dev/null || echo "$tag")"
 }
 
 # -----------------------------------------------------------------------------
@@ -354,9 +510,13 @@ if [[ $DO_CLEAN -eq 1 ]]; then
   rm -rf "$OUTPUT_DIR"
 fi
 
+if [[ $ASSETS_ONLY -eq 1 && $DO_ASSETS -eq 0 ]]; then
+  die "--assets-only y --skip-assets se excluyen mutuamente"
+fi
+
 if [[ -z "$TARGET" ]]; then
-  if [[ $DO_CLEAN -eq 1 || $DO_SHELL -eq 1 ]]; then
-    :  # --clean/--shell pueden usarse sin target
+  if [[ $DO_CLEAN -eq 1 || $DO_SHELL -eq 1 || $ASSETS_ONLY -eq 1 || $DO_RELEASE -eq 1 ]]; then
+    :  # --clean/--shell/--assets-only/--release pueden usarse sin target
   else
     usage >&2
     die "falta --target (o usa --help)"
@@ -384,6 +544,16 @@ if [[ $DO_SHELL -eq 1 ]]; then
   exit 0
 fi
 
+## Compresión de renders y BGM a game/ (siempre que vaya a haber compilación).
+if [[ $ASSETS_ONLY -eq 1 ]]; then
+  prepare_assets
+  exit 0
+elif [[ $DO_ASSETS -eq 1 && ( -n "$TARGET" || $DO_LINT -eq 1 || $DO_TEST -eq 1 ) ]]; then
+  prepare_assets
+elif [[ $DO_ASSETS -eq 0 ]]; then
+  log "Preparación de assets omitida (--skip-assets)."
+fi
+
 if [[ $DO_LINT -eq 1 ]]; then
   ensure_image "$IMG_DESKTOP" renpy-desktop
   run_lint
@@ -405,6 +575,10 @@ case "$TARGET" in
     target_android
     ;;
 esac
+
+if [[ $DO_RELEASE -eq 1 ]]; then
+  run_release
+fi
 
 echo
 log "Artefactos generados:"
