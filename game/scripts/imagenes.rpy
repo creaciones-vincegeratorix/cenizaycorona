@@ -1,8 +1,11 @@
 ################################################################################
 ## imagenes.rpy — Cargador dinámico de imágenes generadas por batch_render.py.
 ##
-## Lee las imágenes de los conjuntos 'qwen' y 'minimax' según la preferencia
-## `persistent.image_set` (configurable en Preferencias).
+## Lee las imágenes de los conjuntos 'qwen-v1', 'qwen-v2', 'qwen-v3', 'minimax'
+## y 'nanobanana' según la preferencia `persistent.image_set` (configurable en
+## Preferencias; por defecto 'qwen-v1'). build.sh comprime
+## guion/render/renders/ a game/images/renders/<conjunto>/ en cada compilación
+## (esos archivos generados no se suben a git).
 ## Estructura esperada según guion/render/batch_render.py:
 ##   - Escenas:    <renders>/<modelo>/<id>/<id>.png  (o -v01..-v03.png)
 ##   - Personajes: <renders>/<modelo>/fg/<personaje>/<personaje>.png (o -v01..-v03.png)
@@ -18,8 +21,16 @@ init -10 python:
     if os.path.isdir(_local_render_root) and _local_render_root not in config.searchpath:
         config.searchpath.append(_local_render_root)
 
-    if persistent.image_set not in ('qwen', 'minimax'):
-        persistent.image_set = 'qwen'
+    ## Conjuntos de imágenes disponibles en Preferencias. qwen-v1/v2/v3 son las
+    ## variantes -v01/-v02/-v03 de renders/qwen/; 'minimax' y 'nanobanana' son
+    ## sus propios modelos (aún sin renders: opciones no disponibles).
+    VN_IMAGE_SETS = ('qwen-v1', 'qwen-v2', 'qwen-v3', 'minimax', 'nanobanana')
+
+    ## Compatibilidad con el valor antiguo 'qwen'.
+    if persistent.image_set == 'qwen':
+        persistent.image_set = 'qwen-v1'
+    if persistent.image_set not in VN_IMAGE_SETS:
+        persistent.image_set = 'qwen-v1'
 
     VN_SCENE_IDS = {
         'a0_e1_1': 'a0-e1.1-s1-celda-numero-4',
@@ -268,24 +279,28 @@ init -10 python:
     ]
 
     def vn_get_image_set():
-        return persistent.image_set if persistent.image_set in ("qwen", "minimax") else "qwen"
+        return persistent.image_set if persistent.image_set in VN_IMAGE_SETS else "qwen-v1"
 
     def vn_resolve_render_path(kind, asset_id, model_key=None):
         """Resuelve la ruta cargable de una imagen generada por batch_render.py."""
         if model_key is None:
             model_key = vn_get_image_set()
 
+        ## 'qwen-v2' -> modelo base 'qwen', variante preferida 'v02'.
+        if model_key.startswith("qwen-v") and model_key[-1].isdigit():
+            base_key, variant = "qwen", "v0" + model_key[-1]
+        else:
+            base_key, variant = model_key, "v01"
+
         roots = (
             "images/renders/{}".format(model_key),
             "renders/{}".format(model_key),
+            "renders/{}".format(base_key),
             "images/{}".format(model_key),
         )
-        stems = (
-            asset_id,
-            "{}-v01".format(asset_id),
-            "{}-v02".format(asset_id),
-            "{}-v03".format(asset_id),
-        )
+        stems = ["{}-{}".format(asset_id, variant), asset_id]
+        stems += ["{}-{}".format(asset_id, v)
+                  for v in ("v01", "v02", "v03") if v != variant]
         exts = ("png", "webp", "jpg")
 
         if kind == "scene":
@@ -341,7 +356,7 @@ init -10 python:
             if vn_resolve_render_path("fg", ck, model_key):
                 found_fg += 1
         if found_scenes == 0 and found_fg == 0:
-            msg = ___("Conjunto activo: [model_key] — sin imágenes disponibles (pantalla en negro).")
+            msg = ___("Conjunto activo: [model_key] — renders aún no generados (conjunto no disponible; pantalla en negro).")
         else:
             msg = ___("Conjunto activo: [model_key] — [found_scenes] escenas y [found_fg] personajes detectados.")
         _vn_status_cache[cache_key] = msg

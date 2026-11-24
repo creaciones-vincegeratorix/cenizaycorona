@@ -74,11 +74,20 @@ translate japanese strings:
     old "Conjunto de imágenes"
     new "画像セット"
 
-    old "Qwen"
-    new "Qwen"
+    old "Qwen v1"
+    new "Qwen v1"
+
+    old "Qwen v2"
+    new "Qwen v2"
+
+    old "Qwen v3"
+    new "Qwen v3"
 
     old "MiniMax"
     new "MiniMax"
+
+    old "Nano Banana"
+    new "Nano Banana"
 
     old "Pantalla"
     new "画面"
@@ -128,8 +137,8 @@ translate japanese strings:
     old "[config.name!t] — versión [config.version]"
     new "[config.name!t] — バージョン [config.version]"
 
-    old "Novela visual isekai oscura con múltiples finales. Compatible con conjuntos de imágenes generados por Qwen y MiniMax (pantalla en negro si no hay imágenes disponibles)."
-    new "複数の結末を持つダーク・イセカイ・ビジュアルノベル。QwenとMiniMaxが生成した画像セットに対応（画像がない場合は黒画面）。"
+    old "Novela visual isekai oscura con múltiples finales. Compatible con conjuntos de imágenes generados por Qwen (v1-v3), MiniMax y Nano Banana (pantalla en negro si no hay imágenes disponibles)."
+    new "複数の結末を持つダーク・イセカイ・ビジュアルノベル。Qwen（v1-v3）、MiniMax、Nano Bananaが生成した画像セットに対応（画像がない場合は黒画面）。"
 
     old "Hecho con el motor Ren'Py, libre y gratuito."
     new "オープンソースで無料のRen'Pyエンジンで制作。"

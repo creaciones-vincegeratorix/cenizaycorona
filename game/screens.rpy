@@ -306,7 +306,8 @@ screen preferences():
                         action Function(vn_select_language, "japanese")
                         selected (_preferences.language == "japanese")
 
-            ## Selector del conjunto de imágenes renderizadas (qwen / minimax).
+            ## Selector del conjunto de imágenes renderizadas (por defecto qwen-v1;
+            ## minimax y nanobanana aún sin renders).
             vbox:
                 style_prefix "radio"
                 spacing 8
@@ -316,14 +317,27 @@ screen preferences():
 
                 hbox:
                     spacing 14
+                    box_wrap True
 
-                    textbutton _("Qwen"):
-                        id "pref_qwen"
-                        action SetField(persistent, "image_set", "qwen")
+                    textbutton _("Qwen v1"):
+                        id "pref_qwen_v1"
+                        action SetField(persistent, "image_set", "qwen-v1")
+
+                    textbutton _("Qwen v2"):
+                        id "pref_qwen_v2"
+                        action SetField(persistent, "image_set", "qwen-v2")
+
+                    textbutton _("Qwen v3"):
+                        id "pref_qwen_v3"
+                        action SetField(persistent, "image_set", "qwen-v3")
 
                     textbutton _("MiniMax"):
                         id "pref_minimax"
                         action SetField(persistent, "image_set", "minimax")
+
+                    textbutton _("Nano Banana"):
+                        id "pref_nanobanana"
+                        action SetField(persistent, "image_set", "nanobanana")
 
                 text vn_image_set_status() style "pref_note"
 
@@ -444,7 +458,7 @@ screen about():
             text "[config.name!t] — versión [config.version]":
                 style "pref_label"
 
-            text _("Novela visual isekai oscura con múltiples finales. Compatible con conjuntos de imágenes generados por Qwen y MiniMax (pantalla en negro si no hay imágenes disponibles).") style "help_text"
+            text _("Novela visual isekai oscura con múltiples finales. Compatible con conjuntos de imágenes generados por Qwen (v1-v3), MiniMax y Nano Banana (pantalla en negro si no hay imágenes disponibles).") style "help_text"
 
             text _("Hecho con el motor Ren'Py, libre y gratuito.") style "help_text"
 

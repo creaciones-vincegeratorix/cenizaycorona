@@ -22,13 +22,16 @@ testsuite smoke:
 
         assert screen "main_menu"
 
-        ## Preferencias: comprobar selector de conjunto de imágenes (Qwen / MiniMax).
+        ## Preferencias: comprobar selector de conjunto de imágenes
+        ## (qwen-v1/v2/v3, minimax, nanobanana).
         run ShowMenu("preferences")
         pause until screen "preferences"
-        run SetField(persistent, "image_set", "minimax")
-        assert eval (persistent.image_set == "minimax")
-        run SetField(persistent, "image_set", "qwen")
-        assert eval (persistent.image_set == "qwen")
+        run SetField(persistent, "image_set", "nanobanana")
+        assert eval (persistent.image_set == "nanobanana")
+        run SetField(persistent, "image_set", "qwen-v3")
+        assert eval (persistent.image_set == "qwen-v3")
+        run SetField(persistent, "image_set", "qwen-v1")
+        assert eval (persistent.image_set == "qwen-v1")
         run Return()
 
         assert screen "main_menu"
