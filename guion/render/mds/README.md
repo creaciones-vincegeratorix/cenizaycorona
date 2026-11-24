@@ -1,6 +1,12 @@
 # Prompts detallados de imágenes por arco — Ceniza y Corona
 
-Exportación en Markdown de todos los prompts detallados de `guion/render/prompts.json`: **18 personajes foreground** + **222 escenas** = **240 prompts** listos para copiar y pegar.
+Exportación en Markdown de todos los prompts detallados de `guion/render/prompts.json`: **18 personajes foreground** + **222 escenas** = **240 prompts** listos para copiar y pegar, además del prompt dedicado del **Menú Principal** (`00-menu-principal.md`).
+
+## Sistema y Menú Principal
+
+| Archivo | Contenido | Prompts |
+|---|---|---:|
+| [`00-menu-principal.md`](00-menu-principal.md) | Key Art del Menú Principal 16:9 (versión panorámica + alternativa simbólica *vanitas*) | 2 |
 
 ## Carpetas por arco
 
