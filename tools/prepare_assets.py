@@ -43,6 +43,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -81,6 +82,13 @@ MAGICK = shutil.which("magick") or shutil.which("convert") or "magick"
 
 def run(cmd: list[str]) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+
+def temp_name(dst: Path, ext: str) -> Path:
+    """Temporal único por proceso/hilo: dos builds en paralelo no deben pisarse
+    (p. ej. ./build.sh --target windows y --target linux a la vez)."""
+    uniq = f"{os.getpid()}-{threading.get_ident():x}"
+    return dst.with_name(f"{dst.stem}.{uniq}{ext}")
 
 
 def human(n: int) -> str:
@@ -152,7 +160,7 @@ def compress_scene(src: Path, dst: Path, size: int, quality: int) -> int:
     dst.parent.mkdir(parents=True, exist_ok=True)
     ## El temporal debe conservar la extensión final: ImageMagick y ffmpeg
     ## deducen el formato por ella.
-    tmp = dst.with_name(f"{dst.stem}.tmp.jpg")
+    tmp = temp_name(dst, ".tmp.jpg")
     res = run([
         MAGICK, str(src),
         "-resize", f"{size}x{size}>",
@@ -168,7 +176,7 @@ def compress_scene(src: Path, dst: Path, size: int, quality: int) -> int:
 
 def compress_fg(src: Path, dst: Path, size: int, png_quality: str) -> int:
     dst.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dst.with_name(f"{dst.stem}.tmp.png")
+    tmp = temp_name(dst, ".tmp.png")
     res = run([
         MAGICK, str(src),
         "-resize", f"{size}x{size}>",
@@ -199,7 +207,7 @@ def compress_fg(src: Path, dst: Path, size: int, png_quality: str) -> int:
 
 def convert_audio(src: Path, dst: Path, quality: int) -> int:
     dst.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dst.with_name(f"{dst.stem}.tmp.ogg")
+    tmp = temp_name(dst, ".tmp.ogg")
     res = run([
         "ffmpeg", "-y", "-v", "error",
         "-i", str(src),
