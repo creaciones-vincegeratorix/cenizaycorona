@@ -349,9 +349,37 @@ style check_button_text is button_text:
 
 ## Historial ------------------------------------------------------------------------------------
 
+## Etiquetas de texto conservadas en el historial (el resto se filtran).
+define gui.history_allow_tags = { "alt", "noalt", "rt", "rb", "art", "i" }
+
+style history_window is window:
+    background None
+    xalign 0.0
+    xfill True
+    yminimum 0
+    xpadding 10
+    ypadding 6
+
+style history_name_text:
+    color gui.text_color
+    size gui.interface_text_size
+    bold True
+
 style history_text:
     color gui.text_color
     size gui.interface_text_size
+
+style history_jump is button:
+    background None
+    xpadding 8
+    ypadding 2
+
+style history_jump_text is button_text:
+    size gui.quick_button_text_size
+    idle_color gui.accent_color
+    hover_color gui.hover_color
+    selected_color gui.selected_color
+    insensitive_color gui.insensitive_color
 
 ## Notificaciones / omitir ------------------------------------------------------------------------
 

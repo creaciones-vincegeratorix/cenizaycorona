@@ -36,6 +36,19 @@ define config.intra_transition = dissolve
 define config.after_load_transition = None
 define config.end_game_transition = fade
 
+## Historial de diálogos: entradas conservadas en `_history_list` (y, vía
+## scripts/historial.rpy, en persistent.vn_history_log). Sin esta definición
+## Ren'Py no registra el historial y la pantalla Historial siempre está vacía.
+define config.history_length = 250
+
+## La línea que se está mostrando aparece ya en el historial.
+define config.history_current_dialogue = True
+
+## Profundidad del rebobinado, alineada con el historial para que los saltos
+## "Ir a esta línea" alcancen las 250 entradas visibles.
+define config.rollback_length = 250
+define config.hard_rollback_limit = 250
+
 ################################################################################
 ## Compilación.
 

@@ -52,6 +52,9 @@ screen quick_menu():
             textbutton _("G.Cargar") action QuickLoad()
             textbutton _("G.Guardar") action QuickSave()
             textbutton _("Preferencias") action ShowMenu("preferences")
+            textbutton _("Volver al inicio") action Confirm(
+                _("¿Volver al inicio? Se perderá el progreso no guardado."),
+                MainMenu(confirm=False))
 
 
 ################################################################################
@@ -122,6 +125,8 @@ screen navigation():
 
             textbutton _("Cargar") action ShowMenu("load")
 
+            textbutton _("Historial") action ShowMenu("history")
+
             textbutton _("Preferencias") action ShowMenu("preferences")
 
             textbutton _("Acerca de") action ShowMenu("about")
@@ -146,9 +151,13 @@ screen navigation():
 
                 textbutton _("Terminar repetición") action EndReplay(confirm=True)
 
-            elif renpy.variant("large"):
+            else:
 
-                textbutton _("Menú principal") action MainMenu()
+                ## Volver al inicio (menú principal) disponible en todas las
+                ## plataformas, con confirmación para no perder progreso.
+                textbutton _("Volver al inicio") action Confirm(
+                    _("¿Volver al inicio? Se perderá el progreso no guardado."),
+                    MainMenu(confirm=False))
 
             if renpy.variant("medium"):
 
@@ -311,6 +320,18 @@ screen preferences():
                         action Function(vn_select_language, "japanese")
                         selected (_preferences.language == "japanese")
 
+            ## Personajes (sprites fg): por defecto no se muestran, sólo los
+            ## fondos. Al activarlos aparecen en su escena actual.
+            vbox:
+                style_prefix "check"
+
+                label _("Personajes"):
+                    style "pref_label"
+
+                textbutton _("Mostrar personajes") action [
+                    ToggleField(persistent, "vn_show_fg", true_value=True, false_value=False),
+                    Function(renpy.restart_interaction)]
+
             ## Selector del conjunto de imágenes renderizadas (por defecto qwen-v1;
             ## minimax y nanobanana aún sin renders).
             vbox:
@@ -422,6 +443,36 @@ screen preferences():
 ################################################################################
 ## Historial.
 
+## Fila del historial: hablante con su color, texto de la línea y (en partida,
+## cuando la línea es alcanzable) un botón para rebobinar hasta ella.
+screen vn_history_row(who, what, color, rid):
+
+    window:
+        style "history_window"
+
+        vbox:
+            spacing 2
+
+            if who:
+
+                text who:
+                    style "history_name_text"
+                    substitute False
+                    color (color or gui.text_color)
+
+            text renpy.filter_text_tags(what, allow=gui.history_allow_tags):
+                style "history_text"
+                substitute False
+
+            if rid is not None:
+
+                textbutton _("Ir a esta línea"):
+                    style "history_jump"
+                    text_style "history_jump_text"
+                    action RollbackToIdentifier(rid)
+                    sensitive (renpy.get_identifier_checkpoints(rid) is not None)
+
+
 screen history():
 
     tag menu
@@ -437,15 +488,37 @@ screen history():
             ## la primera vez.
             $ _("El historial está vacío.")
 
-            for h in _history_list:
+            if main_menu:
 
-                if h.who:
-                    text "[h.who!t]: [h.what!t]"
-                else:
-                    text "[h.what!t]"
+                ## Fuera de partida no hay rebobinado: se muestra el registro
+                ## persistente acumulado entre sesiones (sólo lectura).
+                for h in persistent.vn_history_log:
 
-            if not _history_list:
-                text _("El historial está vacío.")
+                    use vn_history_row(h.get("who"), h.get("what"), h.get("who_color"), None)
+
+                if not persistent.vn_history_log:
+
+                    text _("El historial está vacío.")
+
+                if persistent.vn_history_log:
+
+                    textbutton _("Borrar historial"):
+                        style "history_jump"
+                        text_style "history_jump_text"
+                        action Confirm(
+                            _("¿Borrar el historial guardado?"),
+                            Function(vn_history_clear))
+
+            else:
+
+                ## En partida: el diálogo de la sesión actual, con saltos.
+                for h in _history_list:
+
+                    use vn_history_row(h.who, h.what, (h.who_args or {}).get("color"), h.rollback_identifier)
+
+                if not _history_list:
+
+                    text _("El historial está vacío.")
 
 
 ################################################################################
@@ -560,3 +633,16 @@ screen confirm(message, yes_action, no_action):
     key "K_RETURN" action yes_action
     key "K_SPACE" action yes_action
     key "K_ESCAPE" action no_action
+
+
+################################################################################
+## Pantalla final de la novela: volver al inicio (menú principal).
+
+screen vn_fin_menu():
+
+    vbox:
+        style_prefix "navigation"
+        xalign 0.5
+        yalign 0.9
+
+        textbutton _("Volver al inicio") action MainMenu(confirm=False)

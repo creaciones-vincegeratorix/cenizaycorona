@@ -32,6 +32,15 @@ testsuite smoke:
         assert eval (persistent.image_set == "qwen-v3")
         run SetField(persistent, "image_set", "qwen-v1")
         assert eval (persistent.image_set == "qwen-v1")
+
+        ## Preferencia de personajes (fg): por defecto desactivados.
+        run SetField(persistent, "vn_show_fg", False)
+        assert eval (persistent.vn_show_fg is False)
+        click "Mostrar personajes"
+        assert eval (persistent.vn_show_fg is True) timeout 5.0
+        click "Mostrar personajes"
+        assert eval (persistent.vn_show_fg is False) timeout 5.0
+
         run Return()
 
         assert screen "main_menu"
@@ -46,6 +55,8 @@ testsuite smoke:
         ## Pantallas del menú de juego.
         run ShowMenu("history")
         pause until screen "history"
+        ## El historial recoge el diálogo ya mostrado.
+        assert "La oficina de trámites"
         run Return()
 
         run ShowMenu("save")
@@ -68,6 +79,19 @@ testsuite smoke:
         run Quit(confirm=True)
         pause until screen "confirm"
         click "No"
+
+        ## Volver al inicio: menú rápido -> confirmación -> menú principal.
+        click "Volver al inicio"
+        pause until screen "confirm"
+        click "Sí"
+        pause until screen "main_menu"
+
+        ## Historial accesible desde el menú principal (registro persistente).
+        run ShowMenu("history")
+        pause until screen "history"
+        assert "La oficina de trámites"
+        run Return()
+        assert screen "main_menu"
 
     ## Debe ejecutarse el último: cambia el idioma activo.
     testcase language_switch:

@@ -44,8 +44,11 @@ translate japanese strings:
     old "Terminar repetición"
     new "リプレイを終了"
 
-    old "Menú principal"
-    new "メインメニュー"
+    old "Volver al inicio"
+    new "タイトルへ戻る"
+
+    old "¿Volver al inicio? Se perderá el progreso no guardado."
+    new "タイトルへ戻りますか？ 未セーブの進行状況は失われます。"
 
     old "Volver"
     new "戻る"
@@ -70,6 +73,12 @@ translate japanese strings:
 
     old "Idioma"
     new "言語"
+
+    old "Personajes"
+    new "キャラクター"
+
+    old "Mostrar personajes"
+    new "キャラクターを表示"
 
     old "Conjunto de imágenes"
     new "画像セット"
@@ -133,6 +142,15 @@ translate japanese strings:
 
     old "El historial está vacío."
     new "履歴はありません。"
+
+    old "Ir a esta línea"
+    new "この行へ移動"
+
+    old "Borrar historial"
+    new "履歴を削除"
+
+    old "¿Borrar el historial guardado?"
+    new "保存された履歴を削除しますか？"
 
     old "[config.name!t] — versión [config.version]"
     new "[config.name!t] — バージョン [config.version]"

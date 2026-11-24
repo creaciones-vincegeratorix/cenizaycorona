@@ -12,6 +12,10 @@
 ## Si no existe la imagen solicitada, muestra una pantalla en negro (escenas)
 ## o nada transparente (personajes FG).
 
+## Mostrar los personajes (sprites fg). Por defecto desactivado: sólo se ven los
+## fondos. Configurable en Preferencias ("Mostrar personajes").
+default persistent.vn_show_fg = False
+
 init -10 python:
     import os
 
@@ -373,6 +377,10 @@ init -10 python:
         return Solid("#000000"), None
 
     def _vn_fg_displayable(st, at, char_key):
+        ## Preferencia "Mostrar personajes": con False no se renderiza ningún
+        ## sprite fg (los `show fg ...` del guion siguen siendo inocuos).
+        if not getattr(persistent, 'vn_show_fg', False):
+            return Null(), None
         path = vn_resolve_render_path("fg", char_key)
         if path:
             return Transform(path, ysize=620, fit="contain", xalign=0.5, yalign=1.0), None

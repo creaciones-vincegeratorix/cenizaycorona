@@ -44,8 +44,11 @@ translate english strings:
     old "Terminar repetición"
     new "End Replay"
 
-    old "Menú principal"
-    new "Main Menu"
+    old "Volver al inicio"
+    new "Back to Title"
+
+    old "¿Volver al inicio? Se perderá el progreso no guardado."
+    new "Back to the title screen? Unsaved progress will be lost."
 
     old "Volver"
     new "Return"
@@ -70,6 +73,12 @@ translate english strings:
 
     old "Idioma"
     new "Language"
+
+    old "Personajes"
+    new "Characters"
+
+    old "Mostrar personajes"
+    new "Show characters"
 
     old "Conjunto de imágenes"
     new "Image set"
@@ -133,6 +142,15 @@ translate english strings:
 
     old "El historial está vacío."
     new "The history is empty."
+
+    old "Ir a esta línea"
+    new "Jump to this line"
+
+    old "Borrar historial"
+    new "Clear history"
+
+    old "¿Borrar el historial guardado?"
+    new "Delete the saved history?"
 
     old "[config.name!t] — versión [config.version]"
     new "[config.name!t] — version [config.version]"

@@ -27,9 +27,6 @@ IGNORE = {
     "日本語",
     "Elige tu idioma\\nChoose your language\\n言語を選択してください",
     "Puedes cambiarlo después en Preferencias\\nYou can change it later in Preferences\\nあとで「設定」から変更できます",
-    # Filas del historial: pura interpolación, sin texto humano.
-    "[h.who!t]: [h.what!t]",
-    "[h.what!t]",
 }
 
 RE_STR = r'"((?:[^"\\]|\\.)*)"'  # literal entre comillas, con escapes

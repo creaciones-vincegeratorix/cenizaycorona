@@ -106,6 +106,7 @@ label start:
 
     scene black
     $ reset_story_flags()
+    $ vn_history_reset()
     $ vn_next_arc = "arco_0"
 
     while vn_next_arc:
@@ -190,5 +191,8 @@ label fin_novela:
         centered "{size=36}{b}[vn_final_alcanzado!t]{/b}{/size}\n\n{size=24}Ceniza y Corona{/size}"
     else:
         centered "{size=36}{b}FIN{/b}{/size}\n\n{size=24}Ceniza y Corona{/size}"
+
+    ## Volver al inicio (menú principal).
+    call screen vn_fin_menu
 
     return
