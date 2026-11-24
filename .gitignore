@@ -31,8 +31,9 @@ __pycache__/
 
 # artefactos de renderizado y pesos descargados
 batch_render.log.jsonl
-renders/
-guion/render/models/
+nohup.out
+#renders/
+#guion/render/models/
 *.gguf
 *.safetensors
 *.part
