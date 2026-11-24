@@ -7,6 +7,17 @@
 init python:
     gui.init(1280, 720)
 
+    ## Grupo de fuentes común a TODOS los idiomas: DejaVuSans para latín y
+    ## NotoSansJP como respaldo CJK. Sin esto, textos como "日本語" se ven como
+    ## rectángulos (tofu) cuando el idioma activo es español o inglés, porque
+    ## la fuente NotoSansJP sólo se aplicaba con el idioma japonés activo
+    ## (game/tl/japanese/style.rpy, que conserva los saltos de línea CJK).
+    from renpy.text.font import FontGroup
+
+    vn_font_group = FontGroup()
+    vn_font_group.add("DejaVuSans.ttf", 0, 0x2FFF)
+    vn_font_group.add("fonts/NotoSansJP-Regular.otf", 0x3000, 0x10FFFF)
+
 ################################################################################
 ## Colores (fondo oscuro, letras blancas).
 
@@ -61,6 +72,10 @@ define gui.slider_width = 360
 
 ################################################################################
 ## Estilos.
+
+## Tipografía base (grupo latín + respaldo CJK, ver arriba).
+style default:
+    font vn_font_group
 
 ## Ventana de diálogo --------------------------------------------------------
 

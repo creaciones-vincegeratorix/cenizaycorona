@@ -61,6 +61,11 @@ screen choice(items):
 
     style_prefix "choice"
 
+    ## Música de decisiones (bgm.rpy): silencio tenso mientras el menú está
+    ## abierto y pista de la escena al cerrarlo.
+    on "show" action Function(vn_bgm_on_choice)
+    on "hide" action Function(vn_bgm_restore_scene)
+
     vbox:
 
         for i in items:
