@@ -3,7 +3,7 @@
 
 label a6b_e5_1:
     $ vn_current_scene = "a6b_e5_1"
-    $ save_name = "Arco 6b · Tarem, seis meses después"
+    $ save_name = _("Arco 6b · Tarem, seis meses después")
     scene bg a6b_e5_1 with fade
 
     "{i}La aldea reconstruida a medias: las casas de madera nuevas, los campos arados, la ceniza blanca mezclada con la tierra negra. La campana nueva, de bronce, suena a las seis.{/i}"

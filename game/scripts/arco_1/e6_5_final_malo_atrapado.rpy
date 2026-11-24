@@ -2,7 +2,7 @@
 
 label a1_e6_5:
     $ vn_current_scene = "a1_e6_5"
-    $ save_name = "Arco 1 · Final malo: Atrapado en casa"
+    $ save_name = _("Arco 1 · Final malo: Atrapado en casa")
     scene bg a1_e6_5 with fade
 
     show fg duran at center with dissolve

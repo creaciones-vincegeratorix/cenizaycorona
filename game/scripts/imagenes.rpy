@@ -327,10 +327,11 @@ init -10 python:
     _vn_status_cache = {}
 
     def vn_image_set_status():
-        """Devuelve un texto descriptivo para la pantalla de Preferencias."""
+        """Devuelve un texto descriptivo (traducible) para la pantalla de Preferencias."""
         model_key = vn_get_image_set()
-        if model_key in _vn_status_cache:
-            return _vn_status_cache[model_key]
+        cache_key = (model_key, _preferences.language)
+        if cache_key in _vn_status_cache:
+            return _vn_status_cache[cache_key]
         found_scenes = 0
         for sid in VN_SCENE_IDS.values():
             if vn_resolve_render_path("scene", sid, model_key):
@@ -340,12 +341,10 @@ init -10 python:
             if vn_resolve_render_path("fg", ck, model_key):
                 found_fg += 1
         if found_scenes == 0 and found_fg == 0:
-            msg = "Conjunto activo: {} — sin imágenes disponibles (pantalla en negro).".format(model_key)
+            msg = ___("Conjunto activo: [model_key] — sin imágenes disponibles (pantalla en negro).")
         else:
-            msg = "Conjunto activo: {} — {} escenas y {} personajes detectados.".format(
-                model_key, found_scenes, found_fg
-            )
-        _vn_status_cache[model_key] = msg
+            msg = ___("Conjunto activo: [model_key] — [found_scenes] escenas y [found_fg] personajes detectados.")
+        _vn_status_cache[cache_key] = msg
         return msg
 
     def _vn_scene_displayable(st, at, scene_id):

@@ -1,6 +1,6 @@
 label a4_e6_1:
     $ vn_current_scene = "a4_e6_1"
-    $ save_name = "Arco 4 · Lo que hay que hacer antes"
+    $ save_name = _("Arco 4 · Lo que hay que hacer antes")
     scene bg a4_e6_1 with fade
 
     "{i}Capítulo 6 — La transposición.{/i}"

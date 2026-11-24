@@ -3,7 +3,7 @@
 
 label a5_e3_2:
     $ vn_current_scene = "a5_e3_2"
-    $ save_name = "Arco 5 · El general Varga"
+    $ save_name = _("Arco 5 · El general Varga")
     scene bg a5_e3_2 with fade
 
     "{i}Varga no es un villano. Varga es un hombre de cincuenta y tres años que perdió a su hermano en la Zona de Conflicto y que hace la guerra como quien firma facturas: sin odio, sin prisa, sin descanso.{/i}"

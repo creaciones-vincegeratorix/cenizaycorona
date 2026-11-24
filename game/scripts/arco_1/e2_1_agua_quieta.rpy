@@ -2,7 +2,7 @@
 
 label a1_e2_1:
     $ vn_current_scene = "a1_e2_1"
-    $ save_name = "Arco 1 · El agua quieta"
+    $ save_name = _("Arco 1 · El agua quieta")
     scene bg a1_e2_1 with fade
 
     "{i}Un pozo, en el patio de una casa de labranza donde el cuerpo pide noche. La dueña, una viuda, le da cena. El cuerpo come; yo noto el sabor como un testigo. Después, la dueña le enseña un espejo de bronce, pequeño, de mano, que cuelga de la pared.{/i}"

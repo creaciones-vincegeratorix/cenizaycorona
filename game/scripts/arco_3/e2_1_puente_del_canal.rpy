@@ -1,7 +1,7 @@
 label a3_e2_1:
 
     $ vn_current_scene = "a3_e2_1"
-    $ save_name = "Arco 3 · El puente del canal"
+    $ save_name = _("Arco 3 · El puente del canal")
 
     scene bg a3_e2_1 with fade
 

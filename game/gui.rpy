@@ -295,6 +295,19 @@ style slider is bar:
     right_bar '#121218'
     thumb '#ffffff'
 
+## Barras de scroll (viewports de Preferencias/Historial). Sin estas medidas,
+## la barra por defecto se estira sobre todo el viewport y captura los clics
+## del contenido.
+style scrollbar is bar:
+    ysize 14
+    background '#1c1c24'
+    left_bar gui.accent_color
+    right_bar '#121218'
+    thumb '#ffffff'
+
+style vscrollbar is scrollbar:
+    xsize 14
+
 style radio_button is button:
     background gui.button_idle_background
     hover_background gui.button_hover_background

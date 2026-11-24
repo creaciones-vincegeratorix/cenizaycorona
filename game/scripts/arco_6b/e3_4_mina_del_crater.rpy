@@ -3,7 +3,7 @@
 
 label a6b_e3_4:
     $ vn_current_scene = "a6b_e3_4"
-    $ save_name = "Arco 6b · La mina del cráter"
+    $ save_name = _("Arco 6b · La mina del cráter")
     scene bg a6b_e3_4 with fade
 
     "{i}La mina: una boca en la montaña, con vagonetas y raíles. Dentro, el aire huele a azufre y a algo dulce. Los esclavos trabajan con picos. Los capataces son demonios menores, con látigos de hueso.{/i}"

@@ -1,7 +1,7 @@
 label a3_e6_3:
 
     $ vn_current_scene = "a3_e6_3"
-    $ save_name = "Arco 3 · La transformación"
+    $ save_name = _("Arco 3 · La transformación")
 
     scene bg a3_e6_3 with fade
     show fg eberardo_poseido at left with dissolve
@@ -23,7 +23,7 @@ label a3_e6_3:
 
     sera "¿Qué?"
 
-    k "Gracias."
+    k "Gracias.{#cena}"
 
     sera "No he oído nada."
 

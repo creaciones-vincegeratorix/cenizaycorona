@@ -3,7 +3,7 @@
 
 label a6_e3_2:
     $ vn_current_scene = "a6_e3_2"
-    $ save_name = "Arco 6 · La conversación con la sombra"
+    $ save_name = _("Arco 6 · La conversación con la sombra")
     scene bg a6_e3_2 with fade
 
     "{i}La mandan a traerla. Tardan ocho meses. Llega viva, que es un milagro pequeño y Kazuki odia los milagros pequeños porque dan esperanza y la esperanza es pegajosa.{/i}"

@@ -2,7 +2,7 @@
 
 label a1_e2_2:
     $ vn_current_scene = "a1_e2_2"
-    $ save_name = "Arco 1 · El inquilino"
+    $ save_name = _("Arco 1 · El inquilino")
     scene bg a1_e2_2 with fade
 
     show fg eberardo at center with dissolve

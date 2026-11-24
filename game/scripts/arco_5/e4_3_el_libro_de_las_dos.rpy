@@ -3,7 +3,7 @@
 
 label a5_e4_3:
     $ vn_current_scene = "a5_e4_3"
-    $ save_name = "Arco 5 · El libro de las dos"
+    $ save_name = _("Arco 5 · El libro de las dos")
     scene bg a5_e4_3 with fade
 
     "{i}Mientras tanto, en el cráter, Sera lleva su propio libro. Y en ese libro hay una lista que nadie más ha hecho.{/i}"

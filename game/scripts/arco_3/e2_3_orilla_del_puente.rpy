@@ -1,7 +1,7 @@
 label a3_e2_3:
 
     $ vn_current_scene = "a3_e2_3"
-    $ save_name = "Arco 3 · La orilla del puente"
+    $ save_name = _("Arco 3 · La orilla del puente")
 
     scene bg a3_e2_3 with fade
     show fg sera at center with dissolve
@@ -20,7 +20,7 @@ label a3_e2_3:
 
     sera "Vete. Dile a tu intermediario que el precio ha subido. Que no es oro: es sangre. Que la próxima vez que mande perros, que mande perros más grandes."
 
-    "Cazador grande" "¿Quién eres?"
+    "Cazador grande" "¿Quién eres?{#cazador}"
 
     sera "Nadie. Una mujer en un puente."
 

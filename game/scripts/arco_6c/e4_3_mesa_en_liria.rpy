@@ -3,7 +3,7 @@
 label a6c_e4_3:
 
     $ vn_current_scene = "a6c_e4_3"
-    $ save_name = "Arco 6c · La mesa en Liria"
+    $ save_name = _("Arco 6c · La mesa en Liria")
     scene bg a6c_e4_3 with fade
 
     "{i}La aldea de Liria, en el valle de Brumalbajo. La aldea está quemada desde el primer arco: las casas son cajas de ceniza, la iglesia es una boca sin dientes, el pozo está tapado con una viga.{/i}"
@@ -30,7 +30,7 @@ label a6c_e4_3:
 
     elena "Eres tú."
 
-    sera "Soy yo."
+    sera "Soy yo.{#sera}"
 
     elena "¿La del señor?"
 
@@ -42,7 +42,7 @@ label a6c_e4_3:
 
     elena "{i}(Sin moverse){/i} Mi hermana tenía ocho años. Mi padre tenía cuarenta. Mi madre tenía una casa. No los van a devolver."
 
-    sera "No."
+    sera "No.{#negacion}"
 
     elena "¿Y tú crees que esto es paz?"
 

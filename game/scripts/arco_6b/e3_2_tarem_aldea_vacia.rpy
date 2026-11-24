@@ -3,7 +3,7 @@
 
 label a6b_e3_2:
     $ vn_current_scene = "a6b_e3_2"
-    $ save_name = "Arco 6b · Tarem, la aldea vacía"
+    $ save_name = _("Arco 6b · Tarem, la aldea vacía")
     scene bg a6b_e3_2 with fade
 
     if not vn_ren_libero_aldeas:

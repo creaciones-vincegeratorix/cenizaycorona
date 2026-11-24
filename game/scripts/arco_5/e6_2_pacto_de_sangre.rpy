@@ -3,7 +3,7 @@
 
 label a5_e6_2:
     $ vn_current_scene = "a5_e6_2"
-    $ save_name = "Arco 5 · El pacto de sangre"
+    $ save_name = _("Arco 5 · El pacto de sangre")
     scene bg a5_e6_2 with fade
 
     "{i}El asalto se produce de noche y se salda con tres mil muertos de cada lado y con la fortaleza abierta por una puerta falsa. Dentro, la guarnición se rinde con condiciones.{/i}"

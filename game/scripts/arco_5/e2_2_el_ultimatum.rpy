@@ -3,7 +3,7 @@
 
 label a5_e2_2:
     $ vn_current_scene = "a5_e2_2"
-    $ save_name = "Arco 5 · El ultimátum"
+    $ save_name = _("Arco 5 · El ultimátum")
     scene bg a5_e2_2 with fade
 
     "{i}El pueblo se ha reunido en la plaza, delante de la iglesia. Han dejado las puertas abiertas. Eso es peor que cerrarlas.{/i}"

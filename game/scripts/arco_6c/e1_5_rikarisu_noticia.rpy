@@ -3,7 +3,7 @@
 label a6c_e1_5:
 
     $ vn_current_scene = "a6c_e1_5"
-    $ save_name = "Arco 6c · Rikarisu, la noticia"
+    $ save_name = _("Arco 6c · Rikarisu, la noticia")
     scene bg a6c_e1_5 with fade
 
     "{i}El trono. Kazuki está de pie, mirando el mapa. Un mensajero demonio, pequeño, de la tribu Migurd, espera de rodillas con una bandeja de bronce.{/i}"

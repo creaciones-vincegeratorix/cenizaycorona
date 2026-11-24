@@ -1,6 +1,6 @@
 label a4_e6_2:
     $ vn_current_scene = "a4_e6_2"
-    $ save_name = "Arco 4 · El sitio donde caben dos almas"
+    $ save_name = _("Arco 4 · El sitio donde caben dos almas")
     scene bg a4_e6_2 with fade
 
     "{i}El ritual tiene tres partes y las tres son ridículas: hay que nombrar al muerto, hay que nombrarse, y hay que querer ir.{/i}"

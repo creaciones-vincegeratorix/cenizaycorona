@@ -2,7 +2,7 @@
 
 label a1_e6_4:
     $ vn_current_scene = "a1_e6_4"
-    $ save_name = "Arco 1 · Final malo: La confesión"
+    $ save_name = _("Arco 1 · Final malo: La confesión")
     scene bg a1_e6_4 with fade
 
     "{i}El cuerpo abre los brazos. El cuerpo confiesa. La confesión sale en la voz de Eberardo, con las palabras de Eberardo, y por un instante el cuerpo es de Eberardo otra vez, y el inquilino se queda en un rincón.{/i}"

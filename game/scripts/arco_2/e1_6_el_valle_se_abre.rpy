@@ -2,7 +2,7 @@
 
 label a2_e1_6:
     $ vn_current_scene = "a2_e1_6"
-    $ save_name = "Arco 2 · El valle se abre"
+    $ save_name = _("Arco 2 · El valle se abre")
     scene bg a2_e1_6 with fade
 
     "{i}El hayedo. La luz cae en láminas. Un cartel clavado en un poste, con una cara borrosa.{/i}"

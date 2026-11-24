@@ -2,7 +2,7 @@
 
 label a2_e5_3:
     $ vn_current_scene = "a2_e5_3"
-    $ save_name = "Arco 2 · Decisión: el precio"
+    $ save_name = _("Arco 2 · Decisión: el precio")
     scene bg a2_e5_3 with fade
 
     "{i}La habitación de huéspedes. Las monedas sobre la manta. El espejo. El cuerpo, temblando un poco.{/i}"

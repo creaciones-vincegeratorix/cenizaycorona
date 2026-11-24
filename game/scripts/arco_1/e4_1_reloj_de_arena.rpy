@@ -2,7 +2,7 @@
 
 label a1_e4_1:
     $ vn_current_scene = "a1_e4_1"
-    $ save_name = "Arco 1 · El reloj de arena"
+    $ save_name = _("Arco 1 · El reloj de arena")
     scene bg a1_e4_1 with fade
 
     "{i}El tiempo pasa en la casa como pasa el agua en un canal: con una monotonía que gasta. El cuerpo cura a los vecinos, reza la misa de los domingos, come el cocido, canta una canción a la que le faltan palabras.{/i}"

@@ -8,6 +8,11 @@ testsuite smoke:
 
     setup:
         $ _test.timeout = 25.0
+        $ renpy.change_language(None)
+        ## El selector de idioma del primer arranque (o el menú si ya eligió).
+        skip until screen "language_select" or screen "main_menu"
+        if screen "language_select":
+            click "Español"
         skip until screen "main_menu"
 
     teardown:
@@ -60,3 +65,40 @@ testsuite smoke:
         run Quit(confirm=True)
         pause until screen "confirm"
         click "No"
+
+    ## Debe ejecutarse el último: cambia el idioma activo.
+    testcase language_switch:
+
+        ## full_flow termina en partida: volver al menú principal.
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        assert screen "main_menu"
+
+        ## Cambio de idioma desde Preferencias (i18n), con los botones reales.
+        run ShowMenu("preferences")
+        pause until screen "preferences"
+        assert eval (_preferences.language is None)
+
+        click "English"
+        assert eval (_preferences.language == "english") timeout 5.0
+
+        click "日本語"
+        assert eval (_preferences.language == "japanese") timeout 5.0
+
+        click "Español"
+        assert eval (_preferences.language is None) timeout 5.0
+
+        ## El texto del juego se traduce (menú de decisiones de Arco 0).
+        run Return()
+        assert screen "main_menu"
+        run Start()
+        advance until screen "choice"
+        $ renpy.change_language("english")
+        assert "Write the list" timeout 5.0
+        assert "Escribir la lista" raw
+        $ renpy.change_language("japanese")
+        assert "リストを書く" timeout 5.0
+
+        ## Restauración del idioma fuente.
+        $ renpy.change_language(None)
+        assert "Escribir la lista" timeout 5.0

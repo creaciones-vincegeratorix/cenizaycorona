@@ -1,6 +1,6 @@
 label a7_e1_1:
     $ vn_current_scene = "a7_e1_1"
-    $ save_name = "Final Malo 1 · Vestíbulo de Liria"
+    $ save_name = _("Final Malo 1 · Vestíbulo de Liria")
     scene bg a7_e1_1 with fade
 
     "{i}El golpe en la puerta. No uno. Tres. Tres golpes pausados de un hombre que no tiene prisa porque sabe que la casa no tiene por dónde salir.{/i}"

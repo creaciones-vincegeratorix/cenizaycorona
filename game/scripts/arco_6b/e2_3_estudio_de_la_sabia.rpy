@@ -3,7 +3,7 @@
 
 label a6b_e2_3:
     $ vn_current_scene = "a6b_e2_3"
-    $ save_name = "Arco 6b · El estudio de la sabia"
+    $ save_name = _("Arco 6b · El estudio de la sabia")
     scene bg a6b_e2_3 with fade
 
     "{i}Libros hasta el techo. Frascos de cosas que no tienen nombre. Un globo terráqueo con los cinco continentes, y una mancha de tinta en el océano: \"aquí no se navega\". Veyra, con el bastón de hierro, lee un libro que no tiene cubierta.{/i}"

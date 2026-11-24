@@ -2,7 +2,7 @@
 
 label a1_e1_3:
     $ vn_current_scene = "a1_e1_3"
-    $ save_name = "Arco 1 · El primer oficio"
+    $ save_name = _("Arco 1 · El primer oficio")
     scene bg a1_e1_3 with fade
 
     "{i}Carretera. Un sol blanco, sin calor. El cuerpo camina solo; yo voy dentro. A cada rato, la mano hace la cruz al pasar junto a una ermita. A cada rato, la cabeza se descubre al pasar junto a un muerto.{/i}"

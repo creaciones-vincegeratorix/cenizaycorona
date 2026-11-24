@@ -2,7 +2,7 @@
 
 label a2_e1_4:
     $ vn_current_scene = "a2_e1_4"
-    $ save_name = "Arco 2 · El río"
+    $ save_name = _("Arco 2 · El río")
     scene bg a2_e1_4 with fade
 
     "{i}Agua negra. Piedras que se mueven. El frío entra por las botas y sube. Alguien grita lejos.{/i}"

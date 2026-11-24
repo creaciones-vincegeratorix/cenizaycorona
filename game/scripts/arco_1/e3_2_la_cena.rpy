@@ -2,7 +2,7 @@
 
 label a1_e3_2:
     $ vn_current_scene = "a1_e3_2"
-    $ save_name = "Arco 1 · La cena"
+    $ save_name = _("Arco 1 · La cena")
     scene bg a1_e3_2 with fade
 
     "{i}La mesa. Pan, cocido, una jarra de vino aguado. Mara sirve. El cuerpo se sienta en la cabecera, el sitio de Eberardo. Luz a un lado, Elena al otro, Mara enfrente.{/i}"

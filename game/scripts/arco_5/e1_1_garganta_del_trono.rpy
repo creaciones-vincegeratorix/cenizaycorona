@@ -3,7 +3,7 @@
 
 label a5_e1_1:
     $ vn_current_scene = "a5_e1_1"
-    $ save_name = "Arco 5 · La garganta del trono"
+    $ save_name = _("Arco 5 · La garganta del trono")
     scene bg a5_e1_1 with fade
 
     "{i}El sonido de agua subterránea es constante, como una cuenta que nadie termina de pagar. Antorchas de fuego verde arden en cuencos de basalto.{/i}"

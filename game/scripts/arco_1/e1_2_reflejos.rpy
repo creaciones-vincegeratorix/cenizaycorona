@@ -2,7 +2,7 @@
 
 label a1_e1_2:
     $ vn_current_scene = "a1_e1_2"
-    $ save_name = "Arco 1 · Reflejos"
+    $ save_name = _("Arco 1 · Reflejos")
     scene bg a1_e1_2 with fade
 
     "{i}La molinera guía al cuerpo por un pasillo de tierra. Una puerta. Una habitación con un niño dormido, una madre arrodillada, una vela. El niño tiene la frente ardiendo. La madre llora en silencio, de los que no quieren molestar.{/i}"

@@ -1,6 +1,6 @@
 label a4_e1_2:
     $ vn_current_scene = "a4_e1_2"
-    $ save_name = "Arco 4 · El campamento Arralla"
+    $ save_name = _("Arco 4 · El campamento Arralla")
     scene bg a4_e1_2 with fade
 
     "{i}Una hondonada entre colinas de basalto. Tipis de piel curtida con maná cosido en las costuras: la piel brilla, parpadea, se encoge con el viento. Hay huesos apilados en pirámides pequeñas, no como trofeos, sino como leña.{/i}"

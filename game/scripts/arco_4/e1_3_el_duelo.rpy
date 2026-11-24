@@ -1,6 +1,6 @@
 label a4_e1_3:
     $ vn_current_scene = "a4_e1_3"
-    $ save_name = "Arco 4 · El duelo"
+    $ save_name = _("Arco 4 · El duelo")
     scene bg a4_e1_3 with fade
 
     "{i}La hondonada se limpia sola: los demonios apartan las pieles, apagan los fuegos, dejan un círculo de ceniza. No hay reglas escritas. Las reglas son: no magia de tiempo (nadie la tiene), no aliados dentro del círculo, y el perdedor se convierte en el plato.{/i}"

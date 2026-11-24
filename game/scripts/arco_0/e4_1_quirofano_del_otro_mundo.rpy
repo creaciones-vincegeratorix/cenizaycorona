@@ -3,7 +3,7 @@
 
 label a0_e4_1:
     $ vn_current_scene = "a0_e4_1"
-    $ save_name = "Arco 0 · El quirófano del otro mundo"
+    $ save_name = _("Arco 0 · El quirófano del otro mundo")
     scene bg a0_e4_1 with fade
 
     "{i}Y entonces los sonidos se ordenan. Se oye una campana lejana, no la campana del altar, otra campana, una campana de iglesia, pero más profunda, más honda, y se oye un murmullo, una lengua que no conozco, una lengua de vocales largas y consonantes suaves, como agua.{/i}"

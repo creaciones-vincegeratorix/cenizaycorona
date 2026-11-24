@@ -3,7 +3,7 @@
 
 label a5_e4_2:
     $ vn_current_scene = "a5_e4_2"
-    $ save_name = "Arco 5 · El encuentro que no hay"
+    $ save_name = _("Arco 5 · El encuentro que no hay")
     scene bg a5_e4_2 with fade
 
     "{i}Una noche, en una taberna fronteriza que pertenece a los dos bandos a la vez porque pertenecer a uno solo es mal negocio, Sera se sienta a tomar vino y al otro lado de la mesa está la condesa.{/i}"

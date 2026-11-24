@@ -3,7 +3,7 @@
 
 label a5_e5_1:
     $ vn_current_scene = "a5_e5_1"
-    $ save_name = "Arco 5 · Brumalbajo, otra vez"
+    $ save_name = _("Arco 5 · Brumalbajo, otra vez")
     scene bg a5_e5_1 with fade
 
     "{i}El valle donde nació todo. La niebla del valle. La misma niebla de aquella madrugada en que un cuerpo prestado salió por la ventana de una casa de adobe con una higuera.{/i}"

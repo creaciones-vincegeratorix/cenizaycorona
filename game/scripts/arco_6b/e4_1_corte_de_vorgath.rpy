@@ -3,7 +3,7 @@
 
 label a6b_e4_1:
     $ vn_current_scene = "a6b_e4_1"
-    $ save_name = "Arco 6b · La corte de Vorgath"
+    $ save_name = _("Arco 6b · La corte de Vorgath")
     scene bg a6b_e4_1 with fade
 
     "{i}El castillo por dentro: columnas de obsidiana, escaleras que suben y bajan al mismo sitio, un techo que es un cielo pintado de rojo.{/i}"

@@ -3,7 +3,7 @@
 
 label a5_e2_1:
     $ vn_current_scene = "a5_e2_1"
-    $ save_name = "Arco 5 · Los exploradores"
+    $ save_name = _("Arco 5 · Los exploradores")
     scene bg a5_e2_1 with fade
 
     "{i}Viento seco, olor a polvo y a estiércol. Un camino de herradura que baja de la Cordillera del Dragón Rojo.{/i}"

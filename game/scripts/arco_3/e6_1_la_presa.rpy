@@ -1,7 +1,7 @@
 label a3_e6_1:
 
     $ vn_current_scene = "a3_e6_1"
-    $ save_name = "Arco 3 · La presa"
+    $ save_name = _("Arco 3 · La presa")
 
     scene bg a3_e6_1 with fade
     show fg sera at center with dissolve

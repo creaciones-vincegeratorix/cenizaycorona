@@ -2,7 +2,7 @@
 
 label a2_e5_4:
     $ vn_current_scene = "a2_e5_4"
-    $ save_name = "Arco 2 · Opción A: la campaña"
+    $ save_name = _("Arco 2 · Opción A: la campaña")
     scene bg a2_e5_4 with fade
 
     "{i}Un campamento de campaña, con tiendas de lona y un hospital de campaña que es un cobertizo. El olor a vino, a hierro, a carne quemada.{/i}"

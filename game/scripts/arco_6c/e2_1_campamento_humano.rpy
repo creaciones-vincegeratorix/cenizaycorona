@@ -3,7 +3,7 @@
 label a6c_e2_1:
 
     $ vn_current_scene = "a6c_e2_1"
-    $ save_name = "Arco 6c · El campamento humano"
+    $ save_name = _("Arco 6c · El campamento humano")
     scene bg a6c_e2_1 with fade
 
     "{i}La tienda de guerra. Un mapa clavado con cuchillos. Alrededor: el general Varga, la condesa Romelia, la sacerdotisa Elia, la princesa Mirelle, la capitana Brune, y un escribiente que no parpadea.{/i}"

@@ -3,7 +3,7 @@
 
 label a6b_e1_4:
     $ vn_current_scene = "a6b_e1_4"
-    $ save_name = "Arco 6b · La plaza, tarde"
+    $ save_name = _("Arco 6b · La plaza, tarde")
     scene bg a6b_e1_4 with fade
 
     "{i}La lluvia ha parado. La gente compra cintas. Los puestos de la Iglesia hacen caja. El círculo se limpia con agua y sal. La Sabia Olena no tiene tumba: el agujero negro se tapa con una losa nueva.{/i}"

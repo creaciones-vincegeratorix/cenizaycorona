@@ -2,7 +2,7 @@
 
 label a2_e3_2:
     $ vn_current_scene = "a2_e3_2"
-    $ save_name = "Arco 2 · El tablón de recompensas"
+    $ save_name = _("Arco 2 · El tablón de recompensas")
     scene bg a2_e3_2 with fade
 
     "{i}Una pared de papel. Avisos de monstruos, de desertores, de deudores, de esposas. Un jinete entra con una bolsa de postas.{/i}"

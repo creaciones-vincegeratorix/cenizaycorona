@@ -1,6 +1,6 @@
 label a7_e5_1:
     $ vn_current_scene = "a7_e5_1"
-    $ save_name = "Final Malo 5 · Valle de Brumalbajo"
+    $ save_name = _("Final Malo 5 · Valle de Brumalbajo")
     scene bg a7_e5_1 with fade
 
     "{i}El valle donde todo empezó. La coincidencia le hace gracia a un hombre que ya no tiene ganas de reír. La niebla del valle, la misma de aquella madrugada. Solo que ahora hay cuarenta mil hombres.{/i}"

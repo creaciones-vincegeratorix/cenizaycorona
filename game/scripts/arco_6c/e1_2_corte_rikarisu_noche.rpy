@@ -3,7 +3,7 @@
 label a6c_e1_2:
 
     $ vn_current_scene = "a6c_e1_2"
-    $ save_name = "Arco 6c · La corte de Rikarisu"
+    $ save_name = _("Arco 6c · La corte de Rikarisu")
     scene bg a6c_e1_2 with fade
 
     "{i}El trono del cráter es una silla de basalto negra, demasiado grande para un hombre y demasiado pequeña para un Señor. A su lado, una mesa de guerra con mapas, recortes de prensa de los reinos, y una pila de papeles que nadie más entiende.{/i}"

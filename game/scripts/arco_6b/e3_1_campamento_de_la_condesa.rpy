@@ -3,7 +3,7 @@
 
 label a6b_e3_1:
     $ vn_current_scene = "a6b_e3_1"
-    $ save_name = "Arco 6b · El campamento de la Condesa"
+    $ save_name = _("Arco 6b · El campamento de la Condesa")
     scene bg a6b_e3_1 with fade
 
     "{i}Carretas. Mulas. Harina. Vino aguado. Vendas. Una mesa bajo una lona, con libros de cuentas y un farol.{/i}"

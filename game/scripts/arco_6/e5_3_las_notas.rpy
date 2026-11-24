@@ -3,7 +3,7 @@
 
 label a6_e5_3:
     $ vn_current_scene = "a6_e5_3"
-    $ save_name = "Arco 6 · Las notas"
+    $ save_name = _("Arco 6 · Las notas")
     scene bg a6_e5_3 with fade
 
     "{i}Kazuki vuelve a escribir notas. Es lo único que le queda de aquella vida de veintisiete años en una oficina de Tokio: la costumbre de anotar.{/i}"
@@ -51,6 +51,6 @@ label a6_e5_3:
     $ vn_aliada = "sera_demonio"
     $ vn_ruta = "oscura"
     $ vn_humanos = "esclavizados"
-    $ vn_final_alcanzado = "Final Canónico Oscuro — Overlord (Ceniza y Corona)"
+    $ vn_final_alcanzado = _("Final Canónico Oscuro — Overlord (Ceniza y Corona)")
 
     return "fin_historia"

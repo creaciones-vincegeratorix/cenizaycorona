@@ -3,7 +3,7 @@
 
 label a6b_e4_3:
     $ vn_current_scene = "a6b_e4_3"
-    $ save_name = "Arco 6b · El altar de la transposición"
+    $ save_name = _("Arco 6b · El altar de la transposición")
     scene bg a6b_e4_3 with fade
 
     "{i}Debajo del trono, una cripta. El círculo de oro y sangre. Veyra está ya allí: ha bajado por otra escalera, con el bastón de hierro y un libro sin cubierta. Junto al círculo, seis velas negras.{/i}"

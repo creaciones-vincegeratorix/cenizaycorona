@@ -3,7 +3,7 @@
 
 label a5_e2_5:
     $ vn_current_scene = "a5_e2_5"
-    $ save_name = "Arco 5 · Torrava: ejemplaridad"
+    $ save_name = _("Arco 5 · Torrava: ejemplaridad")
     scene bg a5_e2_5 with fade
 
     "{i}La plaza, al mediodía, con la luz blanca y sin piedad. Seis horcas de madera de roble, construidas en una noche por los orcos.{/i}"

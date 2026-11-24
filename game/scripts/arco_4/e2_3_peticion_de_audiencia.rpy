@@ -1,6 +1,6 @@
 label a4_e2_3:
     $ vn_current_scene = "a4_e2_3"
-    $ save_name = "Arco 4 · La petición de audiencia"
+    $ save_name = _("Arco 4 · La petición de audiencia")
     scene bg a4_e2_3 with fade
 
     "{i}La burocracia demoníaca es peor que la humana porque además es antigua. Hay un escribano de la raza Migurd que lleva cuatrocientos años haciendo el mismo formulario.{/i}"

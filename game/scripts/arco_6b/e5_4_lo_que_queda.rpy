@@ -3,7 +3,7 @@
 
 label a6b_e5_4:
     $ vn_current_scene = "a6b_e5_4"
-    $ save_name = "Arco 6b · Lo que queda"
+    $ save_name = _("Arco 6b · Lo que queda")
 
     if vn_ren_epilogo == "volver":
         scene black with fade
@@ -71,6 +71,6 @@ label a6b_e5_4:
 
     $ vn_ruta = "heroica"
     $ vn_humanos = "libres"
-    $ vn_final_alcanzado = "Final Canónico — La Victoria del Héroe"
+    $ vn_final_alcanzado = _("Final Canónico — La Victoria del Héroe")
 
     return "fin_historia"

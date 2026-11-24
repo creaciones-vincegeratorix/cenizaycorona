@@ -2,7 +2,7 @@
 
 label a2_e6_4:
     $ vn_current_scene = "a2_e6_4"
-    $ save_name = "Arco 2 · Puerto Ceniza"
+    $ save_name = _("Arco 2 · Puerto Ceniza")
     scene bg a2_e6_4 with fade
 
     "{i}El puerto. Barcas, redes, gaviotas. El olor a pescado, a brea, a sal. Un barco de dos palos, con la bandera de nadie. El mar, que es un techo sin muros.{/i}"

@@ -1,6 +1,6 @@
 label a4_e4_2:
     $ vn_current_scene = "a4_e4_2"
-    $ save_name = "Arco 4 · El banquete de la luna verde"
+    $ save_name = _("Arco 4 · El banquete de la luna verde")
     scene bg a4_e4_2 with fade
 
     "{i}Una vez al año el cráter celebra la luna verde, que es cuando el cielo de arriba se pone del color de una fruta podrida. Hay banquete. En el banquete de los demonios se come lo que se ha cazado en el año y se bebe lo que se ha destilado y se cuentan las deudas del año.{/i}"

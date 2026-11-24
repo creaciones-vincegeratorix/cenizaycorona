@@ -3,7 +3,7 @@
 
 label a6b_e4_6:
     $ vn_current_scene = "a6b_e4_6"
-    $ save_name = "Arco 6b · La corte, después"
+    $ save_name = _("Arco 6b · La corte, después")
     scene bg a6b_e4_6 with fade
 
     "{i}El castillo se vacía. Los esclavos bajan por las escaleras, descalzos, en silencio, mirando la luz del mediodía como si no la hubieran visto en años. Borek los guía. Romelia cuenta, con el libro, con la mano que tiembla.{/i}"

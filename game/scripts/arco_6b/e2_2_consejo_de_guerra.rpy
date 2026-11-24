@@ -3,7 +3,7 @@
 
 label a6b_e2_2:
     $ vn_current_scene = "a6b_e2_2"
-    $ save_name = "Arco 6b · El consejo de guerra"
+    $ save_name = _("Arco 6b · El consejo de guerra")
     scene bg a6b_e2_2 with fade
 
     "{i}Una sala larga, un mapa de cinco continentes clavado en la pared con alfileres rojos. Los alfileres rojos ganan. Hay tantos que la pared parece una herida.{/i}"

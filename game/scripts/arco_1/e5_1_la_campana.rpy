@@ -2,7 +2,7 @@
 
 label a1_e5_1:
     $ vn_current_scene = "a1_e5_1"
-    $ save_name = "Arco 1 · La campana"
+    $ save_name = _("Arco 1 · La campana")
     scene bg a1_e5_1 with fade
 
     "{i}La campana de la parroquia se ha tocado. La aldea se ha despertado. En la plaza, junto al pozo, hay vecinos con azadones, con horcas, con perros.{/i}"

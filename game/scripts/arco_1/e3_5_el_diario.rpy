@@ -2,7 +2,7 @@
 
 label a1_e3_5:
     $ vn_current_scene = "a1_e3_5"
-    $ save_name = "Arco 1 · El diario"
+    $ save_name = _("Arco 1 · El diario")
     scene bg a1_e3_5 with fade
 
     "{i}El cuerpo sube al desván con la excusa de la paja. En un baúl, bajo una manta, hay un cuaderno de cuero, con la letra apretada de Eberardo. Lo leo con las manos de otro.{/i}"

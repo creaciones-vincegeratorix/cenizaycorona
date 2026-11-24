@@ -2,7 +2,7 @@
 
 label a2_e4_2:
     $ vn_current_scene = "a2_e4_2"
-    $ save_name = "Arco 2 · Lo que se despierta"
+    $ save_name = _("Arco 2 · Lo que se despierta")
     scene bg a2_e4_2 with fade
 
     "{i}El rincón del mercado, detrás de los puestos de pescado. El garm pasa a diez pasos. Huele a sal y a sangre.{/i}"

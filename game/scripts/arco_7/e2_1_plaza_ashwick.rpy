@@ -1,6 +1,6 @@
 label a7_e2_1:
     $ vn_current_scene = "a7_e2_1"
-    $ save_name = "Final Malo 2 · Plaza de Ashwick"
+    $ save_name = _("Final Malo 2 · Plaza de Ashwick")
     scene bg a7_e2_1 with fade
 
     "{i}Ashwick huele a cuero, a cebolla, a bestias muertas y a monedas. El protagonista vende curaciones a tres monedas la mano. Es un buen día: el mejor desde que huyó.{/i}"

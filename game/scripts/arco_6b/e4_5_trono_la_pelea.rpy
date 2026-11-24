@@ -3,7 +3,7 @@
 
 label a6b_e4_5:
     $ vn_current_scene = "a6b_e4_5"
-    $ save_name = "Arco 6b · El trono, la pelea"
+    $ save_name = _("Arco 6b · El trono, la pelea")
     scene bg a6b_e4_5 with fade
 
     show fg kazuki_en_vorgath at right with dissolve

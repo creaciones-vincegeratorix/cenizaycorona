@@ -3,7 +3,7 @@
 
 label a5_e5_3:
     $ vn_current_scene = "a5_e5_3"
-    $ save_name = "Arco 5 · Las once horas"
+    $ save_name = _("Arco 5 · Las once horas")
     scene bg a5_e5_3 with fade
 
     "{i}A las once de la noche, la Coalición se repliega. No ha perdido: ha aguantado, y aguantar en este mundo es ganar. Varga se va por el camino viejo, con su artillería a salvo, con sus cuentas bien hechas.{/i}"

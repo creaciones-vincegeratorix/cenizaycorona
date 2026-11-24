@@ -2,7 +2,7 @@
 
 label a1_e5_2:
     $ vn_current_scene = "a1_e5_2"
-    $ save_name = "Arco 1 · Negociar con los reflejos"
+    $ save_name = _("Arco 1 · Negociar con los reflejos")
     scene bg a1_e5_2 with fade
 
     "{i}El cuerpo se levanta. Las manos del cuerpo quieren hacer la cruz; las dejo un momento, para que el gesto se enfríe. Las piernas quieren correr al bosque; las corto.{/i}"

@@ -1,6 +1,6 @@
 label a7_e6_1:
     $ vn_current_scene = "a7_e6_1"
-    $ save_name = "Final Malo 6 · Entre dos cuerpos"
+    $ save_name = _("Final Malo 6 · Entre dos cuerpos")
     scene bg a7_e6_1 with fade
 
     "{i}No hay sitio. No hay tiempo. Hay dos voces en un hueso.{/i}"

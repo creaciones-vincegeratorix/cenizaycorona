@@ -1,6 +1,6 @@
 label a7_e1_2:
     $ vn_current_scene = "a7_e1_2"
-    $ save_name = "Final Malo 1 · Suelo de la cocina"
+    $ save_name = _("Final Malo 1 · Suelo de la cocina")
     scene bg a7_e1_2 with fade
 
     "{i}Lo tiran contra el suelo de barro. La cara contra la tierra fría. Un perro lame la sangre de su ceja y un hombre lo aparta con la bota.{/i}"

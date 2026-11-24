@@ -3,7 +3,7 @@
 
 label a6_e4_2:
     $ vn_current_scene = "a6_e4_2"
-    $ save_name = "Arco 6 · El destello de Eberardo"
+    $ save_name = _("Arco 6 · El destello de Eberardo")
     scene bg a6_e4_2 with fade
 
     "{i}Cincuenta años después de Liria. Una noche de tormenta en el cráter. Kazuki está solo en el escritorio, sumando.{/i}"

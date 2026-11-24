@@ -1,6 +1,6 @@
 label a7_e1_4:
     $ vn_current_scene = "a7_e1_4"
-    $ save_name = "Final Malo 1 · Plaza de Liria"
+    $ save_name = _("Final Malo 1 · Plaza de Liria")
     scene bg a7_e1_4 with fade
 
     "{i}El cadalso de feria. Lo que se usa dos veces al año para el teatro de la cosecha. La aldea entera, aunque nadie quiera mirar.{/i}"
@@ -44,6 +44,6 @@ label a7_e1_4:
     $ vn_voz = "kazuki"
     $ vn_bruja = "viva"
     $ vn_humanos = "en_guerra"
-    $ vn_final_alcanzado = "Final Malo 1 — La casa que no se abre"
+    $ vn_final_alcanzado = _("Final Malo 1 — La casa que no se abre")
 
     return "fin_historia"

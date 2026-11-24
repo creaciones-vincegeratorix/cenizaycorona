@@ -1,6 +1,6 @@
 label a7_e5_3:
     $ vn_current_scene = "a7_e5_3"
-    $ save_name = "Final Malo 5 · Patio de la fortaleza"
+    $ save_name = _("Final Malo 5 · Patio de la fortaleza")
     scene bg a7_e5_3 with fade
 
     "{i}Lo ejecutan al amanecer, entre soldados que están cansados y que miran el reloj. No hay multitud. Nadie aplaude.{/i}"
@@ -29,6 +29,6 @@ label a7_e5_3:
     $ vn_voz = "kazuki"
     $ vn_bruja = "viva"
     $ vn_humanos = "en_guerra"
-    $ vn_final_alcanzado = "Final Malo 5 — La Coalición pasa la factura"
+    $ vn_final_alcanzado = _("Final Malo 5 — La Coalición pasa la factura")
 
     return "fin_historia"

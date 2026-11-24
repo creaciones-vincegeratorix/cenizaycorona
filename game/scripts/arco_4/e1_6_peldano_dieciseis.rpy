@@ -1,6 +1,6 @@
 label a4_e1_6:
     $ vn_current_scene = "a4_e1_6"
-    $ save_name = "Arco 4 · El peldaño dieciséis"
+    $ save_name = _("Arco 4 · El peldaño dieciséis")
 
     if vn_a4_noche_juntos:
         scene black with fade

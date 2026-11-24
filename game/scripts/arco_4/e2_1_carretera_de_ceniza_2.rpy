@@ -1,6 +1,6 @@
 label a4_e2_1:
     $ vn_current_scene = "a4_e2_1"
-    $ save_name = "Arco 4 · La carretera de ceniza"
+    $ save_name = _("Arco 4 · La carretera de ceniza")
     scene bg a4_e2_1 with fade
 
     "{i}Capítulo 2 — El cráter.{/i}"

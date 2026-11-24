@@ -2,7 +2,7 @@
 
 label a2_e3_7:
     $ vn_current_scene = "a2_e3_7"
-    $ save_name = "Arco 2 · Cierre: la calle, de noche"
+    $ save_name = _("Arco 2 · Cierre: la calle, de noche")
     scene bg a2_e3_7 with fade
 
     "{i}Las calles de Ashwick con las antorchas. El olor a fritanga y a orín. Un grupo de guardias que pasa, con una antorcha y un perro.{/i}"

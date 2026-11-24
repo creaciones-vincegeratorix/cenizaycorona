@@ -1,6 +1,6 @@
 label a7_e6_2:
     $ vn_current_scene = "a7_e6_2"
-    $ save_name = "Final Malo 6 · El cuerpo en el cráter"
+    $ save_name = _("Final Malo 6 · El cuerpo en el cráter")
     scene bg a7_e6_2 with fade
 
     show fg sera at center with dissolve
@@ -28,6 +28,6 @@ label a7_e6_2:
     $ vn_voz = "mixta"
     $ vn_bruja = "viva"
     $ vn_humanos = "en_guerra"
-    $ vn_final_alcanzado = "Final Malo 6 — Locura final"
+    $ vn_final_alcanzado = _("Final Malo 6 — Locura final")
 
     return "fin_historia"

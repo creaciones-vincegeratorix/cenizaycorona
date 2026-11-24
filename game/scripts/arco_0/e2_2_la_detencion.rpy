@@ -3,7 +3,7 @@
 
 label a0_e2_2:
     $ vn_current_scene = "a0_e2_2"
-    $ save_name = "Arco 0 · La detención"
+    $ save_name = _("Arco 0 · La detención")
     scene bg a0_e2_2 with fade
 
     "{i}Un apartamento en Kita. 2:40 a. m.{/i}"
@@ -16,7 +16,7 @@ label a0_e2_2:
 
     "Policía" "Tōdō Kazuki."
 
-    k "Sí."
+    k "Sí.{#detencion}"
 
     "Policía" "Queda usted detenido."
 

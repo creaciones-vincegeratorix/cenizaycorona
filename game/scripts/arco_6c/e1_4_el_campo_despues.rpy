@@ -3,7 +3,7 @@
 label a6c_e1_4:
 
     $ vn_current_scene = "a6c_e1_4"
-    $ save_name = "Arco 6c · El campo, después"
+    $ save_name = _("Arco 6c · El campo, después")
     scene bg a6c_e1_4 with fade
 
     "{i}Una tienda de campaña vacía. El héroe tendido sobre la mesa de un altar portátil. La princesa le cose la capa, aunque no tiene aguja y no tiene hilo: lo hace con las manos, con los dedos, como si el gesto bastara.{/i}"

@@ -3,7 +3,7 @@
 label a6c_e5_1:
 
     $ vn_current_scene = "a6c_e5_1"
-    $ save_name = "Arco 6c · La que firma"
+    $ save_name = _("Arco 6c · La que firma")
     scene bg a6c_e5_1 with fade
 
     "{i}Ashwick, seis meses después. La ciudad fronteriza ha vuelto a ser lo que era: un mercado de esclavos que ya no vende esclavos, un gremio de aventureros que ya no caza demonios, un puente por donde pasan carretas con grano y con cartas.{/i}"
@@ -54,6 +54,6 @@ label a6c_e5_1:
     $ vn_aliada = "sera_muerte"
     $ vn_ruta = "paz"
     $ vn_humanos = "libres"
-    $ vn_final_alcanzado = "Final Canónico — Muerte y Paz"
+    $ vn_final_alcanzado = _("Final Canónico — Muerte y Paz")
 
     return "fin_historia"

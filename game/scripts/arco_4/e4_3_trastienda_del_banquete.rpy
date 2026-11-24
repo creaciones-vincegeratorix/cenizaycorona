@@ -1,6 +1,6 @@
 label a4_e4_3:
     $ vn_current_scene = "a4_e4_3"
-    $ save_name = "Arco 4 · La trastienda del banquete"
+    $ save_name = _("Arco 4 · La trastienda del banquete")
     scene bg a4_e4_3 with fade
 
     "{i}Detrás del salón, en un pasillo de servicio, Sera y Kazuki se paran a beber agua. Sera está pálida de la luz verde.{/i}"

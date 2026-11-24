@@ -2,7 +2,7 @@
 
 label a2_e3_4:
     $ vn_current_scene = "a2_e3_4"
-    $ save_name = "Arco 2 · Quedarse, Opción A"
+    $ save_name = _("Arco 2 · Quedarse, Opción A")
     scene bg a2_e3_4 with fade
 
     "{i}La enfermería del gremio. Camillas. El olor a vino agrio y a pus. Un muchacho F con una herida de espada en el costado.{/i}"

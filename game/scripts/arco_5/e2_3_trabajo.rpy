@@ -3,7 +3,7 @@
 
 label a5_e2_3:
     $ vn_current_scene = "a5_e2_3"
-    $ save_name = "Arco 5 · Torrava: trabajo"
+    $ save_name = _("Arco 5 · Torrava: trabajo")
     scene bg a5_e2_3 with fade
 
     "{i}El sol se ha ido. En la plaza, una mesa y una balanza. Zarn ha llegado en una litera, porque es viejo y la guerra no le perdona.{/i}"

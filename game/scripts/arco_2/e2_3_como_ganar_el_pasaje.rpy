@@ -2,7 +2,7 @@
 
 label a2_e2_3:
     $ vn_current_scene = "a2_e2_3"
-    $ save_name = "Arco 2 · Decisión: cómo ganar el pasaje"
+    $ save_name = _("Arco 2 · Decisión: cómo ganar el pasaje")
     scene bg a2_e2_3 with fade
 
     "{i}Un callejón entre el mercado y las tabernas. Una taberna llamada «El Grifo Roto». Un cartel del gremio de aventureros.{/i}"

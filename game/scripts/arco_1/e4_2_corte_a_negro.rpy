@@ -2,7 +2,7 @@
 
 label a1_e4_2:
     $ vn_current_scene = "a1_e4_2"
-    $ save_name = "Arco 1 · La noche del cuarto"
+    $ save_name = _("Arco 1 · La noche del cuarto")
     scene bg a1_e4_2 with fade
 
     "{i}Noche. La casa dormida. La lámpara de la cocina apagada. La higuera contra la luna. El cuerpo se levanta de la cama de Mara sin hacer ruido; Mara duerme, o finge.{/i}"

@@ -1,6 +1,6 @@
 label a7_e4_1:
     $ vn_current_scene = "a7_e4_1"
-    $ save_name = "Final Malo 4 · Salón del cráter"
+    $ save_name = _("Final Malo 4 · Salón del cráter")
     scene bg a7_e4_1 with fade
 
     "{i}El cráter no tiene cielo. Tiene un agujero por donde se ve un cielo que no es el de este mundo, o tal vez sí, y eso es peor.{/i}"

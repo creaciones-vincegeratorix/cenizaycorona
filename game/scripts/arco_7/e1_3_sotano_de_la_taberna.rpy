@@ -1,6 +1,6 @@
 label a7_e1_3:
     $ vn_current_scene = "a7_e1_3"
-    $ save_name = "Final Malo 1 · Sótano de la taberna"
+    $ save_name = _("Final Malo 1 · Sótano de la taberna")
     scene bg a7_e1_3 with fade
 
     scene black with fade

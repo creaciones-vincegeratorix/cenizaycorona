@@ -2,7 +2,7 @@
 
 label a1_e1_1:
     $ vn_current_scene = "a1_e1_1"
-    $ save_name = "Arco 1 · La orilla del camino"
+    $ save_name = _("Arco 1 · La orilla del camino")
     $ vn_cuerpo = "eberardo"
     $ vn_voz = "kazuki"
     scene bg a1_e1_1 with fade

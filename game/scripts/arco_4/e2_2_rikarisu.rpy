@@ -1,6 +1,6 @@
 label a4_e2_2:
     $ vn_current_scene = "a4_e2_2"
-    $ save_name = "Arco 4 · Rikarisu"
+    $ save_name = _("Arco 4 · Rikarisu")
     scene bg a4_e2_2 with fade
 
     "{i}Se llega por un camino en espiral que baja por la pared interior del cráter. Abajo, la ciudad: torres de obsidiana torcidas como velas a medio derretir, puentes que van de un lado a otro sin tocar el suelo, un lago de algo que brilla y que no es agua.{/i}"

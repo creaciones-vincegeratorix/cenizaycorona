@@ -3,7 +3,7 @@
 label a6c_e1_3:
 
     $ vn_current_scene = "a6c_e1_3"
-    $ save_name = "Arco 6c · El Paso del Lamento"
+    $ save_name = _("Arco 6c · El Paso del Lamento")
     scene bg a6c_e1_3 with fade
 
     "{i}La curva de la Lágrima: un desfiladero estrecho, con las paredes de roca oscura inclinadas y el cielo arriba como una rendija. El suelo es barro y piedras sueltas.{/i}"

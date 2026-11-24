@@ -3,7 +3,7 @@
 label a6c_e4_2:
 
     $ vn_current_scene = "a6c_e4_2"
-    $ save_name = "Arco 6c · Los humanos"
+    $ save_name = _("Arco 6c · Los humanos")
     scene bg a6c_e4_2 with fade
 
     "{i}El cuartel de la condesa Romelia: una casa requisada en la ciudad fronteriza de Ashwick, con la fachada llena de tiendas de campaña y el patio lleno de carros. Romelia trabaja en una mesa que es un portalón de madera.{/i}"

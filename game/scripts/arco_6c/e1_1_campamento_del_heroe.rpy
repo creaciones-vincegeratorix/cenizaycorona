@@ -3,7 +3,7 @@
 label a6c_e1_1:
 
     $ vn_current_scene = "a6c_e1_1"
-    $ save_name = "Arco 6c · El campamento del héroe"
+    $ save_name = _("Arco 6c · El campamento del héroe")
     scene bg a6c_e1_1 with fade
 
     "{i}Lluvia menuda, de la que no lava nada. Lámparas de aceite bajo los cirios; el olor a caballo mojado, a sopa de cebada, a lana que no se seca.{/i}"

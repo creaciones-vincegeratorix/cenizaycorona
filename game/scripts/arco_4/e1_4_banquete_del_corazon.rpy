@@ -1,6 +1,6 @@
 label a4_e1_4:
     $ vn_current_scene = "a4_e1_4"
-    $ save_name = "Arco 4 · El banquete del corazón"
+    $ save_name = _("Arco 4 · El banquete del corazón")
     scene bg a4_e1_4 with fade
 
     "{i}El fuego se reaviva. La tribu cocina lo que queda de Vek: no el corazón, que es del vencedor, sino la carne, que se reparte. El banquete es silencioso. Los demonios comen como quien reza: con la cabeza baja, sin hablar, con las manos llenas.{/i}"

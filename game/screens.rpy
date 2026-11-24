@@ -279,6 +279,33 @@ screen preferences():
         vbox:
             spacing 10
 
+            ## Selector de idioma (i18n). Los nombres de idioma se muestran
+            ## siempre en su propia lengua y no se traducen.
+            vbox:
+                style_prefix "radio"
+                spacing 8
+
+                label _("Idioma"):
+                    style "pref_label"
+
+                hbox:
+                    spacing 14
+
+                    textbutton "Español":
+                        id "pref_lang_es"
+                        action Function(vn_select_language, None)
+                        selected (_preferences.language is None)
+
+                    textbutton "English":
+                        id "pref_lang_en"
+                        action Function(vn_select_language, "english")
+                        selected (_preferences.language == "english")
+
+                    textbutton "日本語":
+                        id "pref_lang_ja"
+                        action Function(vn_select_language, "japanese")
+                        selected (_preferences.language == "japanese")
+
             ## Selector del conjunto de imágenes renderizadas (qwen / minimax).
             vbox:
                 style_prefix "radio"

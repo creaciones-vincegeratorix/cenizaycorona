@@ -1,6 +1,6 @@
 label a7_e2_2:
     $ vn_current_scene = "a7_e2_2"
-    $ save_name = "Final Malo 2 · Jaula del gremio"
+    $ save_name = _("Final Malo 2 · Jaula del gremio")
     scene bg a7_e2_2 with fade
 
     "{i}Una jaula de fieras para transportar un hombre. Cuesta imaginarlo y sin embargo está aquí.{/i}"

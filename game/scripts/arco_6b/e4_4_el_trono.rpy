@@ -3,7 +3,7 @@
 
 label a6b_e4_4:
     $ vn_current_scene = "a6b_e4_4"
-    $ save_name = "Arco 6b · El trono"
+    $ save_name = _("Arco 6b · El trono")
     scene bg a6b_e4_4 with fade
 
     "{i}El salón del trono está vacío. Los esclavos han huido por las celdas. Los demonios de la guardia están muertos o huidos. Solo quedan: el trono, la mesa larga, Sera, y Kazuki.{/i}"

@@ -3,7 +3,7 @@
 label a6c_e2_3:
 
     $ vn_current_scene = "a6c_e2_3"
-    $ save_name = "Arco 6c · La tienda del Señor"
+    $ save_name = _("Arco 6c · La tienda del Señor")
     scene bg a6c_e2_3 with fade
 
     "{i}La tienda de Kazuki es un edificio de campaña con una mesa, un mapa, una lámpara de aceite y una pila de papeles que sube hasta la rodilla. Huele a tinta y a sebo.{/i}"

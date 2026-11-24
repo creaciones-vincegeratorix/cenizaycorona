@@ -25,6 +25,10 @@ define config.check_conflicting_properties = True
 define config.thumbnail_width = 364
 define config.thumbnail_height = 170
 
+## Carga diferida de las traducciones (game/tl/<idioma>/): acelera el arranque
+## de juegos grandes. Los archivos de tl sólo contienen bloques `translate`.
+define config.defer_tl_scripts = True
+
 ## Transiciones por defecto.
 define config.enter_transition = dissolve
 define config.exit_transition = dissolve
@@ -49,6 +53,7 @@ init python:
     build.classify("bundle.keystore", None)
     build.classify("docker/**", None)
     build.classify("guion/**", None)
+    build.classify("tools/**", None)
     build.classify("build.sh", None)
     build.classify("README.md", None)
     build.classify(".env", None)

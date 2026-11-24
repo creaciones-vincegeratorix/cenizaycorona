@@ -3,7 +3,7 @@
 
 label a6_e4_3:
     $ vn_current_scene = "a6_e4_3"
-    $ save_name = "Arco 6 · La habitación de Sera"
+    $ save_name = _("Arco 6 · La habitación de Sera")
     scene bg a6_e4_3 with fade
 
     "{i}La última noche. Sera tiene ochenta y siete años y una espada oxidada colgada de la pared que ella misma no puede ya levantar.{/i}"

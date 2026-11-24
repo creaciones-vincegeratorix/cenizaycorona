@@ -3,7 +3,7 @@
 
 label a5_e4_1:
     $ vn_current_scene = "a5_e4_1"
-    $ save_name = "Arco 5 · El barco de Romelia"
+    $ save_name = _("Arco 5 · El barco de Romelia")
     scene bg a5_e4_1 with fade
 
     "{i}Romelia no tiene ejército, no tiene tierras y no tiene a nadie. Lo que tiene es una libreta, una memoria de elefante y un apellido que todavía abre puertas. Vive en un barco porque los puertos son el único sitio donde un exiliado puede trabajar sin que lo maten.{/i}"

@@ -2,7 +2,7 @@
 
 label a2_e2_2:
     $ vn_current_scene = "a2_e2_2"
-    $ save_name = "Arco 2 · El mercado de esclavos"
+    $ save_name = _("Arco 2 · El mercado de esclavos")
     scene bg a2_e2_2 with fade
 
     "{i}Una plaza empedrada con corrales de madera. Carteles con edades y precios. Un tratante que grita. Una madre que no grita.{/i}"

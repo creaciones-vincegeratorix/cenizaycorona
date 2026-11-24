@@ -2,7 +2,7 @@
 
 label a1_e3_3:
     $ vn_current_scene = "a1_e3_3"
-    $ save_name = "Arco 1 · La primera noche"
+    $ save_name = _("Arco 1 · La primera noche")
     scene bg a1_e3_3 with fade
 
     "{i}La casa respira en la oscuridad. Mara duerme de espaldas. Al otro lado del pasillo, la puerta de los niños permanece entornada.{/i}"

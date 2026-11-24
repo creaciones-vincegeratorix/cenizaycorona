@@ -2,7 +2,7 @@
 
 label a2_e2_1:
     $ vn_current_scene = "a2_e2_1"
-    $ save_name = "Arco 2 · La puerta de Ashwick, mediodía"
+    $ save_name = _("Arco 2 · La puerta de Ashwick, mediodía")
     scene black with fade
     centered "{size=34}{b}Capítulo 2 — Ashwick{/b}{/size}"
     scene bg a2_e2_1 with fade

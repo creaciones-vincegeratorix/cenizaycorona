@@ -3,7 +3,7 @@
 
 label a6b_e2_1:
     $ vn_current_scene = "a6b_e2_1"
-    $ save_name = "Arco 6b · Cuartel de la Coalición"
+    $ save_name = _("Arco 6b · Cuartel de la Coalición")
     scene bg a6b_e2_1 with fade
 
     "{i}Una habitación de piedra con una cama estrecha, un escritorio, un espejo sin marco. La ropa de cama huele a lavanda y a moho.{/i}"

@@ -2,7 +2,7 @@
 
 label a2_e5_2:
     $ vn_current_scene = "a2_e5_2"
-    $ save_name = "Arco 2 · La oferta del noble"
+    $ save_name = _("Arco 2 · La oferta del noble")
     scene bg a2_e5_2 with fade
 
     "{i}Una casa de la colina alta, con un patio y una guardia de miñones. Un hombre joven, con armadura de desfile y los ojos de un contable. Un mapa de la guerra.{/i}"

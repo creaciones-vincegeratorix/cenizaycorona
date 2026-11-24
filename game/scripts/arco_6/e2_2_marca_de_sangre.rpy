@@ -3,7 +3,7 @@
 
 label a6_e2_2:
     $ vn_current_scene = "a6_e2_2"
-    $ save_name = "Arco 6 · La marca de sangre"
+    $ save_name = _("Arco 6 · La marca de sangre")
     scene bg a6_e2_2 with fade
 
     "{i}Visita a un distrito esclavizado. La marca en la muñeca izquierda no duele y no caduca.{/i}"

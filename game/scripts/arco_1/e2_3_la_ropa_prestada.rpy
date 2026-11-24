@@ -2,7 +2,7 @@
 
 label a1_e2_3:
     $ vn_current_scene = "a1_e2_3"
-    $ save_name = "Arco 1 · La ropa prestada"
+    $ save_name = _("Arco 1 · La ropa prestada")
     scene bg a1_e2_3 with fade
 
     "{i}El cuerpo se desviste. Yo observo el inventario. La sotana negra, pesada, que huele a incienso y a sudor seco. El rosario de madera, con las cuentas pulidas por otros dedos. El anillo de la Iglesia, que aprieta. El cinturón con la bolsa de sales.{/i}"

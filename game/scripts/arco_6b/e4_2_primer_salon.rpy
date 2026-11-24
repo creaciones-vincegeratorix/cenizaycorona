@@ -3,7 +3,7 @@
 
 label a6b_e4_2:
     $ vn_current_scene = "a6b_e4_2"
-    $ save_name = "Arco 6b · El primer salón"
+    $ save_name = _("Arco 6b · El primer salón")
     scene bg a6b_e4_2 with fade
 
     "{i}La puerta del castillo se abre desde dentro: Romelia, con una llave robada a un capataz, y Borek, con cuarenta hombres. La corte se despierta. Los esclavos corren a las celdas. Los demonios de la guardia salen de los pasillos.{/i}"

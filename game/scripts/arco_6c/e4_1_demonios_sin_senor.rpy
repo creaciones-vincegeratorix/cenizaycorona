@@ -3,7 +3,7 @@
 label a6c_e4_1:
 
     $ vn_current_scene = "a6c_e4_1"
-    $ save_name = "Arco 6c · Los demonios sin Señor"
+    $ save_name = _("Arco 6c · Los demonios sin Señor")
     scene bg a6c_e4_1 with fade
 
     "{i}Una cueva de basalto, a diez leguas de Rikarisu. La mesa es una losa. Alrededor: Vhessa de Gaslow, una señora demonio de la región de Gaslow, alta, con la piel de color de ceniza y los ojos amarillos; el jefe de los Migurd, pequeño, con las orejas caídas; el anciano Superd, enorme, con la boca manchada.{/i}"

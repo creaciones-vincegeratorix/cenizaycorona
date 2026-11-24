@@ -3,7 +3,7 @@
 
 label a6_e3_3:
     $ vn_current_scene = "a6_e3_3"
-    $ save_name = "Arco 6 · La carta del barco"
+    $ save_name = _("Arco 6 · La carta del barco")
     scene bg a6_e3_3 with fade
 
     "{i}La Condesa Romelia, exiliada, escribe una carta que le llega igual porque las cartas llegan: son el único sistema que la censura no domina del todo.{/i}"

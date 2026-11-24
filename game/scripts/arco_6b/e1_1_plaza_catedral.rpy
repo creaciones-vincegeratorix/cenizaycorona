@@ -3,7 +3,7 @@
 
 label a6b_e1_1:
     $ vn_current_scene = "a6b_e1_1"
-    $ save_name = "Arco 6b · Plaza de la Catedral"
+    $ save_name = _("Arco 6b · Plaza de la Catedral")
     scene bg a6b_e1_1 with fade
 
     "{i}Lluvia menuda, la que no lava nada. Incienso, cera, flores baratas. La plaza está llena de gente que no duerme.{/i}"

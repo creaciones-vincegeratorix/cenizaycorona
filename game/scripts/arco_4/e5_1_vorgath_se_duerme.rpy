@@ -1,6 +1,6 @@
 label a4_e5_1:
     $ vn_current_scene = "a4_e5_1"
-    $ save_name = "Arco 4 · Vorgath se duerme solo"
+    $ save_name = _("Arco 4 · Vorgath se duerme solo")
     scene bg a4_e5_1 with fade
 
     "{i}Capítulo 5 — La puñalada.{/i}"

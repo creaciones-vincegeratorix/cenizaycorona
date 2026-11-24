@@ -2,7 +2,7 @@
 
 label a1_e4_3:
     $ vn_current_scene = "a1_e4_3"
-    $ save_name = "Arco 1 · El testimonio"
+    $ save_name = _("Arco 1 · El testimonio")
     scene bg a1_e4_3 with fade
 
     "{i}Silencio. El silencio de la casa tiene peso, tiene textura, tiene un olor: cera, incienso, y algo más, dulzón, como una fruta que se pudre. La puerta del cuarto de los niños está abierta. Dentro, la cama de Luz está vacía de ruido.{/i}"

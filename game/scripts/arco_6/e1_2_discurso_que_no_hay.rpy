@@ -3,7 +3,7 @@
 
 label a6_e1_2:
     $ vn_current_scene = "a6_e1_2"
-    $ save_name = "Arco 6 · El discurso que no hay"
+    $ save_name = _("Arco 6 · El discurso que no hay")
     scene bg a6_e1_2 with fade
 
     "{i}Se supone que hay un discurso. Kazuki lo ha pensado durante semanas, en la cabeza, con frases de su vida pasada y frases de la iglesia de Liria mezcladas.{/i}"

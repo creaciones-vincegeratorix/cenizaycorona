@@ -3,7 +3,7 @@
 label a6c_e2_2:
 
     $ vn_current_scene = "a6c_e2_2"
-    $ save_name = "Arco 6c · La decisión de Sera"
+    $ save_name = _("Arco 6c · La decisión de Sera")
     scene bg a6c_e2_2 with fade
 
     "{i}El campamento demoníaco, a tres leguas del paso. Tiendas de piel, hogueras de hueso, el olor a grasa y a hierbas que no crecen en el continente humano. Los esclavos duermen en corrales de piedra.{/i}"

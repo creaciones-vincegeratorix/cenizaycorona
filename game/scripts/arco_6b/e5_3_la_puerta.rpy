@@ -3,7 +3,7 @@
 
 label a6b_e5_3:
     $ vn_current_scene = "a6b_e5_3"
-    $ save_name = "Arco 6b · La puerta"
+    $ save_name = _("Arco 6b · La puerta")
     scene bg a6b_e5_3 with fade
 
     "{i}El círculo de la Catedral, el mismo de la convocación, ahora limpio, con flores. Los sabios lo abren de nuevo, al revés: para devolver.{/i}"

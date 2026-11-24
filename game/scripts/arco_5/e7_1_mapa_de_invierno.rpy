@@ -3,7 +3,7 @@
 
 label a5_e7_1:
     $ vn_current_scene = "a5_e7_1"
-    $ save_name = "Arco 5 · El mapa de invierno"
+    $ save_name = _("Arco 5 · El mapa de invierno")
     scene bg a5_e7_1 with fade
 
     "{i}En el cráter, sobre una mesa de obsidiana de nueve metros, hay un mapa del mundo con fichas de hueso. El mapa está hecho a mano por un escribano ciego que lo dibujó de memoria y que por eso es más exacto que los otros.{/i}"

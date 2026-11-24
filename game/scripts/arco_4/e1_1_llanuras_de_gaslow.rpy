@@ -1,6 +1,6 @@
 label a4_e1_1:
     $ vn_current_scene = "a4_e1_1"
-    $ save_name = "Arco 4 · Llanuras de Gaslow"
+    $ save_name = _("Arco 4 · Llanuras de Gaslow")
     scene bg a4_e1_1 with fade
 
     "{i}Capítulo 1 — La ley del más fuerte.{/i}"

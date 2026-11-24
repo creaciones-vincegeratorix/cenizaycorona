@@ -3,7 +3,7 @@
 
 label a5_e1_2:
     $ vn_current_scene = "a5_e1_2"
-    $ save_name = "Arco 5 · La sala del consejo"
+    $ save_name = _("Arco 5 · La sala del consejo")
     scene bg a5_e1_2 with fade
 
     "{i}Una mesa larga de obsidiana, agrietada por dentro, con vetas que laten cuando alguien miente. Siete sillas. Siete Señores.{/i}"

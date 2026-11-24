@@ -1,6 +1,6 @@
 label a7_e3_2:
     $ vn_current_scene = "a7_e3_2"
-    $ save_name = "Final Malo 3 · El barranco seco"
+    $ save_name = _("Final Malo 3 · El barranco seco")
     scene bg a7_e3_2 with fade
 
     "{i}Lo rodean contra un barranco. El cuerpo de Eberardo cura heridas propias y no puede curar un barranco. La magia de devorar está a medias, cruda, le duele la garganta como ceniza.{/i}"

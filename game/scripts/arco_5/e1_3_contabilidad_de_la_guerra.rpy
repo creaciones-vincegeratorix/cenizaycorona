@@ -3,7 +3,7 @@
 
 label a5_e1_3:
     $ vn_current_scene = "a5_e1_3"
-    $ save_name = "Arco 5 · La contabilidad de la guerra"
+    $ save_name = _("Arco 5 · La contabilidad de la guerra")
     scene bg a5_e1_3 with fade
 
     "{i}La cámara se queda con Kazuki solo. Una lámpara de maná. Un escritorio de madera petrificada. Libros de contabilidad: el de Zarn, el de Kurama, el de los esclavos.{/i}"

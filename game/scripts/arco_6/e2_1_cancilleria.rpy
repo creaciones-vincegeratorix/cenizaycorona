@@ -3,7 +3,7 @@
 
 label a6_e2_1:
     $ vn_current_scene = "a6_e2_1"
-    $ save_name = "Arco 6 · Cancillería de la Ceniza"
+    $ save_name = _("Arco 6 · Cancillería de la Ceniza")
     scene bg a6_e2_1 with fade
 
     "{i}Cancillería de la Ceniza, un martes cualquiera.{/i}"

@@ -187,7 +187,7 @@ label fin_novela:
 
     scene black with fade
     if vn_final_alcanzado:
-        centered "{size=36}{b}[vn_final_alcanzado]{/b}{/size}\n\n{size=24}Ceniza y Corona{/size}"
+        centered "{size=36}{b}[vn_final_alcanzado!t]{/b}{/size}\n\n{size=24}Ceniza y Corona{/size}"
     else:
         centered "{size=36}{b}FIN{/b}{/size}\n\n{size=24}Ceniza y Corona{/size}"
 

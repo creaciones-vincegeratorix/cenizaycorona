@@ -1,6 +1,6 @@
 label a4_e6_3:
     $ vn_current_scene = "a4_e6_3"
-    $ save_name = "Arco 4 · El traje nuevo"
+    $ save_name = _("Arco 4 · El traje nuevo")
     scene bg a4_e6_3 with fade
 
     "{i}Cuando vuelve la luz, hay un cuerpo enorme de pie en medio del salón, con seis dedos en cada mano y la piel del color de las brasas apagadas, y ese cuerpo se mira las manos, y se las da la vuelta, y se toca la cara, y se ríe con una risa que suena a catedral.{/i}"

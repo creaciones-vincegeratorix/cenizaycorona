@@ -2,7 +2,7 @@
 
 label a2_e4_3:
     $ vn_current_scene = "a2_e4_3"
-    $ save_name = "Arco 2 · Opción A: la escapada"
+    $ save_name = _("Arco 2 · Opción A: la escapada")
     scene bg a2_e4_3 with fade
 
     "{i}La caravana, con los toldos levantados. Corvin, con un látigo sin usar. Los esclavos atados. La ciudad ardiendo en el humo.{/i}"

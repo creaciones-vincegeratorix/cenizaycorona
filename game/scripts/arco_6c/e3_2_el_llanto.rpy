@@ -3,7 +3,7 @@
 label a6c_e3_2:
 
     $ vn_current_scene = "a6c_e3_2"
-    $ save_name = "Arco 6c · El llanto"
+    $ save_name = _("Arco 6c · El llanto")
     scene bg a6c_e3_2 with fade
 
     "{i}El suelo de la tienda. Sera sentada, con las piernas abiertas, como una niña que se ha caído. La cara le cae.{/i}"

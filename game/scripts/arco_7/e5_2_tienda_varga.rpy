@@ -1,6 +1,6 @@
 label a7_e5_2:
     $ vn_current_scene = "a7_e5_2"
-    $ save_name = "Final Malo 5 · Tienda del general Varga"
+    $ save_name = _("Final Malo 5 · Tienda del general Varga")
     scene bg a7_e5_2 with fade
 
     "{i}Lo traen atado. Sera no está: Sera murió en la ruptura de la línea, defendiendo el paso.{/i}"

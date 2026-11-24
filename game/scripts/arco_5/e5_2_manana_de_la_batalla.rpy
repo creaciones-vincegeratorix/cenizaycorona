@@ -3,7 +3,7 @@
 
 label a5_e5_2:
     $ vn_current_scene = "a5_e5_2"
-    $ save_name = "Arco 5 · La mañana de la batalla"
+    $ save_name = _("Arco 5 · La mañana de la batalla")
     scene bg a5_e5_2 with fade
 
     "{i}La batalla del valle dura once horas y no se narra por los héroes porque no los hay: se narra por los detalles, que es como se recuerdan las batallas de verdad.{/i}"

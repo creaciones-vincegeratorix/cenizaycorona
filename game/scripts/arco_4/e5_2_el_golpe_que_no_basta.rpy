@@ -1,6 +1,6 @@
 label a4_e5_2:
     $ vn_current_scene = "a4_e5_2"
-    $ save_name = "Arco 4 · El golpe que no basta"
+    $ save_name = _("Arco 4 · El golpe que no basta")
     scene bg a4_e5_2 with fade
 
     "{i}Vorgath no se cae. Vorgath se lleva la mano a la espalda, se mira los dedos, se mira la sangre, y se ríe.{/i}"

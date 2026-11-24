@@ -3,7 +3,7 @@
 
 label a0_e2_3:
     $ vn_current_scene = "a0_e2_3"
-    $ save_name = "Arco 0 · Sala de identificación"
+    $ save_name = _("Arco 0 · Sala de identificación")
     scene bg a0_e2_3 with fade
 
     "{i}La comisaría, sala de identificación. 4:00 a. m.{/i}"

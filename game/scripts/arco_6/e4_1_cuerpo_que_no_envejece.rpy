@@ -3,7 +3,7 @@
 
 label a6_e4_1:
     $ vn_current_scene = "a6_e4_1"
-    $ save_name = "Arco 6 · El cuerpo que no envejece"
+    $ save_name = _("Arco 6 · El cuerpo que no envejece")
     scene bg a6_e4_1 with fade
 
     "{i}Vorgath tenía quinientos años y ninguno se le notaba. Ahora le toca a Kazuki descubrir lo que quinientos años significan en un cuerpo que no se cae.{/i}"

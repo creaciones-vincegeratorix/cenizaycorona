@@ -3,7 +3,7 @@
 
 label a5_e2_4:
     $ vn_current_scene = "a5_e2_4"
-    $ save_name = "Arco 5 · Torrava: sacrificio"
+    $ save_name = _("Arco 5 · Torrava: sacrificio")
     scene bg a5_e2_4 with fade
 
     "{i}La noche. Un círculo de piedras en la era, traído por los demonios. Fuego verde. La lista la escribe Urag con una pluma de cuervo. No nombres: números. Cuarenta y uno. No se dice por qué cuarenta y uno.{/i}"

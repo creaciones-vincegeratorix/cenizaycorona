@@ -2,7 +2,7 @@
 
 label a2_e6_2:
     $ vn_current_scene = "a2_e6_2"
-    $ save_name = "Arco 2 · FINAL MALO: Atrapado en Ashwick"
+    $ save_name = _("Arco 2 · FINAL MALO: Atrapado en Ashwick")
     scene bg a2_e6_2 with fade
 
     "{i}Una taberna que no es una taberna. Una trampilla. Un calabozo con una rejilla. El olor a humedad, a orín, a hierro. Un carcelero que no levanta la vista.{/i}"
@@ -36,5 +36,5 @@ label a2_e6_2:
 
     "{i}La trampilla del cadalso. El cuerpo cae. El sonido es seco, corto, administrativo. La plaza aplaude un instante, y después la plaza se vacía, porque en Ashwick los espectáculos terminan y las cervezas siguen.{/i}"
 
-    $ vn_final_alcanzado = "Final Malo — Atrapado en Ashwick"
+    $ vn_final_alcanzado = _("Final Malo — Atrapado en Ashwick")
     return "final_malo_2"

@@ -3,7 +3,7 @@
 
 label a5_e6_1:
     $ vn_current_scene = "a5_e6_1"
-    $ save_name = "Arco 5 · Piedra Nieve"
+    $ save_name = _("Arco 5 · Piedra Nieve")
     scene bg a5_e6_1 with fade
 
     "{i}Para romper el cerco del invierno hay que tomar la fortaleza que cierra el paso del norte. Es una fortaleza fea, cuadrada, sin grandeza, construida para aguantar y no para impresionar. Aguanta catorce semanas.{/i}"

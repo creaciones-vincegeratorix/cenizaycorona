@@ -2,7 +2,7 @@
 
 label a1_e3_1:
     $ vn_current_scene = "a1_e3_1"
-    $ save_name = "Arco 1 · La casa del cura"
+    $ save_name = _("Arco 1 · La casa del cura")
     scene bg a1_e3_1 with fade
 
     "{i}Una verja de madera. Un patio con una higuera, con un pozo, con una leñera, con una tabla de lavar. Una casa de adobe de una planta, con las tejas negras de la lluvia, con un altar junto a la puerta: una virgen de yeso, dos velas, un plato con monedas.{/i}"

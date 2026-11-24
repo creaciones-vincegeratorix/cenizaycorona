@@ -3,7 +3,7 @@
 
 label a6_e5_2:
     $ vn_current_scene = "a6_e5_2"
-    $ save_name = "Arco 6 · El espejo de la Cancillería"
+    $ save_name = _("Arco 6 · El espejo de la Cancillería")
     scene bg a6_e5_2 with fade
 
     "{i}Hay un espejo en la Cancillería que Kazuki evita hace dos siglos. Hoy se planta delante.{/i}"

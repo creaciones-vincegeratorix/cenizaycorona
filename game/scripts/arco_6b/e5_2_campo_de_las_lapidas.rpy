@@ -3,7 +3,7 @@
 
 label a6b_e5_2:
     $ vn_current_scene = "a6b_e5_2"
-    $ save_name = "Arco 6b · El campo de las lápidas"
+    $ save_name = _("Arco 6b · El campo de las lápidas")
     scene bg a6b_e5_2 with fade
 
     "{i}Un campo de madera: cientos de losas, unas con nombre, otras sin él. La de Kaede. La de Veyra. La de Sera, sin nombre.{/i}"

@@ -3,7 +3,7 @@
 
 label a6b_e1_3:
     $ vn_current_scene = "a6b_e1_3"
-    $ save_name = "Arco 6b · El niño del círculo"
+    $ save_name = _("Arco 6b · El niño del círculo")
     scene bg a6b_e1_3 with fade
 
     "{i}El segundo círculo. La luz sube como una columna de agua al revés. El aire huele a ozono y a papel quemado. Y de pronto, en el centro, un cuerpo.{/i}"

@@ -3,7 +3,7 @@
 
 label a6b_e3_3:
     $ vn_current_scene = "a6b_e3_3"
-    $ save_name = "Arco 6b · El desfiladero de la Espada Santa"
+    $ save_name = _("Arco 6b · El desfiladero de la Espada Santa")
     scene bg a6b_e3_3 with fade
 
     "{i}El desfiladero: dos paredes de roca negra, el camino lleno de carros quemados. Arriba, los demonios: cien, doscientos, no se sabe, siluetas contra un cielo rojo.{/i}"

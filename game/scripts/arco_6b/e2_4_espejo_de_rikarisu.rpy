@@ -3,7 +3,7 @@
 
 label a6b_e2_4:
     $ vn_current_scene = "a6b_e2_4"
-    $ save_name = "Arco 6b · El espejo de Rikarisu"
+    $ save_name = _("Arco 6b · El espejo de Rikarisu")
     scene bg a6b_e2_4 with fade
 
     "{i}Una sala sin ventanas. En el centro, un espejo de agua negra, sostenido por cuatro demonios de piedra. Veyra lo abre con una navaja: un corte en la palma, una gota.{/i}"

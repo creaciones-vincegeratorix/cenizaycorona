@@ -3,7 +3,7 @@
 label a6c_e2_4:
 
     $ vn_current_scene = "a6c_e2_4"
-    $ save_name = "Arco 6c · El cuerpo de Vorgath"
+    $ save_name = _("Arco 6c · El cuerpo de Vorgath")
     scene bg a6c_e2_4 with fade
 
     "{i}El interior de la tienda, después. El cuerpo de Vorgath, el Señor Demonio, yace de lado, con los ojos abiertos y la boca torcida. Es un cuerpo enorme, de tres metros, con la piel gris y los cuernos rotos.{/i}"

@@ -2,7 +2,7 @@
 
 label a2_e4_4:
     $ vn_current_scene = "a2_e4_4"
-    $ save_name = "Arco 2 · Opción B: Devorar"
+    $ save_name = _("Arco 2 · Opción B: Devorar")
     scene bg a2_e4_4 with fade
 
     $ vn_devoro_garm = True

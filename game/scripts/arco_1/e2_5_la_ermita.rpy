@@ -2,7 +2,7 @@
 
 label a1_e2_5:
     $ vn_current_scene = "a1_e2_5"
-    $ save_name = "Arco 1 · La ermita"
+    $ save_name = _("Arco 1 · La ermita")
     scene bg a1_e2_5 with fade
 
     "{i}El cuerpo pasa junto a una ermita, una de esas cajas de piedra con un crucifijo de madera y velas de sebo. El cuerpo se detiene. El cuerpo se arrodilla. El cuerpo enciende una vela y la deja en el hueco.{/i}"

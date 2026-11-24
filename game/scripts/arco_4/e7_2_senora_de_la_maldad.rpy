@@ -1,6 +1,6 @@
 label a4_e7_2:
     $ vn_current_scene = "a4_e7_2"
-    $ save_name = "Arco 4 · La señora de la maldad"
+    $ save_name = _("Arco 4 · La señora de la maldad")
     scene bg a4_e7_2 with fade
 
     "{i}Lo que viene después se llama, en las crónicas que se escribirán siglos más tarde, \"el año de los dos\".{/i}"

@@ -3,7 +3,7 @@
 
 label a0_e3_3:
     $ vn_current_scene = "a0_e3_3"
-    $ save_name = "Arco 0 · La caída"
+    $ save_name = _("Arco 0 · La caída")
     scene bg a0_e3_3 with fade
 
     "{i}La trampa. La soga alrededor del cuello. La capucha no me la ponen, me dejan la cara al aire, y eso es peor, porque puedo ver la luz, puedo ver el techo blanco, puedo ver el final de la sala, puedo ver la puerta por la que entré, y la puerta está cerrada.{/i}"

@@ -2,7 +2,7 @@
 
 label a2_e5_6:
     $ vn_current_scene = "a2_e5_6"
-    $ save_name = "Arco 2 · Opción C: el camino"
+    $ save_name = _("Arco 2 · Opción C: el camino")
     scene bg a2_e5_6 with fade
 
     "{i}La puerta sur, de madera y clavos. El camino de las salinas, blanco bajo la luna. Un viento que huele a sal y a lejía.{/i}"

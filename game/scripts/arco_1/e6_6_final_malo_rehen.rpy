@@ -2,7 +2,7 @@
 
 label a1_e6_6:
     $ vn_current_scene = "a1_e6_6"
-    $ save_name = "Arco 1 · Final malo: El rehén"
+    $ save_name = _("Arco 1 · Final malo: El rehén")
     $ vn_rehen_elena = True
     scene bg a1_e6_6 with fade
 

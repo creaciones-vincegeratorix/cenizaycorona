@@ -3,7 +3,7 @@
 label a6c_e3_1:
 
     $ vn_current_scene = "a6c_e3_1"
-    $ save_name = "Arco 6c · La tienda, despacio"
+    $ save_name = _("Arco 6c · La tienda, despacio")
     scene bg a6c_e3_1 with fade
 
     "{i}La misma tienda, la misma lámpara, los mismos papeles. La escena se repite, pero no es la misma: ahora despacio, ahora por dentro, ahora sin el corte. El lector ya sabe cómo acaba. La cuestión es cómo se llega.{/i}"

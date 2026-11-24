@@ -1,7 +1,7 @@
 label a3_e4_4b:
 
     $ vn_current_scene = "a3_e4_4b"
-    $ save_name = "Arco 3 · La mentira"
+    $ save_name = _("Arco 3 · La mentira")
 
     scene bg a3_e4_4b with fade
     show fg sera at center with dissolve

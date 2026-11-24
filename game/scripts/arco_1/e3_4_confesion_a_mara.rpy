@@ -2,7 +2,7 @@
 
 label a1_e3_4:
     $ vn_current_scene = "a1_e3_4"
-    $ save_name = "Arco 1 · La confesión a Mara"
+    $ save_name = _("Arco 1 · La confesión a Mara")
     $ vn_confeso_mara = True
     scene bg a1_e3_4 with fade
 

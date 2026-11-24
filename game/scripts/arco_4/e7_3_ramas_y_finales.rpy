@@ -1,6 +1,6 @@
 label a4_e7_3:
     $ vn_current_scene = "a4_e7_3"
-    $ save_name = "Arco 4 · Los Amantes de Ceniza"
+    $ save_name = _("Arco 4 · Los Amantes de Ceniza")
     scene bg a4_e7_3 with fade
 
     "{i}El año de los dos termina cuando la corte de Rikarisu deja de preguntar de dónde vino el cuerpo nuevo y empieza a obedecer la voz que sale de él.{/i}"

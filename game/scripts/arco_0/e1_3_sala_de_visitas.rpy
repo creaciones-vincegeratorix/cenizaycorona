@@ -3,7 +3,7 @@
 
 label a0_e1_3:
     $ vn_current_scene = "a0_e1_3"
-    $ save_name = "Arco 0 · Sala de visitas"
+    $ save_name = _("Arco 0 · Sala de visitas")
     scene bg a0_e1_3 with fade
 
     "{i}Sala de visitas. 2:15 p. m.{/i}"
@@ -60,7 +60,7 @@ label a0_e1_3:
 
     "{i}Harada apunta.{/i}"
 
-    harada "¿Y eso es todo?"
+    harada "¿Y eso es todo?{#harada}"
 
     "{i}Kazuki mira el cristal, la sala, el pasillo que se ve más allá.{/i}"
 

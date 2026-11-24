@@ -1,6 +1,6 @@
 label a7_e2_3:
     $ vn_current_scene = "a7_e2_3"
-    $ save_name = "Final Malo 2 · Ejecución en Ashwick"
+    $ save_name = _("Final Malo 2 · Ejecución en Ashwick")
     scene bg a7_e2_3 with fade
 
     "{i}El cadalso nuevo de piedra, que Ashwick tiene porque Ashwick cobra peaje. El verdugo lleva máscara por decoro, no por miedo.{/i}"
@@ -30,6 +30,6 @@ label a7_e2_3:
     $ vn_voz = "kazuki"
     $ vn_bruja = "viva"
     $ vn_humanos = "en_guerra"
-    $ vn_final_alcanzado = "Final Malo 2 — La jaula de Ashwick"
+    $ vn_final_alcanzado = _("Final Malo 2 — La jaula de Ashwick")
 
     return "fin_historia"

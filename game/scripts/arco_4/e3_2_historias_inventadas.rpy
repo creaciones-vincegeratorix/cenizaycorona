@@ -1,6 +1,6 @@
 label a4_e3_2:
     $ vn_current_scene = "a4_e3_2"
-    $ save_name = "Arco 4 · Las historias inventadas"
+    $ save_name = _("Arco 4 · Las historias inventadas")
     scene bg a4_e3_2 with fade
 
     "{i}Aquí empieza lo importante. Kazuki no tiene nada que ofrecer: no tiene ejército, no tiene dinero, no tiene linaje. Lo único que tiene es una boca y dos vidas de material.{/i}"

@@ -1,7 +1,7 @@
 label a3_e4_3:
 
     $ vn_current_scene = "a3_e4_3"
-    $ save_name = "Arco 3 · El síndrome"
+    $ save_name = _("Arco 3 · El síndrome")
 
     scene bg a3_e4_3 with fade
 
@@ -17,7 +17,7 @@ label a3_e4_3:
 
     sera "No has dormido."
 
-    k "No."
+    k "No.{#negacion}"
 
     sera "¿Piensas en tus vigas?"
 

@@ -3,7 +3,7 @@
 
 label a5_e3_1:
     $ vn_current_scene = "a5_e3_1"
-    $ save_name = "Arco 5 · La sala de los vitrales"
+    $ save_name = _("Arco 5 · La sala de los vitrales")
     scene bg a5_e3_1 with fade
 
     "{i}A mil leguas del cráter, en la capital del Reino Santo de Milis, hay una sala con vitrales que cuestan lo que cuesta un pueblo.{/i}"

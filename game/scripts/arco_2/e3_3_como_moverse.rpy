@@ -2,7 +2,7 @@
 
 label a2_e3_3:
     $ vn_current_scene = "a2_e3_3"
-    $ save_name = "Arco 2 · Decisión: cómo moverse en el gremio"
+    $ save_name = _("Arco 2 · Decisión: cómo moverse en el gremio")
     scene bg a2_e3_3 with fade
 
     "{i}La mesa del carro de cerveza. Dagna, con la libreta. El tablón detrás.{/i}"

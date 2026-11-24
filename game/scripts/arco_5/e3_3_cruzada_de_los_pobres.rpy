@@ -3,7 +3,7 @@
 
 label a5_e3_3:
     $ vn_current_scene = "a5_e3_3"
-    $ save_name = "Arco 5 · La cruzada de los pobres"
+    $ save_name = _("Arco 5 · La cruzada de los pobres")
     scene bg a5_e3_3 with fade
 
     "{i}Lo que la Coalición no controla es el pueblo. El pueblo, que no firma concordatos, se levanta solo, con horcas, con hoces, con una fe que le sale por las orejas.{/i}"

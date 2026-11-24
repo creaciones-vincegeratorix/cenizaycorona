@@ -1,6 +1,6 @@
 label a7_e3_3:
     $ vn_current_scene = "a7_e3_3"
-    $ save_name = "Final Malo 3 · El barranco, de noche"
+    $ save_name = _("Final Malo 3 · El barranco, de noche")
     scene bg a7_e3_3 with fade
 
     show fg sera at center with dissolve
@@ -35,6 +35,6 @@ label a7_e3_3:
     $ vn_voz = "kazuki"
     $ vn_bruja = "viva"
     $ vn_humanos = "en_guerra"
-    $ vn_final_alcanzado = "Final Malo 3 — La que no llegó"
+    $ vn_final_alcanzado = _("Final Malo 3 — La que no llegó")
 
     return "fin_historia"

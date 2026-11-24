@@ -1,6 +1,6 @@
 label a4_e7_1:
     $ vn_current_scene = "a4_e7_1"
-    $ save_name = "Arco 4 · La mañana del trono"
+    $ save_name = _("Arco 4 · La mañana del trono")
     scene bg a4_e7_1 with fade
 
     "{i}Capítulo 7 — Los amantes de ceniza.{/i}"

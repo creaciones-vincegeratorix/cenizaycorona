@@ -3,7 +3,7 @@
 
 label a6_e2_3:
     $ vn_current_scene = "a6_e2_3"
-    $ save_name = "Arco 6 · El informe de Sera"
+    $ save_name = _("Arco 6 · El informe de Sera")
     scene bg a6_e2_3 with fade
 
     "{i}Sera lleva la espía y la limpieza. Es buena. Es demasiado buena.{/i}"

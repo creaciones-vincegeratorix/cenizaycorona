@@ -3,7 +3,7 @@
 
 label a6b_e1_2:
     $ vn_current_scene = "a6b_e1_2"
-    $ save_name = "Arco 6b · El primer círculo"
+    $ save_name = _("Arco 6b · El primer círculo")
     scene bg a6b_e1_2 with fade
 
     "{i}Dentro: frío de piedra. Las velas se inclinan todas hacia el mismo lado, como si una mano enorme soplara.{/i}"

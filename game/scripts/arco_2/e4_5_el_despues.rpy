@@ -2,7 +2,7 @@
 
 label a2_e4_5:
     $ vn_current_scene = "a2_e4_5"
-    $ save_name = "Arco 2 · Convergencia: el después"
+    $ save_name = _("Arco 2 · Convergencia: el después")
     scene bg a2_e4_5 with fade
 
     "{i}El mercado, con el garm muerto y los aventureros discutiendo. Dagna, con la libreta. Una bolsa de recompensa que se reparte.{/i}"

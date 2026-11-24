@@ -3,7 +3,7 @@
 
 label a0_e1_4:
     $ vn_current_scene = "a0_e1_4"
-    $ save_name = "Arco 0 · Las últimas notas"
+    $ save_name = _("Arco 0 · Las últimas notas")
     scene bg a0_e1_4 with fade
 
     "{i}Celda número 4. 11:40 p. m.{/i}"

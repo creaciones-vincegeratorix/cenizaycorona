@@ -3,7 +3,7 @@
 label a6c_e4_4:
 
     $ vn_current_scene = "a6c_e4_4"
-    $ save_name = "Arco 6c · Las cláusulas"
+    $ save_name = _("Arco 6c · Las cláusulas")
     scene bg a6c_e4_4 with fade
 
     "{i}La puerta-mesa. El mantel manchado. Los mapas, clavados con cuchillos de caza. Romelia lee. Lee como se lee un inventario: sin énfasis, sin pausas de teatro. Cada cláusula es un número.{/i}"

@@ -1,6 +1,6 @@
 label a7_e4_3:
     $ vn_current_scene = "a7_e4_3"
-    $ save_name = "Final Malo 4 · El borde del cráter"
+    $ save_name = _("Final Malo 4 · El borde del cráter")
     scene bg a7_e4_3 with fade
 
     "{i}Los dejan en el borde para que el viento termine el trabajo. Es una costumbre de Rikarisu: el cráter se come a los que sobran y no hace falta firmar nada.{/i}"
@@ -25,6 +25,6 @@ label a7_e4_3:
     $ vn_voz = "kazuki"
     $ vn_bruja = "viva"
     $ vn_humanos = "en_guerra"
-    $ vn_final_alcanzado = "Final Malo 4 — El cráter los mira"
+    $ vn_final_alcanzado = _("Final Malo 4 — El cráter los mira")
 
     return "fin_historia"

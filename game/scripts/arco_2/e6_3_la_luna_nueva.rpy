@@ -2,7 +2,7 @@
 
 label a2_e6_3:
     $ vn_current_scene = "a2_e6_3"
-    $ save_name = "Arco 2 · La luna nueva"
+    $ save_name = _("Arco 2 · La luna nueva")
     scene bg a2_e6_3 with fade
 
     "{i}El camino de las salinas, de noche. La luna nueva, que no se ve. El viento blanco. La caravana de Corvin, con los toldos bajos, o el muro ya atrás.{/i}"

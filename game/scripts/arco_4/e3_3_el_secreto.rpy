@@ -1,6 +1,6 @@
 label a4_e3_3:
     $ vn_current_scene = "a4_e3_3"
-    $ save_name = "Arco 4 · El secreto"
+    $ save_name = _("Arco 4 · El secreto")
     scene bg a4_e3_3 with fade
 
     "{i}Ya tarde, con las luces del cráter encendidas, Vorgath baja la voz. Y cuando Vorgath baja la voz, el salón entero se encoge.{/i}"

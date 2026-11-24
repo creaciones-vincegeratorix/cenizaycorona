@@ -1,6 +1,6 @@
 label a4_e1_5:
     $ vn_current_scene = "a4_e1_5"
-    $ save_name = "Arco 4 · La escalada"
+    $ save_name = _("Arco 4 · La escalada")
     scene bg a4_e1_5 with fade
 
     "{i}Las llanuras se acaban y empiezan las colinas de ceniza. Tres lunas de tribus. Tres lunas de duelos, de banquetes, de filas que se mueven. He devorado once corazones. Sera ha devorado nueve.{/i}"
