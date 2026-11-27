@@ -8,7 +8,7 @@ define config.name = _("Ceniza y Corona")
 define gui.show_name = True
 
 ## Versión del juego.
-define config.version = "0.0.2-pre"
+define config.version = "0.0.3-pre"
 
 ## Nombre usado para los directorios y ejecutables de las distribuciones.
 ## Sin espacios, dos puntos ni punto y coma.
@@ -72,3 +72,8 @@ init python:
     build.classify(".env", None)
     build.classify(".env.*", None)
     build.classify(".gitignore", None)
+    build.classify("nohup.out", None)
+    build.classify("pids.txt", None)
+    build.classify("log.txt", None)
+    build.classify("errors.txt", None)
+    build.classify("traceback.txt", None)

@@ -1,40 +1,65 @@
 ################################################################################
-## imagenes.rpy — Cargador dinámico de imágenes generadas por batch_render.py.
+## imagenes.rpy — Cargador dinámico de imágenes renderizadas.
 ##
-## Lee las imágenes de los conjuntos 'qwen-v1', 'qwen-v2', 'qwen-v3', 'minimax'
-## y 'nanobanana' según la preferencia `persistent.image_set` (configurable en
-## Preferencias; por defecto 'qwen-v1'). build.sh comprime
-## guion/render/renders/ a game/images/renders/<conjunto>/ en cada compilación
+## Lee las imágenes de los conjuntos 'nanobanana', 'minimax', 'qwen-v1',
+## 'qwen-v2' y 'qwen-v3' según la preferencia `persistent.image_set` (por
+## defecto 'nanobanana'). Si un asset no existe en el conjunto elegido, aplica
+## respaldo automático siguiendo el orden:
+##   nanobanana -> minimax -> qwen-v1 -> qwen-v2 -> qwen-v3
+##
+## build.sh comprime guion/render/renders/ a game/images/renders/<conjunto>/
+## y el menú principal a game/images/gui/main_menu_bg.jpg en cada compilación
 ## (esos archivos generados no se suben a git).
-## Estructura esperada según guion/render/batch_render.py:
-##   - Escenas:    <renders>/<modelo>/<id>/<id>.png  (o -v01..-v03.png)
-##   - Personajes: <renders>/<modelo>/fg/<personaje>/<personaje>.png (o -v01..-v03.png)
-## Si no existe la imagen solicitada, muestra una pantalla en negro (escenas)
-## o nada transparente (personajes FG).
+## Si no existe la imagen en ningún conjunto, muestra pantalla en negro
+## (escenas) o nada transparente (personajes FG).
 
 ## Mostrar los personajes (sprites fg). Por defecto desactivado: sólo se ven los
 ## fondos. Configurable en Preferencias ("Mostrar personajes").
 default persistent.vn_show_fg = False
 
+## Conjunto de imágenes preferido por el jugador (por defecto Nano Banana).
+default persistent.image_set = "nanobanana"
+
 init -10 python:
     import os
 
     ## Si se ejecuta desde el árbol de fuentes local, añade guion/render al
-    ## searchpath para detectar automáticamente guion/render/renders/{qwen,minimax}/
+    ## searchpath para detectar automáticamente guion/render/renders/{nanobanana,minimax,qwen}/
     _local_render_root = os.path.join(config.basedir, 'guion', 'render')
     if os.path.isdir(_local_render_root) and _local_render_root not in config.searchpath:
         config.searchpath.append(_local_render_root)
 
-    ## Conjuntos de imágenes disponibles en Preferencias. qwen-v1/v2/v3 son las
-    ## variantes -v01/-v02/-v03 de renders/qwen/; 'minimax' y 'nanobanana' son
-    ## sus propios modelos (aún sin renders: opciones no disponibles).
-    VN_IMAGE_SETS = ('qwen-v1', 'qwen-v2', 'qwen-v3', 'minimax', 'nanobanana')
+    ## Orden canónico de conjuntos de imágenes y cadena de respaldo.
+    VN_IMAGE_SETS = ('nanobanana', 'minimax', 'qwen-v1', 'qwen-v2', 'qwen-v3')
+    VN_FALLBACK_ORDER = ('nanobanana', 'minimax', 'qwen-v1', 'qwen-v2', 'qwen-v3')
 
-    ## Compatibilidad con el valor antiguo 'qwen'.
+    VN_IMAGE_SET_LABELS = {
+        'nanobanana': 'Nano Banana',
+        'minimax': 'MiniMax',
+        'qwen-v1': 'Qwen v1',
+        'qwen-v2': 'Qwen v2',
+        'qwen-v3': 'Qwen v3',
+    }
+
+    ## Subcarpetas de arco usadas en renders/nanobanana/ en desarrollo local.
+    _VN_ARC_DIRS = {
+        'a0': '0-introduccion',
+        'a1': '1-un-nuevo-mundo',
+        'a2': '2-escape',
+        'a3': '3-viaje-al-continente-demoniaco',
+        'a4': '4-logro-ser-el-senor-demonio',
+        'a5': '5-guerra-contra-los-humanos',
+        'a6': '6-overlord',
+        'a6b': '6b-heroe-victoria',
+        'a6c': '6c-heroe-muerte-paz',
+        'a7': '7-finales-malos',
+    }
+
+    ## Compatibilidad con el valor antiguo 'qwen' y valor por defecto 'nanobanana'.
     if persistent.image_set == 'qwen':
         persistent.image_set = 'qwen-v1'
     if persistent.image_set not in VN_IMAGE_SETS:
-        persistent.image_set = 'qwen-v1'
+        persistent.image_set = 'nanobanana'
 
     VN_SCENE_IDS = {
         'a0_e1_1': 'a0-e1.1-s1-celda-numero-4',
@@ -283,12 +308,26 @@ init -10 python:
     ]
 
     def vn_get_image_set():
-        return persistent.image_set if persistent.image_set in VN_IMAGE_SETS else "qwen-v1"
+        return persistent.image_set if persistent.image_set in VN_IMAGE_SETS else "nanobanana"
 
-    def vn_resolve_render_path(kind, asset_id, model_key=None):
-        """Resuelve la ruta cargable de una imagen generada por batch_render.py."""
-        if model_key is None:
+    def vn_fallback_chain(model_key=None):
+        """Cadena de resolución: conjunto elegido primero y luego el respaldo
+        canónico nanobanana -> minimax -> qwen-v1 -> qwen-v2 -> qwen-v3."""
+        if model_key is None or model_key not in VN_IMAGE_SETS:
             model_key = vn_get_image_set()
+        chain = [model_key]
+        for s in VN_FALLBACK_ORDER:
+            if s not in chain:
+                chain.append(s)
+        return chain
+
+    _vn_direct_path_cache = {}
+
+    def vn_resolve_direct_render_path(kind, asset_id, model_key):
+        """Busca un render exclusivamente en `model_key` (sin respaldo)."""
+        cache_key = (kind, asset_id, model_key)
+        if cache_key in _vn_direct_path_cache:
+            return _vn_direct_path_cache[cache_key]
 
         ## 'qwen-v2' -> modelo base 'qwen', variante preferida 'v02'.
         if model_key.startswith("qwen-v") and model_key[-1].isdigit():
@@ -302,46 +341,99 @@ init -10 python:
             "renders/{}".format(base_key),
             "images/{}".format(model_key),
         )
-        stems = ["{}-{}".format(asset_id, variant), asset_id]
-        stems += ["{}-{}".format(asset_id, v)
-                  for v in ("v01", "v02", "v03") if v != variant]
-        exts = ("png", "webp", "jpg")
+        stems = [asset_id, "{}-{}".format(asset_id, variant)]
+        if model_key.startswith("qwen-v"):
+            stems = ["{}-{}".format(asset_id, variant), asset_id]
+            stems += ["{}-{}".format(asset_id, v)
+                      for v in ("v01", "v02", "v03") if v != variant]
+        exts = ("jpg", "png", "webp", "jpeg")
 
+        found = None
         if kind == "scene":
+            arc_prefix = asset_id.split("-", 1)[0]
+            arc_dir = _VN_ARC_DIRS.get(arc_prefix)
             for root in roots:
                 for stem in stems:
                     for ext in exts:
                         cand = "{}/{}/{}.{}".format(root, asset_id, stem, ext)
                         if renpy.loadable(cand):
-                            return cand
+                            found = cand
+                            break
+                    if found:
+                        break
+                if found:
+                    break
+                if arc_dir:
+                    for stem in stems:
+                        for ext in exts:
+                            cand = "{}/{}/{}.{}".format(root, arc_dir, stem, ext)
+                            if renpy.loadable(cand):
+                                found = cand
+                                break
+                        if found:
+                            break
+                if found:
+                    break
                 for ext in exts:
                     cand = "{}/{}.{}".format(root, asset_id, ext)
                     if renpy.loadable(cand):
-                        return cand
-            for ext in exts:
-                cand = "images/bg/{}.{}".format(asset_id, ext)
-                if renpy.loadable(cand):
-                    return cand
+                        found = cand
+                        break
+                if found:
+                    break
         else:
             for root in roots:
                 for stem in stems:
                     for ext in exts:
                         cand = "{}/fg/{}/{}.{}".format(root, asset_id, stem, ext)
                         if renpy.loadable(cand):
-                            return cand
+                            found = cand
+                            break
+                    if found:
+                        break
+                if found:
+                    break
                 for ext in exts:
                     cand = "{}/fg/{}.{}".format(root, asset_id, ext)
                     if renpy.loadable(cand):
-                        return cand
-            for ext in exts:
-                cand = "images/fg/{}.{}".format(asset_id, ext)
-                if renpy.loadable(cand):
-                    return cand
-                cand = "images/chars/{}.{}".format(asset_id, ext)
-                if renpy.loadable(cand):
-                    return cand
+                        found = cand
+                        break
+                if found:
+                    break
 
-        return None
+        _vn_direct_path_cache[cache_key] = found
+        return found
+
+    def vn_resolve_render_with_set(kind, asset_id, model_key=None, fallback=True):
+        """Resuelve `(ruta, conjunto)` siguiendo el conjunto activo y la cadena
+        de respaldo (nanobanana -> minimax -> qwen-v1 -> qwen-v2 -> qwen-v3)."""
+        chain = vn_fallback_chain(model_key) if fallback else [model_key or vn_get_image_set()]
+        for key in chain:
+            path = vn_resolve_direct_render_path(kind, asset_id, key)
+            if path:
+                return path, key
+
+        if fallback:
+            exts = ("jpg", "png", "webp", "jpeg")
+            if kind == "scene":
+                for ext in exts:
+                    cand = "images/bg/{}.{}".format(asset_id, ext)
+                    if renpy.loadable(cand):
+                        return cand, "bg"
+            else:
+                for ext in exts:
+                    cand = "images/fg/{}.{}".format(asset_id, ext)
+                    if renpy.loadable(cand):
+                        return cand, "fg"
+                    cand = "images/chars/{}.{}".format(asset_id, ext)
+                    if renpy.loadable(cand):
+                        return cand, "chars"
+        return None, None
+
+    def vn_resolve_render_path(kind, asset_id, model_key=None, fallback=True):
+        """Resuelve la ruta cargable de una imagen (con respaldo por defecto)."""
+        path, _ = vn_resolve_render_with_set(kind, asset_id, model_key=model_key, fallback=fallback)
+        return path
 
     _vn_status_cache = {}
 
@@ -351,20 +443,48 @@ init -10 python:
         cache_key = (model_key, _preferences.language)
         if cache_key in _vn_status_cache:
             return _vn_status_cache[cache_key]
-        found_scenes = 0
+        direct_scenes = 0
+        total_scenes = 0
         for sid in VN_SCENE_IDS.values():
-            if vn_resolve_render_path("scene", sid, model_key):
-                found_scenes += 1
-        found_fg = 0
+            if vn_resolve_direct_render_path("scene", sid, model_key):
+                direct_scenes += 1
+                total_scenes += 1
+            elif vn_resolve_render_path("scene", sid, model_key, fallback=True):
+                total_scenes += 1
+        direct_fg = 0
+        total_fg = 0
         for ck in VN_FG_CHARS:
-            if vn_resolve_render_path("fg", ck, model_key):
-                found_fg += 1
-        if found_scenes == 0 and found_fg == 0:
-            msg = ___("Conjunto activo: [model_key] — renders aún no generados (conjunto no disponible; pantalla en negro).")
+            if vn_resolve_direct_render_path("fg", ck, model_key):
+                direct_fg += 1
+                total_fg += 1
+            elif vn_resolve_render_path("fg", ck, model_key, fallback=True):
+                total_fg += 1
+        label = VN_IMAGE_SET_LABELS.get(model_key, model_key)
+        if direct_scenes == 0 and direct_fg == 0:
+            msg = ___("Conjunto activo: [label] — sin renders propios (respaldo activo: [total_scenes] escenas y [total_fg] personajes).")
         else:
-            msg = ___("Conjunto activo: [model_key] — [found_scenes] escenas y [found_fg] personajes detectados.")
+            msg = ___("Conjunto activo: [label] — [direct_scenes] escenas y [direct_fg] personajes propios (con respaldo: [total_scenes] escenas y [total_fg] personajes).")
         _vn_status_cache[cache_key] = msg
         return msg
+
+    def vn_main_menu_bg_path():
+        """Devuelve la ruta del fondo del menú principal si existe."""
+        for cand in (
+            "images/gui/main_menu_bg.jpg",
+            "images/gui/main_menu_bg.png",
+            "renders/00-menu-principal.jpeg",
+            "renders/00-menu-principal.jpg",
+            "renders/00-menu-principal.png",
+        ):
+            if renpy.loadable(cand):
+                return cand
+        return None
+
+    def _vn_main_menu_bg_displayable(st, at):
+        path = vn_main_menu_bg_path()
+        if path:
+            return Transform(path, xysize=(1280, 720), fit="cover", xalign=0.5, yalign=0.5), None
+        return Solid("#0a0a0c"), None
 
     def _vn_scene_displayable(st, at, scene_id):
         path = vn_resolve_render_path("scene", scene_id)
@@ -383,11 +503,16 @@ init -10 python:
             return Null(), None
         path = vn_resolve_render_path("fg", char_key)
         if path:
+            if not renpy.predicting() and not getattr(store, 'main_menu', True):
+                fn = getattr(store, 'vn_gallery_record_fg', None)
+                if fn is not None:
+                    fn(char_key)
             return Transform(path, ysize=620, fit="contain", xalign=0.5, yalign=1.0), None
         return Null(), None
 
-## Fondo negro base
+## Fondo negro base y fondo del menú principal
 image black = Solid('#000000')
+image vn_main_menu_bg = DynamicDisplayable(_vn_main_menu_bg_displayable)
 
 ## Personajes foreground (18 sprites RGBA definidos en prompts.json)
 image fg kazuki_moderno = DynamicDisplayable(_vn_fg_displayable, char_key='kazuki_moderno')

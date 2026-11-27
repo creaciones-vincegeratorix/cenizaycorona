@@ -57,6 +57,7 @@ default vn_current_scene = ""
 default vn_next_arc = "arco_0"
 default vn_next_scene = ""
 default vn_final_alcanzado = ""
+default vn_final_video = ""
 
 init python:
     def reset_story_flags():
@@ -97,6 +98,7 @@ init python:
         store.vn_next_arc = "arco_0"
         store.vn_next_scene = ""
         store.vn_final_alcanzado = ""
+        store.vn_final_video = ""
 
 
 ################################################################################
@@ -107,6 +109,7 @@ label start:
     scene black
     $ reset_story_flags()
     $ vn_history_reset()
+    $ vn_play_cutscene("vid_00_intro")
     $ vn_next_arc = "arco_0"
 
     while vn_next_arc:
@@ -187,6 +190,9 @@ label start:
 label fin_novela:
 
     scene black with fade
+    if vn_final_video:
+        $ vn_play_cutscene(vn_final_video)
+        scene black with fade
     if vn_final_alcanzado:
         centered "{size=36}{b}[vn_final_alcanzado!t]{/b}{/size}\n\n{size=24}Ceniza y Corona{/size}"
     else:

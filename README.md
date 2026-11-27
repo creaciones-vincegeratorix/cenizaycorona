@@ -60,7 +60,7 @@ Opciones principales (lista completa en `./build.sh --help`):
 
 Las salidas quedan en `build-output/<target>/`.
 
-## Assets generados (imágenes y música)
+## Assets generados (imágenes, música Opus y videos)
 
 Antes de compilar, `build.sh` comprime las fuentes de `guion/` dentro de la
 imagen Docker `vnai-renpy-assets` y las copia a `game/`. **Estos archivos
@@ -68,13 +68,14 @@ generados no se suben a git**: se regeneran en cada compilación.
 
 | Origen | Destino en `game/` | Formato |
 |---|---|---|
-| `guion/render/renders/<modelo>/<escena>/…` | `images/renders/<conjunto>/<escena>/<escena>.jpg` | JPEG 720×720 |
-| `guion/render/renders/<modelo>/fg/<pj>/…` | `images/renders/<conjunto>/fg/<pj>/<pj>.png` | PNG con alfa (pngquant + optipng) |
-| `guion/bgm/*.mp3` | `audio/bgm/<nombre>.ogg` | Ogg Vorbis |
+| `guion/render/renders/<modelo>/…` | `images/renders/<conjunto>/<escena>/<escena>.jpg` | JPEG 720p (1280×720 máx., 85 %) |
+| `guion/render/renders/<modelo>/fg/<pj>/…` | `images/renders/<conjunto>/fg/<pj>/<pj>.png` | PNG 720p con alfa (pngquant + optipng) |
+| `guion/render/renders/00-menu-principal.jpeg` | `images/gui/main_menu_bg.jpg` | JPEG 1280×720 (85 %) |
+| `guion/bgm/*.mp3` | `audio/bgm/<nombre>.opus` | Opus (48 pistas) |
+| `guion/videos/*.mp4` | `videos/<nombre>.webm` | WebM 720p (VP9 + Opus) |
 
-Se preparan los conjuntos **qwen-v1** (por defecto), **qwen-v2**, **qwen-v3**
-(las tres variantes `-v01/-v02/-v03` de `renders/qwen/`), **minimax** y
-**nanobanana** (aún sin renders: aparecen en Preferencias como no disponibles).
+Se preparan los conjuntos en orden de prioridad y respaldo automático:
+**nanobanana** (por defecto) → **minimax** → **qwen-v1** → **qwen-v2** → **qwen-v3**.
 El jugador los cambia en tiempo real en Preferencias → «Conjunto de imágenes».
 
 Parámetros tuneables por variable de entorno (o flags de
@@ -82,10 +83,11 @@ Parámetros tuneables por variable de entorno (o flags de
 
 | Variable | Default | Descripción |
 |---|---|---|
-| `IMG_SIZE` | `720` | Lado máximo en píxeles de escenas y sprites (cuadrado) |
-| `JPG_QUALITY` | `82` | Calidad JPEG de las escenas (1-100) |
-| `PNG_QUALITY` | `70-90` | Rango de calidad `pngquant` de los sprites FG |
-| `OGG_QUALITY` | `5` | Calidad Vorbis (`-q:a`) de la música (0-10) |
+| `IMG_SIZE` | `720` | Altura 720p (1280×720 escenas/menú, 720×720 sprites FG) |
+| `JPG_QUALITY` | `85` | Calidad JPEG de las escenas y menú (1-100) |
+| `PNG_QUALITY` | `70-85` | Rango de calidad `pngquant` de los sprites FG |
+| `OPUS_BITRATE` | `96k` | Bitrate Opus de la música BGM y audio de video |
+| `VIDEO_CRF` | `32` | Calidad VP9 CRF de los videos WebM |
 | `ASSETS_JOBS` | nº de CPU | Procesos de compresión en paralelo |
 
 ```bash

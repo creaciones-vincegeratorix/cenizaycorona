@@ -32,8 +32,8 @@ define gui.text_color = '#ffffff'
 define gui.interface_text_color = '#ffffff'
 define gui.name_text_color = '#ffffff'
 
-## Fondos oscuros.
-define gui.main_menu_background = '#0a0a0c'
+## Fondos oscuros (el menú principal usa la ilustración 00-menu-principal si existe).
+define gui.main_menu_background = "vn_main_menu_bg"
 define gui.game_menu_background = '#0a0a0c'
 define gui.textbox_background = '#000000d9'
 define gui.frame_background = '#121216eb'
@@ -166,13 +166,13 @@ style main_menu_version:
 
 style main_menu_vbox is vbox:
     xalign 0.04
-    yalign 0.90
-    spacing 10
+    yalign 0.88
+    spacing 8
 
 ## Navegación ------------------------------------------------------------------------
 
 style navigation_vbox is vbox:
-    spacing 10
+    spacing 8
 
 style navigation_button is button:
     size_group "navigation"
@@ -181,7 +181,7 @@ style navigation_button is button:
     selected_background gui.button_selected_background
     insensitive_background '#14141a66'
     xpadding 16
-    ypadding 10
+    ypadding 8
 
 style navigation_button_text is button_text:
     xalign 0.5
@@ -460,3 +460,85 @@ style card_subtitle:
     text_align 0.5
     color gui.accent_color
     size 28
+
+## Galería y Sala de música ---------------------------------------------------------------------------
+
+style gallery_tab_button is button:
+    background gui.button_idle_background
+    hover_background gui.button_hover_background
+    selected_background gui.button_selected_background
+    insensitive_background '#14141a66'
+    xpadding 12
+    ypadding 5
+
+style gallery_tab_button_text is button_text:
+    idle_color gui.idle_color
+    hover_color gui.hover_color
+    selected_color gui.selected_color
+    insensitive_color gui.insensitive_color
+    size 18
+
+style gallery_card_button is button:
+    background gui.button_idle_background
+    hover_background gui.button_hover_background
+    insensitive_background '#111116aa'
+    xsize 256
+    ysize 186
+    xpadding 8
+    ypadding 8
+
+style gallery_card_title:
+    size 16
+    color gui.text_color
+    xalign 0.5
+    text_align 0.5
+
+style gallery_card_locked:
+    size 18
+    color gui.insensitive_color
+    xalign 0.5
+    yalign 0.5
+    text_align 0.5
+
+style gallery_hud_frame is frame:
+    background '#0a0a0cd9'
+    xfill True
+    xpadding 20
+    ypadding 10
+
+style bgm_now_frame is frame:
+    background '#16161df0'
+    xfill True
+    xpadding 14
+    ypadding 10
+
+style bgm_now_title:
+    size 22
+    color gui.accent_color
+    bold True
+
+style bgm_now_idle:
+    size 20
+    color gui.idle_small_color
+
+style bgm_track_button is button:
+    background gui.button_idle_background
+    hover_background gui.button_hover_background
+    selected_background gui.button_selected_background
+    insensitive_background '#14141a55'
+    xpadding 14
+    ypadding 9
+
+style bgm_track_num:
+    size 18
+    color gui.idle_small_color
+    min_width 34
+
+style bgm_track_title:
+    size 20
+    color gui.text_color
+
+style bgm_track_playing:
+    size 18
+    color gui.accent_color
+    bold True

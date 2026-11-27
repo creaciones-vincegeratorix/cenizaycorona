@@ -96,7 +96,12 @@ screen input(prompt):
 
 screen main_menu():
 
+    on "show" action Function(vn_menu_reset_idle)
+
     add gui.main_menu_background
+    add VnIdleTracker()
+
+    timer 1.0 repeat True action Function(vn_menu_check_idle)
 
     text _(config.name):
         style "main_menu_title"
@@ -117,13 +122,17 @@ screen navigation():
 
     vbox:
         style_prefix "navigation"
-        spacing 12
+        spacing 8
 
         if main_menu:
 
             textbutton _("Comenzar") action Start()
 
             textbutton _("Cargar") action ShowMenu("load")
+
+            textbutton _("Galería") action ShowMenu("gallery")
+
+            textbutton _("Música") action ShowMenu("music_room")
 
             textbutton _("Historial") action ShowMenu("history")
 
@@ -144,6 +153,10 @@ screen navigation():
             textbutton _("Guardar") action ShowMenu("save")
 
             textbutton _("Cargar") action ShowMenu("load")
+
+            textbutton _("Galería") action ShowMenu("gallery")
+
+            textbutton _("Música") action ShowMenu("music_room")
 
             textbutton _("Preferencias") action ShowMenu("preferences")
 
@@ -332,8 +345,8 @@ screen preferences():
                     ToggleField(persistent, "vn_show_fg", true_value=True, false_value=False),
                     Function(renpy.restart_interaction)]
 
-            ## Selector del conjunto de imágenes renderizadas (por defecto qwen-v1;
-            ## minimax y nanobanana aún sin renders).
+            ## Selector del conjunto de imágenes renderizadas.
+            ## Orden por defecto y respaldo: nanobanana -> minimax -> qwen v1, v2, v3.
             vbox:
                 style_prefix "radio"
                 spacing 8
@@ -344,6 +357,14 @@ screen preferences():
                 hbox:
                     spacing 14
                     box_wrap True
+
+                    textbutton _("Nano Banana"):
+                        id "pref_nanobanana"
+                        action SetField(persistent, "image_set", "nanobanana")
+
+                    textbutton _("MiniMax"):
+                        id "pref_minimax"
+                        action SetField(persistent, "image_set", "minimax")
 
                     textbutton _("Qwen v1"):
                         id "pref_qwen_v1"
@@ -356,14 +377,6 @@ screen preferences():
                     textbutton _("Qwen v3"):
                         id "pref_qwen_v3"
                         action SetField(persistent, "image_set", "qwen-v3")
-
-                    textbutton _("MiniMax"):
-                        id "pref_minimax"
-                        action SetField(persistent, "image_set", "minimax")
-
-                    textbutton _("Nano Banana"):
-                        id "pref_nanobanana"
-                        action SetField(persistent, "image_set", "nanobanana")
 
                 text vn_image_set_status() style "pref_note"
 
@@ -536,7 +549,7 @@ screen about():
             text "[config.name!t] — versión [config.version]":
                 style "pref_label"
 
-            text _("Novela visual isekai oscura con múltiples finales. Compatible con conjuntos de imágenes generados por Qwen (v1-v3), MiniMax y Nano Banana (pantalla en negro si no hay imágenes disponibles).") style "help_text"
+            text _("Novela visual isekai oscura con múltiples finales. Compatible con conjuntos de imágenes generados por Nano Banana, MiniMax y Qwen (v1-v3) con respaldo automático.") style "help_text"
 
             text _("Hecho con el motor Ren'Py, libre y gratuito.") style "help_text"
 

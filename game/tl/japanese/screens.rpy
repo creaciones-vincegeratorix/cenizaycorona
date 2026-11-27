@@ -32,6 +32,9 @@ translate japanese strings:
     old "Cargar"
     new "ロード"
 
+    old "Galería"
+    new "ギャラリー"
+
     old "Acerca de"
     new "このゲームについて"
 
@@ -155,8 +158,8 @@ translate japanese strings:
     old "[config.name!t] — versión [config.version]"
     new "[config.name!t] — バージョン [config.version]"
 
-    old "Novela visual isekai oscura con múltiples finales. Compatible con conjuntos de imágenes generados por Qwen (v1-v3), MiniMax y Nano Banana (pantalla en negro si no hay imágenes disponibles)."
-    new "複数の結末を持つダーク・イセカイ・ビジュアルノベル。Qwen（v1-v3）、MiniMax、Nano Bananaが生成した画像セットに対応（画像がない場合は黒画面）。"
+    old "Novela visual isekai oscura con múltiples finales. Compatible con conjuntos de imágenes generados por Nano Banana, MiniMax y Qwen (v1-v3) con respaldo automático."
+    new "複数の結末を持つダーク・イセカイ・ビジュアルノベル。Nano Banana、MiniMax、Qwen（v1-v3）の画像セットに対応し、自動フォールバックを備えています。"
 
     old "Hecho con el motor Ren'Py, libre y gratuito."
     new "オープンソースで無料のRen'Pyエンジンで制作。"

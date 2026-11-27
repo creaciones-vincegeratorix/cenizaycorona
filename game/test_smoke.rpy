@@ -7,8 +7,11 @@
 testsuite smoke:
 
     setup:
-        $ _test.timeout = 25.0
+        $ _test.timeout = 35.0
         $ renpy.change_language(None)
+        $ persistent.vn_seen_scenes = []
+        $ persistent.vn_seen_scene_fgs = {}
+        $ persistent.image_set = "nanobanana"
         ## El selector de idioma del primer arranque (o el menú si ya eligió).
         skip until screen "language_select" or screen "main_menu"
         if screen "language_select":
@@ -22,16 +25,31 @@ testsuite smoke:
 
         assert screen "main_menu"
 
+        ## Verificar assets clave de v0.0.3-pre: menú, 48 BGM Opus, 5 videos,
+        ## y orden/respaldo de imágenes (nanobanana -> minimax -> qwen v1..v3).
+        assert eval (vn_main_menu_bg_path() is not None)
+        assert eval (vn_get_image_set() == "nanobanana")
+        assert eval (vn_fallback_chain() == ["nanobanana", "minimax", "qwen-v1", "qwen-v2", "qwen-v3"])
+        assert eval (vn_resolve_render_with_set("scene", "a0-e1.1-s1-celda-numero-4")[1] == "nanobanana")
+        assert eval (vn_resolve_render_with_set("fg", "eberardo")[1] == "minimax")
+        assert eval (vn_resolve_render_with_set("fg", "anselmo")[1] == "qwen-v1")
+        assert eval (vn_resolve_render_with_set("scene", "a4-e1.1-s1-llanuras-de-gaslow")[1] == "qwen-v1")
+        assert eval (all(vn_bgm_find_path(t[0]) is not None for t in vn_bgm_catalog()))
+        assert eval (len(vn_bgm_catalog()) == 48)
+        assert eval (all(vn_video_path(v) is not None for v in (
+            "vid_00_intro", "vid_00_promo_16x9", "vid_a6_overlord",
+            "vid_a6b_heroe_victoria", "vid_a6c_heroe_muerte_paz")))
+
         ## Preferencias: comprobar selector de conjunto de imágenes
-        ## (qwen-v1/v2/v3, minimax, nanobanana).
+        ## (nanobanana, minimax, qwen-v1/v2/v3).
         run ShowMenu("preferences")
         pause until screen "preferences"
-        run SetField(persistent, "image_set", "nanobanana")
-        assert eval (persistent.image_set == "nanobanana")
+        run SetField(persistent, "image_set", "minimax")
+        assert eval (persistent.image_set == "minimax")
         run SetField(persistent, "image_set", "qwen-v3")
         assert eval (persistent.image_set == "qwen-v3")
-        run SetField(persistent, "image_set", "qwen-v1")
-        assert eval (persistent.image_set == "qwen-v1")
+        run SetField(persistent, "image_set", "nanobanana")
+        assert eval (persistent.image_set == "nanobanana")
 
         ## Preferencia de personajes (fg): por defecto desactivados.
         run SetField(persistent, "vn_show_fg", False)
@@ -42,20 +60,54 @@ testsuite smoke:
         assert eval (persistent.vn_show_fg is False) timeout 5.0
 
         run Return()
-
         assert screen "main_menu"
 
-        ## Inicio de partida: Arco 0 -> primera decisión -> avance de escena.
+        ## Sala de música BGM: abrir, reproducir pista, detener y volver.
+        run ShowMenu("music_room")
+        pause until screen "music_room"
+        run Function(vn_bgm_room_play, "bgm_a0_celda_y_tramites")
+        assert eval (vn_bgm_room_current == "bgm_a0_celda_y_tramites")
+        run Function(vn_bgm_room_stop)
+        assert eval (vn_bgm_room_current is None)
+        run Return()
+        assert screen "main_menu"
+
+        ## Galería: comprobar que antes de jugar se abre correctamente.
+        run ShowMenu("gallery")
+        pause until screen "gallery"
+        run Return()
+        assert screen "main_menu"
+
+        ## Video promocional del menú (pantalla modal y cierre).
+        run Show("vn_promo_video", video_path=vn_video_path("vid_00_promo_16x9"))
+        pause until screen "vn_promo_video"
+        run [Stop("movie"), Hide("vn_promo_video")]
+        pause until not screen "vn_promo_video"
+        assert screen "main_menu"
+
+        ## Inicio de partida: video introductorio (omisible) -> Arco 0 -> primera decisión -> avance.
         run Start()
         advance until screen "choice"
+        assert eval ("a0_e1_1" in (persistent.vn_seen_scenes or ()))
         click "Escribir la lista"
         advance until "La oficina de trámites"
         assert eval (vn_nota_celda == "lista")
+        assert eval ("a0_e1_2" in (persistent.vn_seen_scenes or ()))
+
+        ## Galería tras partida real: las escenas vistas están desbloqueadas y se abre el visor.
+        run ShowMenu("gallery")
+        pause until screen "gallery"
+        assert eval (vn_gallery_is_scene_seen("a0_e1_1"))
+        assert eval (len(vn_gallery_scene_entries("a0_e1_1")) >= 2)
+        run Show("vn_gallery_viewer", scene_key="a0_e1_1", arc_id="0")
+        pause until screen "vn_gallery_viewer"
+        run Hide("vn_gallery_viewer")
+        pause until not screen "vn_gallery_viewer"
+        run Return()
 
         ## Pantallas del menú de juego.
         run ShowMenu("history")
         pause until screen "history"
-        ## El historial recoge el diálogo ya mostrado.
         assert "La oficina de trámites"
         run Return()
 
@@ -96,7 +148,7 @@ testsuite smoke:
     ## Debe ejecutarse el último: cambia el idioma activo.
     testcase language_switch:
 
-        ## full_flow termina en partida: volver al menú principal.
+        ## full_flow termina en partida o menú: asegurar menú principal.
         if not screen "main_menu":
             run MainMenu(confirm=False)
         assert screen "main_menu"

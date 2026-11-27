@@ -52,5 +52,6 @@ label a6_e5_3:
     $ vn_ruta = "oscura"
     $ vn_humanos = "esclavizados"
     $ vn_final_alcanzado = _("Final Canónico Oscuro — Overlord (Ceniza y Corona)")
+    $ vn_final_video = "vid_a6_overlord"
 
     return "fin_historia"

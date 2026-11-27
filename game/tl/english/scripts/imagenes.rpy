@@ -2,8 +2,8 @@
 
 translate english strings:
 
-    old "Conjunto activo: [model_key] — renders aún no generados (conjunto no disponible; pantalla en negro)."
-    new "Active set: [model_key] — renders not generated yet (set unavailable; black screen)."
+    old "Conjunto activo: [label] — sin renders propios (respaldo activo: [total_scenes] escenas y [total_fg] personajes)."
+    new "Active set: [label] — no native renders yet (fallback active: [total_scenes] scenes and [total_fg] characters)."
 
-    old "Conjunto activo: [model_key] — [found_scenes] escenas y [found_fg] personajes detectados."
-    new "Active set: [model_key] — [found_scenes] scenes and [found_fg] characters detected."
+    old "Conjunto activo: [label] — [direct_scenes] escenas y [direct_fg] personajes propios (con respaldo: [total_scenes] escenas y [total_fg] personajes)."
+    new "Active set: [label] — [direct_scenes] native scenes and [direct_fg] characters (with fallback: [total_scenes] scenes and [total_fg] characters)."

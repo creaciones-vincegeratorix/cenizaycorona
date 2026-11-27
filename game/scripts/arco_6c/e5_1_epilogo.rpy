@@ -55,5 +55,6 @@ label a6c_e5_1:
     $ vn_ruta = "paz"
     $ vn_humanos = "libres"
     $ vn_final_alcanzado = _("Final Canónico — Muerte y Paz")
+    $ vn_final_video = "vid_a6c_heroe_muerte_paz"
 
     return "fin_historia"

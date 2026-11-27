@@ -8,7 +8,7 @@
     "include_sqlite": false,
     "layout": null,
     "name": "Ceniza y Corona",
-    "numeric_version": 1,
+    "numeric_version": 3,
     "orientation": "sensorLandscape",
     "package": "com.erickfmm.visualnovelai",
     "permissions": [
@@ -19,5 +19,5 @@
     "update_always": true,
     "update_icons": true,
     "update_keystores": true,
-    "version": "0.0.2-pre"
+    "version": "0.0.3-pre"
 }

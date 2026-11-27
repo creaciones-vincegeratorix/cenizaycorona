@@ -29,10 +29,11 @@ CMDLINE_TOOLS_VERSION="${CMDLINE_TOOLS_VERSION:-11076708}"
 IMAGE_PREFIX="${IMAGE_PREFIX:-vnai-renpy}"
 
 ## Parámetros "tuneables" de la compresión de assets (ver tools/prepare_assets.py).
-IMG_SIZE="${IMG_SIZE:-720}"             # lado máx. (px) de escenas y sprites FG
-JPG_QUALITY="${JPG_QUALITY:-82}"        # calidad JPEG de las escenas (1-100)
-PNG_QUALITY="${PNG_QUALITY:-70-90}"     # rango de calidad pngquant de los FG
-OGG_QUALITY="${OGG_QUALITY:-5}"         # calidad Vorbis -q:a de la música (0-10)
+IMG_SIZE="${IMG_SIZE:-720}"             # altura 720p (1280x720 escenas, 720x720 FG)
+JPG_QUALITY="${JPG_QUALITY:-85}"        # calidad JPEG de las escenas y menú (1-100)
+PNG_QUALITY="${PNG_QUALITY:-70-85}"     # rango de calidad pngquant de los FG
+OPUS_BITRATE="${OPUS_BITRATE:-96k}"     # bitrate Opus de la música BGM y audio de video
+VIDEO_CRF="${VIDEO_CRF:-32}"            # calidad VP9 CRF de los videos WebM
 ASSETS_JOBS="${ASSETS_JOBS:-}"           # procesos en paralelo ("" = nº de CPU)
 
 RENPY_SDK="/opt/renpy-sdk"
@@ -110,15 +111,16 @@ OPCIONES GENERALES
   -h, --help         Esta ayuda.
 
 PREPARACIÓN DE ASSETS (automática antes de compilar)
-  Comprime guion/render/renders/ y guion/bgm/ dentro de la imagen Docker
-  'renpy-assets' y los copia a game/ para la compilación:
-    escenas  -> game/images/renders/<conjunto>/<id>/<id>.jpg   (JPG, 720x720)
+  Comprime guion/render/renders/, guion/bgm/ y guion/videos/ dentro de la imagen
+  Docker 'renpy-assets' y los copia a game/ para la compilación:
+    escenas  -> game/images/renders/<conjunto>/<id>/<id>.jpg   (JPG 720p, 85%)
     sprites  -> game/images/renders/<conjunto>/fg/<pj>/<pj>.png (PNG + alfa)
-    música   -> game/audio/bgm/<nombre>.ogg                    (Ogg Vorbis)
+    menú     -> game/images/gui/main_menu_bg.jpg               (JPG 1280x720, 85%)
+    música   -> game/audio/bgm/<nombre>.opus                   (Opus)
+    videos   -> game/videos/<nombre>.webm                      (VP9 + Opus 720p)
   Estos archivos generados NO se suben a git: se regeneran en cada build.
-  Conjuntos preparados (el jugador los cambia en Preferencias):
-    qwen-v1 (por defecto), qwen-v2, qwen-v3, minimax, nanobanana
-    (los renders de minimax y nanobanana aún no existen: opciones sin imágenes)
+  Conjuntos preparados (orden por defecto y respaldo):
+    nanobanana (por defecto) -> minimax -> qwen-v1 -> qwen-v2 -> qwen-v3
 
   --assets-only      Sólo prepara los assets (no compila; no requiere --target).
   --clean-assets     Regenera todos los assets aunque estén al día.
@@ -141,10 +143,11 @@ VARIABLES DE ENTORNO
   IMAGE_PREFIX           (vnai-renpy) Prefijo de los tags de imagen.
 
 PARÁMETROS TUNEABLES DE COMPRESIÓN (env, o flags de tools/prepare_assets.py)
-  IMG_SIZE           (720)     Lado máximo en px de escenas y sprites (cuadrado).
-  JPG_QUALITY        (82)      Calidad JPEG de las escenas (1-100).
-  PNG_QUALITY        (70-90)   Rango de calidad pngquant de los sprites FG.
-  OGG_QUALITY        (5)       Calidad Vorbis (-q:a) de la música (0-10).
+  IMG_SIZE           (720)     Altura 720p (1280x720 escenas, 720x720 sprites FG).
+  JPG_QUALITY        (85)      Calidad JPEG de las escenas y menú (1-100).
+  PNG_QUALITY        (70-85)   Rango de calidad pngquant de los sprites FG.
+  OPUS_BITRATE       (96k)     Bitrate Opus de la música BGM y audio de video.
+  VIDEO_CRF          (32)      Calidad VP9 CRF de los videos WebM.
   ASSETS_JOBS        (nº CPU)  Procesos de compresión en paralelo.
 
 SALIDAS
@@ -290,10 +293,10 @@ prepare_assets() {
   local clean_flag=""
   [[ $CLEAN_ASSETS -eq 1 ]] && clean_flag="--clean"
   [[ -n "$ASSETS_JOBS" ]] && export ASSETS_JOBS
-  log "Comprimiendo assets a game/ (IMG_SIZE=${IMG_SIZE}px, JPG_QUALITY=$JPG_QUALITY, PNG_QUALITY=$PNG_QUALITY, OGG_QUALITY=$OGG_QUALITY)…"
+  log "Comprimiendo assets a game/ (IMG_SIZE=${IMG_SIZE}p, JPG_QUALITY=$JPG_QUALITY, PNG_QUALITY=$PNG_QUALITY, OPUS_BITRATE=$OPUS_BITRATE, VIDEO_CRF=$VIDEO_CRF)…"
   ensure_image "$IMG_ASSETS" renpy-assets
   docker_run "$IMG_ASSETS" \
-    "IMG_SIZE=$IMG_SIZE JPG_QUALITY=$JPG_QUALITY PNG_QUALITY=$PNG_QUALITY OGG_QUALITY=$OGG_QUALITY ASSETS_JOBS=$ASSETS_JOBS" \
+    "IMG_SIZE=$IMG_SIZE JPG_QUALITY=$JPG_QUALITY PNG_QUALITY=$PNG_QUALITY OPUS_BITRATE=$OPUS_BITRATE VIDEO_CRF=$VIDEO_CRF ASSETS_JOBS=$ASSETS_JOBS" \
     "python3 /work/tools/prepare_assets.py --root /work $clean_flag"
 }
 

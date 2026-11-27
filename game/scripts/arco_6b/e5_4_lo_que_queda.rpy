@@ -72,5 +72,6 @@ label a6b_e5_4:
     $ vn_ruta = "heroica"
     $ vn_humanos = "libres"
     $ vn_final_alcanzado = _("Final Canónico — La Victoria del Héroe")
+    $ vn_final_video = "vid_a6b_heroe_victoria"
 
     return "fin_historia"

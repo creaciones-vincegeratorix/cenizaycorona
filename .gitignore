@@ -3,13 +3,16 @@ build-output/
 *-dists/
 
 # --- Assets generados por build.sh (comprimidos; se regeneran en cada build) ---
-# Las fuentes viven en guion/render/renders/ y guion/bgm/; build.sh las
-# comprime a game/ (JPG/PNG/OGG) justo antes de compilar.
+# Las fuentes viven en guion/render/renders/, guion/bgm/ y guion/videos/;
+# build.sh las comprime a game/ (JPG/PNG/Opus/WebM) justo antes de compilar.
 game/images/renders/
+game/images/gui/main_menu_bg.jpg
 game/images/bg/
 game/images/chars/
 game/images/fg/
 game/audio/bgm/*.ogg
+game/audio/bgm/*.opus
+game/videos/
 
 # --- Ren'Py: cachés y datos locales ---------------------------------------
 game/cache/
