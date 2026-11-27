@@ -1,0 +1,29 @@
+{
+  "models": [
+    "minimax"
+  ],
+  "elapsed": "11s",
+  "phases": [
+    {
+      "model": "minimax",
+      "quant": "Q8_0",
+      "llm": "Q4_K_M",
+      "vae": "fp32",
+      "total": 720,
+      "fg_prompts": 18,
+      "scene_prompts": 222,
+      "counts": {
+        "ok": 0,
+        "skipped": 0,
+        "failed": 0,
+        "cancelled": 720,
+        "dry-run": 0
+      },
+      "elapsed": "6s",
+      "out_dir": "/home/erickfmm/programas/visual-novel-ai-1/guion/render/renders/minimax",
+      "log_file": "/home/erickfmm/programas/visual-novel-ai-1/guion/render/renders/minimax/batch_render.log.jsonl",
+      "finished_at": "2026-11-27 11:36:22"
+    }
+  ],
+  "finished_at": "2026-11-27 11:36:27"
+}
