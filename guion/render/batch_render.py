@@ -21,7 +21,9 @@ hace todo el flujo completo de forma reanudable:
        * Descarga automática de pesos faltantes vía `model_downloader.py`
        * Renderiza todos los prompts en `<out-dir>/minimax/` con `sd-cli` optimizado
          (`--sigmas minimax-h3-image --steps 6 --cfg-scale 1.0 --sampling-method euler --rng cpu`)
-       * Personajes FG aislados en verde croma (#00FF00) + extracción RGBA transparente
+       * Personajes FG con prompting agresivo de estudio chroma #00FF00 + pipeline VFX
+         (Vlahos/BT.709 YCbCr, vaciado de huecos interiores, Matte Choke, Guided Filter,
+         despill Rec.709 y descontaminación de bordes EdgeExtend)
        * Ejecuta `contact_sheet.py` -> `<out-dir>/minimax/_contact_sheets/`
 
 Ejemplos
@@ -622,6 +624,8 @@ def run_job(
                 model_key,
                 backend=cli.alpha_backend,
                 keep_raw=cli.keep_raw_fg,
+                chroma_mode=cli.chroma_mode,
+                reclean=bool(cli.reclean_fg and transparency.is_minimax_model(model_key)),
             )
             return {
                 "id": job.id,
@@ -712,6 +716,7 @@ def run_job(
                         model_key,
                         backend=cli.alpha_backend,
                         keep_raw=cli.keep_raw_fg,
+                        chroma_mode=cli.chroma_mode,
                     )
                     result["alpha"] = alpha_info
                 except Exception as exc:
@@ -848,7 +853,8 @@ def run_model_phase(
         for label, sample in (("FG transparente", sample_fg), ("Escena", sample_sc)):
             if sample is not None:
                 res = run_job(sample, cli, model_key, model_paths, json_presets, model_out_dir, threads)
-                log(f"[{model_key}] Ejemplo comando ({label} · {sample.id}):\n  {res['command']}")
+                cmd_preview = res.get("command") or f"(ya existe: {res.get('path')})"
+                log(f"[{model_key}] Ejemplo comando ({label} · {sample.id}):\n  {cmd_preview}")
         if not cli.no_contact_sheet:
             run_contact_sheet_for_model(model_key, model_out_dir, cli)
         return 0, {
@@ -1579,6 +1585,10 @@ def build_parser() -> argparse.ArgumentParser:
                    help="alto específico para personajes FG (múltiplo de 32; default: height del JSON)")
     p.add_argument("--alpha-backend", choices=["auto", "rembg", "chromakey"], default="auto",
                    help="motor de extracción alfa cuando el modelo no produce RGBA nativo")
+    p.add_argument("--chroma-mode", choices=["auto", "aggressive", "standard"], default="auto",
+                   help="intensidad del chroma-key VFX (auto -> aggressive solo para minimax)")
+    p.add_argument("--reclean-fg", action="store_true",
+                   help="re-aplicar limpieza chroma VFX (huecos verdes, despill, EdgeExtend) en FG de minimax ya existentes")
     p.add_argument("--keep-raw-fg", action="store_true",
                    help="conservar copia .raw.png antes de extraer fondo en FG")
 

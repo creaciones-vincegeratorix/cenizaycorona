@@ -76,7 +76,7 @@ Los pesos se descargan bajo `guion/render/models/<modelo>/` (configurable con `-
 - **VAE**: `vae/diffusion_pytorch_model.safetensors` desde `MiniMaxAI/MiniMax-H3-Image` (2.18 GiB, FP32 oficial; opcional `--minimax-vae fp16`)
 - **Parámetros optimizados (`sd-cli`)**:
   `--sigmas minimax-h3-image --steps 6 --cfg-scale 1.0 --sampling-method euler --rng cpu --flash-attn auto --mmap -t <cores_fisicos>` (sin `--negative-prompt`, no soportado por MiniMax-H3-Image)
-- **Transparencia FG**: aísla el personaje sobre pantalla verde croma `#00FF00` sin sombras y convierte el PNG a RGBA transparente con `rembg` (si está instalado) o con el motor integrado de Pillow (flood-fill desde bordes + despill de verde + suavizado de contorno).
+- **Transparencia FG**: aplica prompting agresivo exclusivo de MiniMax para estudio croma `#00FF00` (front-loading + contorno opaco nítido + huecos interiores en `#00FF00`) y convierte el PNG a RGBA con nuestro motor VFX integrado (Vlahos + BT.709 YCbCr, vaciado de huecos interiores, Matte Choke, Guided Filter, despill Rec.709, limpieza de ringing magenta VAE y descontaminación de bordes Nuke `EdgeExtend`; también post-procesa `rembg` si está instalado). Soporta `--reclean-fg` para relimpiar renders previos sin volver a generarlos.
 
 ### 3. `nanobanana` — Ruta alternativa vía API Google AI Studio (`--model nanobanana`)
 
