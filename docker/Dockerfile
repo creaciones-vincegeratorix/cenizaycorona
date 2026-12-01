@@ -139,9 +139,16 @@ RUN echo "/opt/android-sdk" > /opt/renpy-sdk/rapt/sdk.txt \
 
 FROM renpy-desktop AS renpy-assets
 
+ENV U2NET_HOME=/opt/u2net
+
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         ffmpeg \
         imagemagick \
         pngquant \
         optipng \
-    && rm -rf /var/lib/apt/lists/*
+        python3-pip \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip3 install --no-cache-dir --break-system-packages "rembg[cpu]" pillow \
+    && mkdir -p /opt/u2net \
+    && python3 -c "from rembg import new_session; new_session('isnet-general-use'); new_session('u2net')" \
+    && chmod -R a+rX /opt/u2net

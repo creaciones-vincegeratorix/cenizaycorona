@@ -25,15 +25,20 @@ testsuite smoke:
 
         assert screen "main_menu"
 
-        ## Verificar assets clave de v0.0.3-pre: menú, 48 BGM Opus, 5 videos,
-        ## y orden/respaldo de imágenes (nanobanana -> minimax -> qwen v1..v3).
+        ## Verificar assets clave de v1.0.0: menú, 48 BGM Opus, 5 videos,
+        ## 222 escenas y 18 personajes FG con orden/respaldo (nanobanana -> minimax -> qwen v1..v3).
         assert eval (vn_main_menu_bg_path() is not None)
         assert eval (vn_get_image_set() == "nanobanana")
         assert eval (vn_fallback_chain() == ["nanobanana", "minimax", "qwen-v1", "qwen-v2", "qwen-v3"])
         assert eval (vn_resolve_render_with_set("scene", "a0-e1.1-s1-celda-numero-4")[1] == "nanobanana")
-        assert eval (vn_resolve_render_with_set("fg", "eberardo")[1] == "minimax")
-        assert eval (vn_resolve_render_with_set("fg", "anselmo")[1] == "qwen-v1")
-        assert eval (vn_resolve_render_with_set("scene", "a4-e1.1-s1-llanuras-de-gaslow")[1] == "qwen-v1")
+        assert eval (vn_resolve_render_with_set("scene", "a4-e1.1-s1-llanuras-de-gaslow")[1] == "nanobanana")
+        assert eval (vn_resolve_render_with_set("scene", "a3-e3.1-s1-segundo-grupo")[1] == "minimax")
+        assert eval (vn_resolve_render_with_set("fg", "eberardo")[1] == "nanobanana")
+        assert eval (vn_resolve_render_with_set("fg", "anselmo")[1] == "nanobanana")
+        assert eval (vn_resolve_render_with_set("fg", "anselmo", model_key="minimax", fallback=False)[1] == "minimax")
+        assert eval (vn_resolve_render_with_set("fg", "anselmo", model_key="qwen-v1", fallback=False)[1] == "qwen-v1")
+        assert eval (all(vn_resolve_render_path("scene", sid) is not None for sid in VN_SCENE_IDS.values()))
+        assert eval (all(vn_resolve_render_path("fg", ck) is not None for ck in VN_FG_CHARS))
         assert eval (all(vn_bgm_find_path(t[0]) is not None for t in vn_bgm_catalog()))
         assert eval (len(vn_bgm_catalog()) == 48)
         assert eval (all(vn_video_path(v) is not None for v in (

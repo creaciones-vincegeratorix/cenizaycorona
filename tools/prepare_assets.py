@@ -41,6 +41,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -75,8 +76,13 @@ DEFAULT_JPG_QUALITY = 85
 DEFAULT_PNG_QUALITY = "70-85"
 DEFAULT_OPUS_BITRATE = "96k"
 DEFAULT_VIDEO_CRF = 32
+DEFAULT_REMBG_MODEL = "isnet-general-use"
 
 RE_VARIANT_STEM = re.compile(r"^(.*?)(?:-v(\d+))?$")
+
+_REMBG_LOCK = threading.Lock()
+_REMBG_SEM = threading.Semaphore(2)
+_REMBG_SESSIONS: dict[str, object] = {}
 
 
 def log(msg: str) -> None:
@@ -224,6 +230,86 @@ def discover_scene_renders(src_dir: Path, variant: str) -> list[tuple[str, Path]
 
 def up_to_date(src: Path, dst: Path) -> bool:
     return dst.is_file() and dst.stat().st_mtime >= src.stat().st_mtime
+
+
+def up_to_date_task(kind: str, src: Path, dst: Path) -> bool:
+    if not up_to_date(src, dst):
+        return False
+    if kind == "fg_gif":
+        try:
+            meta = json.loads(dst.read_text(encoding="utf-8"))
+            frames = meta.get("frames") or []
+            if not frames:
+                return False
+            return all((dst.parent / fname).is_file() for fname in frames)
+        except Exception:  # noqa: BLE001
+            return False
+    return True
+
+
+def _get_rembg_session(model_name: str):
+    with _REMBG_LOCK:
+        sess = _REMBG_SESSIONS.get(model_name)
+        if sess is None:
+            from rembg import new_session
+            sess = new_session(model_name)
+            _REMBG_SESSIONS[model_name] = sess
+        return sess
+
+
+def compress_fg_gif(
+    src: Path,
+    dst: Path,
+    size: int,
+    webp_quality: int,
+    rembg_model: str,
+) -> int:
+    """Extrae frames de un GIF FG, quita fondo con rembg y guarda WebP RGBA + anim.json."""
+    from PIL import Image
+    from rembg import remove
+
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    # Limpiar posible PNG estático previo del mismo personaje.
+    char_name = dst.parent.name
+    (dst.parent / f"{char_name}.png").unlink(missing_ok=True)
+
+    sess = _get_rembg_session(rembg_model)
+    frames_out: list[str] = []
+    durations: list[float] = []
+    total_bytes = 0
+
+    with Image.open(src) as im:
+        n_frames = getattr(im, "n_frames", 1)
+        for idx in range(n_frames):
+            im.seek(idx)
+            dur_ms = im.info.get("duration", 100) or 100
+            durations.append(round(max(0.02, dur_ms / 1000.0), 4))
+            rgba = im.convert("RGBA")
+
+            with _REMBG_SEM:
+                cutout = remove(rgba, session=sess)
+
+            if cutout.width > size or cutout.height > size:
+                cutout.thumbnail((size, size), Image.Resampling.LANCZOS)
+
+            fname = f"frame_{idx:02d}.webp"
+            fdst = dst.parent / fname
+            ftmp = temp_name(fdst, ".tmp.webp")
+            cutout.save(ftmp, format="WEBP", quality=webp_quality, method=6)
+            ftmp.replace(fdst)
+            total_bytes += fdst.stat().st_size
+            frames_out.append(fname)
+
+    # Eliminar frames sobrantes si antes había más frames.
+    for old_frame in dst.parent.glob("frame_*.webp"):
+        if old_frame.name not in frames_out:
+            old_frame.unlink(missing_ok=True)
+
+    meta = {"count": len(frames_out), "durations": durations, "frames": frames_out}
+    mtmp = temp_name(dst, ".tmp.json")
+    mtmp.write_text(json.dumps(meta, separators=(",", ":")), encoding="utf-8")
+    mtmp.replace(dst)
+    return total_bytes + dst.stat().st_size
 
 
 def compress_scene(src: Path, dst: Path, size: int, quality: int) -> int:
@@ -378,6 +464,10 @@ def main() -> int:
                     default=env_int("VIDEO_CRF", DEFAULT_VIDEO_CRF),
                     help=f"CRF VP9 para videos WebM "
                          f"(default: {DEFAULT_VIDEO_CRF}, env VIDEO_CRF)")
+    ap.add_argument("--rembg-model",
+                    default=os.environ.get("REMBG_MODEL", "").strip() or DEFAULT_REMBG_MODEL,
+                    help=f"modelo rembg para quitar fondo de GIFs FG "
+                         f"(default: {DEFAULT_REMBG_MODEL}, env REMBG_MODEL)")
     ap.add_argument("--jobs", type=int,
                     default=env_int("ASSETS_JOBS", os.cpu_count() or 2),
                     help="procesos en paralelo (default: núcleos de la CPU, "
@@ -420,7 +510,8 @@ def main() -> int:
                    / asset_id / f"{asset_id}.jpg")
             tasks.append(("scene", src, dst))
 
-        # Personajes foreground (PNG con alfa).
+        # Personajes foreground (PNG con alfa en fg/<pj>/ o GIF animado en 00-personajes-fg/).
+        seen_fgs: set[str] = set()
         fg_root = src_dir / "fg"
         if fg_root.is_dir():
             for char_dir in sorted(p for p in fg_root.iterdir() if p.is_dir()):
@@ -429,9 +520,33 @@ def main() -> int:
                     print(f"aviso: sin sprite para {char_dir.name} ({set_name})",
                           file=sys.stderr)
                     continue
+                seen_fgs.add(char_dir.name)
                 dst = (game_root / "images" / "renders" / set_name
                        / "fg" / char_dir.name / f"{char_dir.name}.png")
                 tasks.append(("fg", src, dst))
+
+        fg_gif_root = src_dir / "00-personajes-fg"
+        if fg_gif_root.is_dir():
+            for src in sorted(fg_gif_root.iterdir()):
+                if not src.is_file() or src.name.startswith("_"):
+                    continue
+                ext = src.suffix.lower().lstrip(".")
+                if ext != "gif" and ext not in IMG_EXTS:
+                    continue
+                char_key = src.stem
+                if char_key.startswith("fg-"):
+                    char_key = char_key[3:]
+                if not char_key or char_key in seen_fgs:
+                    continue
+                seen_fgs.add(char_key)
+                if ext == "gif":
+                    dst = (game_root / "images" / "renders" / set_name
+                           / "fg" / char_key / "anim.json")
+                    tasks.append(("fg_gif", src, dst))
+                else:
+                    dst = (game_root / "images" / "renders" / set_name
+                           / "fg" / char_key / f"{char_key}.png")
+                    tasks.append(("fg", src, dst))
 
     # Imagen del menú principal (1280x720 JPEG 85%).
     for ext in IMG_EXTS:
@@ -461,21 +576,60 @@ def main() -> int:
             dst = game_root / "videos" / f"{src.stem}.webm"
             tasks.append(("video", src, dst))
 
+    params_file = game_root / "images" / "renders" / ".assets_params.json"
+    cur_params = {
+        "size": args.size,
+        "jpg_quality": args.jpg_quality,
+        "png_quality": args.png_quality,
+        "rembg_model": args.rembg_model,
+    }
+    prev_params: dict[str, object] = {}
+    if params_file.is_file():
+        try:
+            prev_params = json.loads(params_file.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            prev_params = {}
+
     if args.clean:
         shutil.rmtree(game_root / "images" / "renders", ignore_errors=True)
         shutil.rmtree(game_root / "videos", ignore_errors=True)
         (game_root / "images" / "gui" / "main_menu_bg.jpg").unlink(missing_ok=True)
         for _, _, dst in tasks:
             dst.unlink(missing_ok=True)
+        prev_params = {}
 
-    pending = [t for t in tasks
-               if args.clean or not up_to_date(t[1], t[2])]
+    def needs_work(kind: str, src: Path, dst: Path) -> bool:
+        if args.clean or not up_to_date_task(kind, src, dst):
+            return True
+        if kind in ("scene", "menu") and (
+            prev_params.get("size") != args.size
+            or prev_params.get("jpg_quality") != args.jpg_quality
+        ):
+            return True
+        if kind == "fg" and (
+            prev_params.get("size") != args.size
+            or prev_params.get("png_quality") != args.png_quality
+        ):
+            return True
+        if kind == "fg_gif" and (
+            prev_params.get("jpg_quality") != args.jpg_quality
+            or prev_params.get("rembg_model") != args.rembg_model
+            or (
+                prev_params.get("size") != args.size
+                and min(int(prev_params.get("size") or 0), args.size) < 640
+            )
+        ):
+            return True
+        return False
+
+    pending = [t for t in tasks if needs_work(*t)]
     log(f"Assets: {len(tasks)} total, {len(pending)} por procesar "
         f"(conjuntos: {', '.join(wanted)})")
 
     stats = {
         "scene": [0, 0, 0],
         "fg": [0, 0, 0],
+        "fg_gif": [0, 0, 0],
         "menu": [0, 0, 0],
         "audio": [0, 0, 0],
         "video": [0, 0, 0],
@@ -492,6 +646,8 @@ def main() -> int:
                 after = compress_menu(src, dst, args.size, args.jpg_quality)
             elif kind == "fg":
                 after = compress_fg(src, dst, args.size, args.png_quality)
+            elif kind == "fg_gif":
+                after = compress_fg_gif(src, dst, args.size, args.jpg_quality, args.rembg_model)
             elif kind == "audio":
                 after = convert_audio(src, dst, args.opus_bitrate)
             else:
@@ -511,17 +667,18 @@ def main() -> int:
             stats[k][2] += after
 
     labels = {
-        "scene": "Escenas (JPG 720p)",
+        "scene": f"Escenas (JPG {args.size}p)",
         "fg": "Sprites FG (PNG)",
+        "fg_gif": "Sprites FG anim (WebP)",
         "menu": "Menú principal (JPG)",
         "audio": "Música BGM (Opus)",
-        "video": "Videos (WebM 720p)",
+        "video": f"Videos (WebM {args.size}p)",
     }
     print()
     for kind, label in labels.items():
         count, before, after = stats[kind]
         saved = 100.0 * (1 - after / before) if before else 0.0
-        print(f"{label:22} {count:4} archivos   "
+        print(f"{label:24} {count:4} archivos   "
               f"{human(before):>10} -> {human(after):>10}  (-{saved:.0f}%)")
     if missing_sets:
         print(f"\nConjuntos sin renders aún (opciones no disponibles): "
@@ -531,6 +688,8 @@ def main() -> int:
         for err in errors:
             print(f"  {err}", file=sys.stderr)
         return 1
+    params_file.parent.mkdir(parents=True, exist_ok=True)
+    params_file.write_text(json.dumps(cur_params, indent=2), encoding="utf-8")
     return 0
 
 

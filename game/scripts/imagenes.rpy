@@ -383,6 +383,10 @@ init -10 python:
                     break
         else:
             for root in roots:
+                cand_anim = "{}/fg/{}/anim.json".format(root, asset_id)
+                if renpy.loadable(cand_anim):
+                    found = cand_anim
+                    break
                 for stem in stems:
                     for ext in exts:
                         cand = "{}/fg/{}/{}.{}".format(root, asset_id, stem, ext)
@@ -395,6 +399,13 @@ init -10 python:
                     break
                 for ext in exts:
                     cand = "{}/fg/{}.{}".format(root, asset_id, ext)
+                    if renpy.loadable(cand):
+                        found = cand
+                        break
+                if found:
+                    break
+                for ext in exts + ("gif",):
+                    cand = "{}/00-personajes-fg/fg-{}.{}".format(root, asset_id, ext)
                     if renpy.loadable(cand):
                         found = cand
                         break
@@ -496,6 +507,33 @@ init -10 python:
             ), None
         return Solid("#000000"), None
 
+    _vn_fg_anim_cache = {}
+    _vn_fg_transform_cache = {}
+
+    def vn_make_fg_displayable(path):
+        """Convierte una ruta FG (anim.json o imagen estática) en un Displayable."""
+        if not path:
+            return Null()
+        if path.endswith("/anim.json") or path.endswith("\\anim.json"):
+            cached = _vn_fg_anim_cache.get(path)
+            if cached is not None:
+                return cached
+            import json
+            with renpy.open_file(path) as f:
+                meta = json.loads(f.read().decode("utf-8"))
+            base_dir = path.rsplit("/", 1)[0]
+            frames = meta.get("frames") or []
+            durations = meta.get("durations") or []
+            args = []
+            for idx, fname in enumerate(frames):
+                dur = float(durations[idx]) if idx < len(durations) else 0.1
+                args.append("{}/{}".format(base_dir, fname))
+                args.append(max(0.02, dur))
+            disp = Animation(*args) if args else Null()
+            _vn_fg_anim_cache[path] = disp
+            return disp
+        return path
+
     def _vn_fg_displayable(st, at, char_key):
         ## Preferencia "Mostrar personajes": con False no se renderiza ningún
         ## sprite fg (los `show fg ...` del guion siguen siendo inocuos).
@@ -507,7 +545,11 @@ init -10 python:
                 fn = getattr(store, 'vn_gallery_record_fg', None)
                 if fn is not None:
                     fn(char_key)
-            return Transform(path, ysize=620, fit="contain", xalign=0.5, yalign=1.0), None
+            tr = _vn_fg_transform_cache.get(path)
+            if tr is None:
+                tr = Transform(vn_make_fg_displayable(path), ysize=620, fit="contain", xalign=0.5, yalign=1.0)
+                _vn_fg_transform_cache[path] = tr
+            return tr, None
         return Null(), None
 
 ## Fondo negro base y fondo del menú principal

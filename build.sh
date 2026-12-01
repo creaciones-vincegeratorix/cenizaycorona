@@ -63,6 +63,7 @@ ASSETS_ONLY=0
 DO_RELEASE=0
 RELEASE_TAG=""
 NOTES_FILE=""
+RES_TAG="${RES_TAG:-}"
 
 # -----------------------------------------------------------------------------
 # Ayuda
@@ -219,6 +220,8 @@ while [[ $# -gt 0 ]]; do
     --release=*)        DO_RELEASE=1; RELEASE_TAG="${1#*=}"; shift ;;
     --notes)            NOTES_FILE="${2:?falta valor para --notes}"; shift 2 ;;
     --notes=*)          NOTES_FILE="${1#*=}"; shift ;;
+    --res-tag)          RES_TAG="${2:?falta valor para --res-tag}"; shift 2 ;;
+    --res-tag=*)        RES_TAG="${1#*=}"; shift ;;
     -h|--help)          usage; exit 0 ;;
     *)                  usage >&2; die "opción desconocida: $1" ;;
   esac
@@ -406,6 +409,16 @@ build_desktop_package() {
   log "Compilando paquete '$pkg' → $OUTPUT_DIR/$subdir/"
   docker_run "$IMG_DESKTOP" "" \
     "$RENPY_SDK/renpy.sh $RENPY_SDK/launcher distribute /work --package $pkg --destination /work/$OUTPUT_DIR/$subdir"
+  if [[ -n "$RES_TAG" ]]; then
+    local v b f ext
+    v="$(game_version)"
+    b="$(game_buildname)"
+    for f in "$OUTPUT_DIR/$subdir/${b}-${v}-${pkg}".*; do
+      [[ -e "$f" ]] || continue
+      ext="${f#"$OUTPUT_DIR/$subdir/${b}-${v}-${pkg}"}"
+      mv "$f" "$OUTPUT_DIR/$subdir/${b}-${v}-${RES_TAG}-${pkg}${ext}"
+    done
+  fi
 }
 
 # -----------------------------------------------------------------------------
@@ -461,17 +474,18 @@ run_android_build() {
 
 rename_android_output() {
   local suffix="$1"
+  local tag_part="${RES_TAG:+${RES_TAG}-}${suffix}"
   local v b f found=0
   v="$(game_version)"
   b="$(game_buildname)"
   for f in "$OUTPUT_DIR/android"/*-release.apk; do
     [[ -e "$f" ]] || continue
-    mv "$f" "$OUTPUT_DIR/android/${b}-${v}-${suffix}.apk"
+    mv "$f" "$OUTPUT_DIR/android/${b}-${v}-${tag_part}.apk"
     found=1
   done
   for f in "$OUTPUT_DIR/android"/*-release.aab; do
     [[ -e "$f" ]] || continue
-    mv "$f" "$OUTPUT_DIR/android/${b}-${v}-${suffix}.aab"
+    mv "$f" "$OUTPUT_DIR/android/${b}-${v}-${tag_part}.aab"
     found=1
   done
   [[ $found -eq 1 ]] || die "La compilación Android no produjo ningún artefacto."

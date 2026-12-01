@@ -508,7 +508,7 @@ screen vn_gallery_viewer(scene_key, arc_id="0"):
         if _count:
             $ _kind, _key, _path, _label = _entries[_safe_idx]
             if _kind == "fg":
-                add Transform(_path, xysize=(1280, 620), fit="contain", xalign=0.5, yalign=0.5)
+                add Transform(vn_make_fg_displayable(_path), xysize=(1280, 620), fit="contain", xalign=0.5, yalign=0.5)
             else:
                 add Transform(_path, xysize=(1280, 720), fit="contain", xalign=0.5, yalign=0.5)
         else:
