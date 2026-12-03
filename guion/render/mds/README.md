@@ -26,10 +26,10 @@ Exportación en Markdown de todos los prompts detallados de `guion/render/prompt
 
 ## Referencia de estilo global
 
-- **Sufijo global (fantasía oscura):** `dark fantasy oil painting blended with cinematic matte painting, muted desaturated palette with selective warm accents, late-medieval European setting, dramatic chiaroscuro lighting, painterly visible brushwork, atmospheric haze, strong composition, highly detailed, no text, no watermark, no logo, no signature`
-- **Sufijo Arco 0 (Tokio moderno):** `gritty cinematic film still, photorealistic, muted desaturated colours, harsh fluorescent and sodium-vapour lighting, Japanese detention facility, anamorphic 35mm look, shallow depth of field, oppressive stillness, no text, no watermark`
-- **Paleta:** grises fríos, marrones de lana y madera, negro de tinta, blanco hueso; acentos cálidos de lámpara de aceite, brasa y sangre seca; azul-verdoso de maná para la magia
-- **Composición:** planos cerrados y ahogados para la intimidad forzada; planos generales picados para el cráter y la guerra; horizontes bajos para los monstruos
+- **Sufijo global (fantasía oscura):** `hand-drawn dark anime illustration blended with Lovecraftian dark fantasy art, detailed ink linework and painterly gothic shading, atmospheric eldritch dread, muted desaturated palette with selective warm lamp-amber and eerie teal-mana accents, dramatic chiaroscuro lighting, moody visual novel CG quality, no text, no watermark, no logo, no signature`
+- **Sufijo Arco 0 (Tokio moderno):** `hand-drawn dark seinen anime illustration blended with gritty psychological thriller atmosphere, fine ink linework and muted painterly shading, harsh fluorescent and sodium-vapour lighting, desaturated institutional palette, oppressive Lovecraftian quiet dread, cinematic visual novel CG framing, no text, no watermark, no logo, no signature`
+- **Paleta:** grises fríos de piedra y ceniza, marrones de lana y madera, negro de tinta y basalto, blanco hueso; acentos cálidos selectivos de lámpara de aceite, brasa y sangre seca; azul-verdoso espectral de maná para la magia
+- **Composición:** estilo animesco dibujado con entintado detallado y sombreado pictórico gótico-lovecraftiano de fantasía oscura; planos cerrados y ahogados para la intimidad forzada; planos generales picados para el cráter amurallado de Rikarisu y la guerra; horizontes bajos para los demonios y monstruos; efectos extravagantes (ojo de pez, ruido analógico, aberración cromática, doble exposición) reservados únicamente para 10 escenas climáticas de vértigo, mutación, transposición de alma o locura
 
 ## Nota de contenido
 
