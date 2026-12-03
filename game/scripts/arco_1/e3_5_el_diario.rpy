@@ -11,7 +11,7 @@ label a1_e3_5:
 
     eb "{i}«20 de septiembre. Mara ha dejado de rezar conmigo. Reza con las manos, en silencio, y me mira de reojo, como si yo fuera el hombre de la habitación.»{/i}"
 
-    eb "{i}«3 de octubre. Hay una voz en la cabeza que me pide que rece. No sé si es la Madre o si es otra cosa. Recé, y la voz calló. Pero hoy, al curar al niño del molino, la luz ha salido negra. He mirado mi mano. La marca es negra. No se lo he dicho a nadie.»{/i}"
+    eb "{i}«3 de octubre. Hay una voz en la cabeza que me pide que rece. No sé si es la Madre o si es otra cosa. Recé, y la voz calló. Pero hoy, al curar a un viejo del camino, la luz ha salido negra. He mirado mi mano. La marca es negra. No se lo he dicho a nadie.»{/i}"
 
     eb "{i}«10 de octubre. Creo que algo se ha metido en mí. Creo que no soy yo. Si alguien lee esto: perdonad a Mara. Perdonad a las niñas. El que escribe ya no es el que escribía.»{/i}"
 

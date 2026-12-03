@@ -21,10 +21,10 @@ translate japanese strings:
     new "隊長が最後だ。膝をつく。セラが剣先を喉に当て、聞こえぬ何かを訊く。男は答える。彼女は彼を帰す。橋の犬たちと同じように。"
 
     old "Después, sube al puente. Se sienta a mi lado. Le falta un trozo de la capa. Le tiembla la mano."
-    new "その後、彼女は橋に上がる。私の隣に座る。外套は欠けている。手が震えている。"
+    new "その後、彼女は橋に上がる。俺の隣に座る。外套は欠けている。手が震えている。"
 
     old "Yo estoy de pie, con la boca seca, con el corazón del cuerpo de Eberardo golpeando las costillas como un preso."
-    new "私は立ったまま、口の中が乾き、エベラルドの身体の心臓が囚人のように肋骨を叩いている。"
+    new "俺は立ったまま、口の中が乾き、エベラルドの身体の心臓が囚人のように肋骨を叩いている。"
 
     old "¿Estás vivo?"
     new "生きてるか？"
@@ -36,13 +36,13 @@ translate japanese strings:
     new "わからん。もう何年もわからん。"
 
     old "Y entonces me mira."
-    new "そして彼女は私を見る。"
+    new "そして彼女は俺を見る。"
 
-    old "Serafina Vhal me mira sin asco y sin piedad. No ve a un sacerdote. No ve a un monstruo. No ve a un condenado. No ve a un hombre."
-    new "セラフィナ・ヴァールは、嫌悪もなく、哀れみもなく、私を見る。神父を見ていない。怪物を見ていない。罪人を見ていない。男を見ていない。"
+    old "La mujer del puente me mira sin asco y sin piedad. No ve a un sacerdote. No ve a un monstruo. No ve a un condenado. No ve a un hombre."
+    new "橋の女は、嫌悪もなく、哀れみもなく、俺を見る。神父を見ていない。怪物を見ていない。罪人を見ていない。男を見ていない。"
 
     old "Ve algo que le interesa, como un animal raro en un mercado. Y yo, que he pasado mi vida entera —la primera en Tokio y la segunda en este cuerpo— siendo mirado con asco o con piedad, no sé dónde meterme."
-    new "彼女の目にあるのは興味を引かれた何かだ。市場の珍しい動物のように。そして私——最初の生涯を東京で、2つ目の生涯をこの身体で、ずっと嫌悪か哀れみで見られてきた私には——居場所がわからん。"
+    new "彼女の目にあるのは興味を引かれた何かだ。市場の珍しい動物のように。そして俺——最初の生涯を東京で、2つ目の生涯をこの身体で、ずっと嫌悪か哀れみで見られてきた俺には——居場所がわからん。"
 
     old "¿Qué eres?"
     new "お前は何だ？"
@@ -54,7 +54,7 @@ translate japanese strings:
     new "よし。何かである奴には哀れみを感じる。何でもない奴には興味が出る。"
 
     old "Me mira un segundo más. El segundo más largo de mi vida. El cuerpo de Eberardo, que ha sido mirado por monjas y por jueces y por una hija que lo llamaba papá, no sabe qué hacer con esa mirada. Yo tampoco."
-    new "彼女はもう1秒、私を見る。人生で最も長い1秒。修女に、判事に、パパと呼んだ娘に見られてきたエベラルドの身体は、この視線の扱い方を知らん。私も知らん。"
+    new "彼女はもう1秒、俺を見る。人生で最も長い1秒。修女に、判事に、パパと呼んだ娘に見られてきたエベラルドの身体は、この視線の扱い方を知らん。俺も知らん。"
 
     old "Se me descompone algo que no tenía nombre. No es amor. El amor es una palabra que usan los que no han visto nada. Es otra cosa: es el alivio de no ser juzgado por alguien que sabe lo que es juzgar."
     new "名前のない何かが、内で崩れる。愛ではない。愛という言葉を使うのは、何も見ていない連中だ。別のものだ。裁くとは何かを知る者に裁かれない、その安堵だ。"

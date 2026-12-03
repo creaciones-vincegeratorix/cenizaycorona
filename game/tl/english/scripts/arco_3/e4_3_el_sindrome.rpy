@@ -50,8 +50,8 @@ translate english strings:
     old "Lo sé. Me defiendo sola. Llevo años haciéndolo."
     new "I know. I defend myself alone. I have been doing it for years."
 
-    old "{i}(pausa){/i} Yo también me defendía solo. En una celda, esperando la horca, escribía cartas que no mandaba. A mi madre. A mi hermana. A nadie."
-    new "{i}(a pause){/i} I defended myself alone too. In a cell, waiting for the gallows, I wrote letters I never sent. To my mother. To my sister. To no one."
+    old "{i}(pausa){/i} Yo también me defendía solo. En una celda, esperando la horca, escribía cartas que no mandaba. Al juez. A la pared. A nadie."
+    new "{i}(a pause){/i} I defended myself alone too. In a cell, waiting for the gallows, I wrote letters I never sent. To the judge. To the wall. To no one."
 
     old "Las escribía para que alguien me escuchara. Nadie me escuchó. Hasta que me ejecutaron, y entonces me escuchó todo el mundo."
     new "I wrote them so that someone would listen to me. No one listened. Not until they executed me — and then everyone listened."

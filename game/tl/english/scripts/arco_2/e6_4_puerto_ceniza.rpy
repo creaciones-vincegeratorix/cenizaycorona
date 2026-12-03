@@ -17,11 +17,11 @@ translate english strings:
     old "El mar está quieto, una lámina gris con un borde blanco, y por encima del mar, al este, el Continente Demoníaco, que es un monte oscuro que flota en el horizonte, el monte que no es un monte, la tierra de los que no rezan."
     new "The sea is still, a grey sheet with a white edge, and above the sea, to the east, the Demon Continent, a dark mountain floating on the horizon, the mountain that is not a mountain, the land of those who do not pray."
 
-    old "¿Listo? El cruce es de tres días. El mar no perdona, pero cobra poco. Y cuando lleguemos, no me busques para volver. Los que cruzan no vuelven. Los que vuelven son los que no cruzaron del todo."
-    new "Ready? The crossing is three days. The sea does not forgive, but it charges little. And when we land, don't come looking for me for the return. Those who cross don't come back. Those who come back are the ones who never quite crossed."
+    old "¿Listo? Tres días hasta Zanto; de allí buscas barco al otro continente. El mar no perdona, pero cobra poco. Y cuando lleguemos, no me busques para volver. Los que cruzan no vuelven. Los que vuelven son los que no cruzaron del todo."
+    new "Ready? Three days to Zanto; from there you find a ship to the other continent. The sea does not forgive, but it charges little. And when we land, don't come looking for me for the return. Those who cross don't come back. Those who come back are the ones who never quite crossed."
 
-    old "Apunta. Tres días. El monte del este. El cruce. El fin de los nombres. Apunta. Porque al otro lado no hay carteles. Al otro lado no hay recompensas."
-    new "Note. Three days. The eastern mountain. The crossing. The end of names. Note. Because on the other side there are no posters. On the other side there are no rewards."
+    old "Apunta. Tres días hasta Zanto, y después el monte del este. El cruce. El fin de los nombres. Apunta. Porque al otro lado no hay carteles. Al otro lado no hay recompensas."
+    new "Note. Three days to Zanto, and after that the eastern mountain. The crossing. The end of names. Note. Because on the other side there are no posters. On the other side there are no rewards."
 
     old "Al otro lado hay una raza que tiene los ojos de ver el maná y las mentiras, y hay una civilización con hambre y jerarquía, y hay un Señor Demonio que guarda un secreto que se parece a mí. Apunta."
     new "On the other side there is a race with eyes for seeing mana and lies, and a civilization with hunger and hierarchy, and a Demon Lord keeping a secret that looks like me. Note."
@@ -54,7 +54,7 @@ translate english strings:
     new "Woman"
 
     old "No son buenas. Son las que hay."
-    new "They're not good. They're the ones we have."
+    new "It's not good. It's the one we have."
 
     old "¿Vas al este?"
     new "Are you going east?"
@@ -74,8 +74,8 @@ translate english strings:
     old "Para los que vamos al este, es lo mismo."
     new "For those of us going east, it's the same thing."
 
-    old "Se llama Sera. Lo dice como se dice un nombre que ya no sirve. Se queda mirando el agua."
-    new "Her name is Sera. She says it like a name that no longer does its job. She goes back to watching the water."
+    old "No dice su nombre. Se queda mirando el agua, como quien ya ha gastado todos los nombres que tenía."
+    new "She does not give her name. She goes back to watching the water, like someone who has already spent every name she had."
 
     old "Yo me quedo mirando cómo el horizonte se traga Ashwick, y el cuerpo, por dentro, reza una vez más, una oración corta, de esas que se dicen cuando ya no se espera nada. El mar no responde. El mar nunca responde. El mar solo cobra."
     new "I stand watching the horizon swallow Ashwick, and the body, inside, prays one more time, a short prayer, the kind said when nothing is expected anymore. The sea does not answer. The sea never answers. The sea only collects."

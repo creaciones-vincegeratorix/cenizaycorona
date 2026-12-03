@@ -93,7 +93,7 @@ translate english strings:
     new "{i}Kazuki does not rise. He does not stand. He does not defend himself. He stays seated, pen in hand, and the last thing he does is finish a line: “Seventh clause: the dead are not returned.”{/i}"
 
     old "Le contaste lo de las cinco y a mí no."
-    new "You told them about the five and you did not tell me."
+    new "You told him about the five and you did not tell me."
 
     old "{i}Kazuki no niega. La pluma apenas tiembla sobre el punto final.{/i}"
     new "{i}Kazuki does not deny it. The pen barely trembles above the full stop.{/i}"

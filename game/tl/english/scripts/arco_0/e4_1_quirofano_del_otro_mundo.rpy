@@ -82,3 +82,6 @@ translate english strings:
 
     old "{i}Negro. Silencio. Un latido. El latido que no es el mío.{/i}"
     new "{i}Black. Silence. A heartbeat. The heartbeat that is not mine.{/i}"
+
+    old "No.{#eb_int}"
+    new "No.{#eb_int}"

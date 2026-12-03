@@ -11,7 +11,7 @@ label a7_e1_4:
 
     "Alguacil" "{i}(Aburrido){/i} ¿Alguna última?"
 
-    kn "Sí. Que me den un certificado."
+    ke "Sí. Que me den un certificado."
 
     "Alguacil" "¿Qué?"
 

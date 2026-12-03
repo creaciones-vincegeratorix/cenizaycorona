@@ -23,8 +23,8 @@ translate english strings:
     old "{i}Kazuki salta a la espalda de Vorgath. Es una escena ridícula: un demonio de un metro y medio montado en otro de tres, con las manos en la garganta, con los cuernos clavados en la nuca.{/i}"
     new "{i}Kazuki jumps onto Vorgath's back. It is a ridiculous scene: a demon a meter and a half tall riding one three meters tall, hands on the throat, horns dug into the nape.{/i}"
 
-    old "{i}Sera, en el suelo, con la boca llena de sangre ajena, se levanta con el cuchillo de caza que lleva desde Liria —el mismo, el de la cocina, el que limpiaba Elena— y lo hunde por el oído derecho.{/i}"
-    new "{i}Sera, on the floor, her mouth full of someone else's blood, gets up with the hunting knife she has carried since Liria — the same one, the kitchen knife, the one Elena used to clean — and drives it in through his right ear.{/i}"
+    old "{i}Sera, en el suelo, con la boca llena de sangre ajena, se levanta con el cuchillo de caza que Kazuki trajo desde Liria —el mismo, el de la cocina, el que limpiaba Elena— y lo hunde por el oído derecho.{/i}"
+    new "{i}Sera, on the floor, her mouth full of someone else's blood, gets up with the hunting knife Kazuki brought from Liria — the same one, the kitchen knife, the one Elena used to clean — and drives it in through his right ear.{/i}"
 
     old "{i}Vorgath cae, despacio, como una torre.{/i}"
     new "{i}Vorgath falls, slowly, like a tower.{/i}"

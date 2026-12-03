@@ -15,7 +15,7 @@ label a5_e6_2:
 
     "{i}El comandante rendido, de rodillas, tiene la cara roja de la vergüenza.{/i}"
 
-    "Comandante rendido" "Padre. Nosotros entregamos. Con condiciones."
+    "Comandante rendido" "Señor. Nos rendimos. Con condiciones."
 
     "{i}Sentado en la silla del comandante, con el mazo entre las piernas, Kazuki responde.{/i}"
 

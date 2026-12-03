@@ -15,7 +15,7 @@ translate japanese strings:
     new "アシュウィックに王はいない。"
 
     old "Tiene un consejo de mercaderes, trescientos guardias asalariados y un lema que no está escrito en ningún sitio pero que se nota en el aire: {i}todo se vende, todo se compra, y lo que no se vende es porque aún no se le ha puesto precio{/i}."
-    new "あるのは商人評議会、雇われ衛兵300人、どこにも書かれていないが空気で分かる標語だ：{i}全てが売られ、全てが買う。売れないものは、まだ値段が付いていないだけ{/i}。"
+    new "あるのは商人評議会、雇われ衛兵300人、どこにも書かれていないが空気で分かる標語だ：{i}全てが売られ、全てが買われる。売れないものは、まだ値段が付いていないだけ{/i}。"
 
     old "La puerta es un arco de adobe con una cadena de hierro colgando como un adorno, y los guardias no preguntan nombres, preguntan moneda."
     new "門は日干しレンガのアーチ。鉄鎖が飾りのように下がっている。衛兵は名前を訊かない。貨幣を訊く。"

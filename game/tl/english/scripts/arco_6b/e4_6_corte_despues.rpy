@@ -29,13 +29,13 @@ translate english strings:
     old "Es la única que tengo."
     new "It's the only one I have."
 
-    old "{i}Se quedan. Abajo, Romelia cierra el libro. Aya siembra. Kaede está enterrada en el bosque, junto a Veyra, con una losa de madera y su nombre.{/i}"
+    old "{i}Se quedan. Abajo, Romelia cierra el libro. Aya siembra. Kadee está enterrada en el bosque, junto a Veyra, con una losa de madera y su nombre.{/i}"
     new "{i}They stay. Below, Romelia closes the ledger. Aya is sowing. Kadee is buried in the forest, beside Veyra, with a wooden slab and her name.{/i}"
 
     old "{i}Sera está enterrada al lado, con otra losa, sin nombre: nadie sabe qué nombre ponerle. La Iglesia quiere quemarla; Liora lo impide.{/i}"
     new "{i}Sera is buried beside her, with another slab, without a name: no one knows what name to give her. The Church wants to burn her; Liora prevents it.{/i}"
 
-    old "¿Por qué la entierras junto a Kaede?"
+    old "¿Por qué la entierras junto a Kadee?"
     new "Why are you burying her next to Kadee?"
 
     old "{i}(con la voz pequeña){/i} Porque alguien tuvo que quererla."

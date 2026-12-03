@@ -42,7 +42,7 @@ translate japanese strings:
     new "映らなかったら？"
 
     old "Entonces me siento aquí hasta que el agua se canse de mí."
-    new "じゃあ、水があたしに飽きるまでここに座るのさ。"
+    new "じゃあ、水が私に飽きるまでここに座るだけだ。"
 
     old "Nos quedamos en silencio. El puente cruje. Un demonio de tres ojos pasa por debajo, flotando. El canal huele a marea y a algo dulzón que no es flor."
     new "沈黙が残る。橋が軋む。3つの目の魔族が、浮かびながら下を通り過ぎる。運河は潮の匂いと、花ではない甘ったるい何かの匂いがする。"

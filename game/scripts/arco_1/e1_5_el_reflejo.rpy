@@ -21,6 +21,6 @@ label a1_e1_5:
 
     eb_int "Devuélveme."
 
-    "{i}Dos sílabas. La voz se apaga, como una lámpara a la que le queda aceite para un minuto.{/i}"
+    "{i}Una palabra. La voz se apaga, como una lámpara a la que le queda aceite para un minuto.{/i}"
 
     return "a1_e2_1"

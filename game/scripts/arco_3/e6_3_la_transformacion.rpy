@@ -19,11 +19,11 @@ label a3_e6_3:
 
     "Y oigo una voz que no es la de Eberardo: una voz de escamas, una voz de mujer, una voz que dice «gracias por la cena»."
 
-    k "{i}(con la boca llena de sangre y de azul){/i} ¿Has oído?"
+    ke "{i}(con la boca llena de sangre y de azul){/i} ¿Has oído?"
 
     sera "¿Qué?"
 
-    k "Gracias.{#cena}"
+    ke "Gracias.{#cena}"
 
     sera "No he oído nada."
 
@@ -33,17 +33,17 @@ label a3_e6_3:
 
     eb_int "{i}(un hilo, lejísimos){/i} No... te... conozco..."
 
-    k "No me conoces. No me vas a conocer. Eres la pared, y me estoy comiendo la pared."
+    ke "No me conoces. No me vas a conocer. Eres la pared, y me estoy comiendo la pared."
 
     "Me levanto. El mundo es distinto. El aire tiene vetas. El suelo tiene un pulso. La sangre del demonio me ha dejado algo: un recuerdo que no es mío."
 
     "Una tarde de sol, un nido de ramas, una madre de escamas, un nombre que no entiendo. El demonio menor tuvo una madre. El demonio menor tuvo una tarde. Y yo me lo he comido."
 
-    k "{i}(con las manos temblando){/i} Sera."
+    ke "{i}(con las manos temblando){/i} Sera."
 
     sera "¿Qué?"
 
-    k "¿Siempre se queda algo?"
+    ke "¿Siempre se queda algo?"
 
     sera "Algo. Lo suficiente."
 

@@ -14,7 +14,7 @@ translate english strings:
     old "El monstruo entra por el lado del puerto, porque los monstruos que entran en Ashwick entran por donde huele a pescado, que es el olor que más se parece al de su cueva."
     new "The monster comes in from the harbor side, because the monsters that enter Ashwick come in where it smells of fish, the smell closest to that of its cave."
 
-    old "Es un garm de rango C, un bicho de cuatro patas con la espalda de escamas y la cabeza de caballo podrido, y viene arrastrando una cadena de un barco, una cadena que se le ha clavado en la pata y que arrastra y suena, suena, suena, como un reloj de pendiente."
+    old "Es un garm de rango C, un bicho de cuatro patas con la espalda de escamas y la cabeza de caballo podrido, y viene arrastrando una cadena de un barco, una cadena que se le ha clavado en la pata y que arrastra y suena, suena, suena, como un reloj de péndulo."
     new "It is a rank-C garm, a four-legged thing with a scaled back and the head of a rotted horse, and it comes dragging a ship's chain, a chain that has snagged in its paw and drags and sounds, sounds, sounds, like a grandfather clock."
 
     old "La gente grita. Los tratantes gritan. Los guardias gritan. El garm no grita. El garm tiene hambre, y el hambre no grita: muerde."
@@ -32,7 +32,7 @@ translate english strings:
     old "Nota: el garm es rango C. Un C es un problema serio para cuatro F y un D. Un C es un problema mediano para dos B. Un C es un problema pequeño para un A."
     new "Note: the garm is rank C. A C is a serious problem for four F-ranks and a D. A C is a middling problem for two B-ranks. A C is a small problem for an A."
 
-    old "Para mí, que soy un F con un cuerpo prestado y una arte prohibida que no domina, un C es un problema grande."
+    old "Para mí, que soy un F con un cuerpo prestado y un arte prohibido que no domina, un C es un problema grande."
     new "For me, an F with a borrowed body and a forbidden art I do not command, a C is a big problem."
 
     old "Un C es la excusa perfecta para que la ciudad se vacíe, para que el gremio se ocupe, para que la caravana de Corvin salga con la ciudad distraída. Un C es una puerta. Las puertas se abren."

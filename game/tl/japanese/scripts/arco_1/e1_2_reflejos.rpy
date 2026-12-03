@@ -3,7 +3,7 @@
 translate japanese strings:
 
     old "Arco 1 · Reflejos"
-    new "アーク1 · 映る像"
+    new "アーク1 · 反射"
 
     old "{i}La molinera guía al cuerpo por un pasillo de tierra. Una puerta. Una habitación con un niño dormido, una madre arrodillada, una vela. El niño tiene la frente ardiendo. La madre llora en silencio, de los que no quieren molestar.{/i}"
     new "{i}粉屋の女房が身体を土間の廊下へ導く。扉が一枚。子供が眠り、母親が膝を折り、蝋燭が灯る部屋。子供の額は燃えている。母親は声を殺して泣く。誰の迷惑にもなりたくない人たちの泣き方だ。{/i}"

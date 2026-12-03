@@ -7,9 +7,9 @@ label a7_e3_2:
 
     show fg eberardo_poseido at left with dissolve
 
-    "Capitán" "{i}(Sin odio, con oficio){/i} Padre. Baje los brazos. Cuesta lo mismo viva que muerto."
+    "Capitán" "{i}(Sin odio, con oficio){/i} Padre. Baje los brazos. Cuesta lo mismo vivo que muerto."
 
-    kn "Viva. Muerto. Lo ponen en singular y en plural y en todas las formas posibles porque en este mundo la gramática de la muerte es la única que se estudia bien."
+    kn "Vivo. Muerto. Lo ponen en singular y en plural y en todas las formas posibles porque en este mundo la gramática de la muerte es la única que se estudia bien."
 
     "{i}Intenta devorar. Falla. La sangre de demonio a medio comer se le revuelve y le ciega un ojo desde dentro.{/i}"
 
@@ -29,7 +29,7 @@ label a7_e3_2:
 
     sera "{i}(Bajito){/i} No te mueras. No te mueras ahora. Todavía no."
 
-    kn "Todavía no. Como si hubiera un horario para las cosas de estas. Como si la muerte fuese una cita que se puede mover."
+    kn "Todavía no. Como si hubiera un horario para cosas como estas. Como si la muerte fuese una cita que se puede mover."
 
     "{i}Pero esta vez sí lo es. Esta vez la muerte espera. Y la espada que entró antes entró en el hígado, que es un órgano que tarda.{/i}"
 

@@ -30,7 +30,7 @@ translate japanese strings:
     new "強い者が勝つ法則だ。立ち止まらせ、測る。縮こまなければ、通す。"
 
     old "Sera no se encoge. Se planta delante de mí, con la espada baja, y les devuelve la mirada. Los tres la miran. Los tres se van. No hubo un solo golpe."
-    new "セラは縮こまん。私の前に立ちはだかり、剣を下げたまま、視線を返す。3人とも彼女を見る。3人とも去る。一撃も交わされなかった。"
+    new "セラは縮こまん。俺の前に立ちはだかり、剣を下げたまま、視線を返す。3人とも彼女を見る。3人とも去る。一撃も交わされなかった。"
 
     old "¿Cómo?"
     new "なぜ？"

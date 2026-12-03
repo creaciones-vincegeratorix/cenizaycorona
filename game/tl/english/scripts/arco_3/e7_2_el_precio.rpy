@@ -8,8 +8,8 @@ translate english strings:
     old "El cuerpo de Eberardo ya no es el de Eberardo. En el espejo de un charco, veo mis ojos: la pupila se ha hecho vertical, como la del Ojo Viejo."
     new "Eberardo's body is no longer Eberardo's. In the mirror of a puddle, I see my eyes: the pupil has gone vertical, like Old Eye's."
 
-    old "La vena azul del antebrazo se ha ramificado. Los dientes, al sonreír, son un poco más largos. La voz de Eberardo ya no reza: solo dice nombres, a veces. Nombres de la aldea. Nombres de los muertos."
-    new "The blue vein in the forearm has branched. My teeth, when I smile, are a little longer. Eberardo's voice no longer prays: it only says names, sometimes. Names from the village. Names of the dead."
+    old "El pulso en el antebrazo late distinto, más hondo. Los dientes, al sonreír, son un poco más largos. La voz de Eberardo ya no reza: solo dice nombres, a veces. Nombres de la aldea. Nombres de los muertos."
+    new "The pulse in the forearm beats differently now, deeper. My teeth, when I smile, are a little longer. Eberardo's voice no longer prays: it only says names, sometimes. Names from the village. Names of the dead."
 
     old "{i}(muy bajo, como desde el fondo de un pozo){/i} Mara. Luz. Elena. Perdón."
     new "{i}(very low, as if from the bottom of a well){/i} Mara. Luz. Elena. Forgive me."

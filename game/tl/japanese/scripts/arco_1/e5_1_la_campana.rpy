@@ -18,13 +18,13 @@ translate japanese strings:
     new "{i}内では、身体が台所に立っている。マーラが座り、壊れた紙の王冠を手に持っている。身体が扉を見る。窓を見る。イチジクの木を見る。マーラを見る。マーラは顔を上げない。{/i}"
 
     old "Afuera, la aldea. Adentro, la casa. En medio, el cuerpo, que es mío, y la voz de Eberardo, que es de él, y el viejo expediente, que es mío. Negocio con los reflejos. Negocio con el inquilino."
-    new "外には村。内には家。その間に身体。身体は俺のものだ。エベラルドの声はそいつのものだ。古い書類は俺のものだ。映し身と交渉する。借家人と交渉する。"
+    new "外には村。内には家。その間に身体。身体は俺のものだ。エベラルドの声はそいつのものだ。古い書類は俺のものだ。反射と交渉する。借家人と交渉する。"
 
     old "Confiesa. Pide perdón. La Madre perdona."
     new "告白しろ。許しを乞え。母なる神はお許しくださる。"
 
-    old "Le contesto con la mente: la Madre no me conoce. Le contesto: yo ya me he confesado una vez, en un pasillo, ante un hombre con una aguja, y no me perdonaron."
-    new "頭の中で返す。母なる神は俺を知らない、と。俺は一度すでに告白した。廊下で。針を持つ男の前で。そして許されなかった、と。"
+    old "Le contesto con la mente: la Madre no me conoce. Le contesto: yo ya me he confesado una vez, en un pasillo, ante un hombre con una soga, y no me perdonaron."
+    new "頭の中で返す。母なる神は俺を知らない、と。俺は一度すでに告白した。廊下で。縄を持つ男の前で。そして許されなかった、と。"
 
     old "Le contesto: tú reza, yo trato. La voz se apaga, ofendida, y el cuerpo se queda con las manos quietas, esperando órdenes."
     new "おまえは祈れ、俺は取り計らう、と返す。声は傷つけられて黙る。身体は手を止め、命令を待っている。"
@@ -47,5 +47,5 @@ translate japanese strings:
     old "Entonces vete. Y no vuelvas a decir mi nombre."
     new "なら、行って。そして二度と私の名を口にしないで。"
 
-    old "Mara me perdona con el desprecio. Mara me echa con la puerta. Mara se queda con la corona rota, que le he robado. Mara se queda con la casa, con la mesa, con la cama fría de la niña. Mara se queda, y eso es peor que morirse: Mara se queda."
-    new "マーラは軽蔑で俺を許す。マーラは扉で俺を追う。マーラは壊れた王冠——俺が盗んだ王冠——を抱えて残る。マーラは家に、食卓に、少女の冷たい寝台に残る。マーラは残る。それは死ぬより悪い。マーラは残る。"
+    old "Mara me perdona con el desprecio. Mara me echa con la puerta. Mara se queda sin la corona rota, que le he robado. Mara se queda con la casa, con la mesa, con la cama fría de la niña. Mara se queda, y eso es peor que morirse: Mara se queda."
+    new "マーラは軽蔑で俺を許す。マーラは扉で俺を追う。マーラは壊れた王冠——俺が盗んだ王冠——を失ったまま残る。マーラは家に、食卓に、少女の冷たい寝台に残る。マーラは残る。それは死ぬより悪い。マーラは残る。"

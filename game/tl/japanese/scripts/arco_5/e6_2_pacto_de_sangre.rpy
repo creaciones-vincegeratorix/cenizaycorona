@@ -17,8 +17,8 @@ translate japanese strings:
     old "Comandante rendido"
     new "降伏した指揮官"
 
-    old "Padre. Nosotros entregamos. Con condiciones."
-    new "父よ。我々は降伏する。条件付きで。"
+    old "Señor. Nos rendimos. Con condiciones."
+    new "陛下。我々は降伏する。条件付きで。"
 
     old "{i}Sentado en la silla del comandante, con el mazo entre las piernas, Kazuki responde.{/i}"
     new "{i}指揮官の椅子に、膝の間に戦槌を立てて、カズキは答える。{/i}"

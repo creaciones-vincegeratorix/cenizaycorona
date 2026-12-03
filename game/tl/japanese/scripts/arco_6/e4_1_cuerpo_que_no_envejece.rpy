@@ -30,7 +30,7 @@ translate japanese strings:
     new "{i}彼は黙る。ヴォルガスの身体は黙ることが得意だ。この身体は慰めるためにではなく、主宰するために作られている。{/i}"
 
     old "{i}(pasado un rato){/i} ¿Sabes lo que me gusta de ti?"
-    new "{i}（しばらくして）{/i}私のどこが気に入ってるか、わかる？"
+    new "{i}（しばらくして）{/i}おまえのどこが気に入ってるか、わかる？"
 
 ## DUP (dedupe_tl.py, ya traducido en game/tl/japanese/scripts/arco_0/e3_1_corredor_de_la_muerte.rpy:41)     old "No."
 ## DUP     new "いいえ。"

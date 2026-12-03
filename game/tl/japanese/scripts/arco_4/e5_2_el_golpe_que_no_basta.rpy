@@ -15,7 +15,7 @@ translate japanese strings:
     new "わが聴罪司祭に！　しかも水差しの！　手続が二つ、不備ですよ！"
 
     old "{i}Vorgath se levanta. El trono de hueso se astilla. La espada sigue clavada y Sera sigue aferrada al pomo y Vorgath la sacude como se sacude un perro del agua.{/i}"
-    new "{i}ヴォルガスが起き上がる。骨の玉座が軋む。剣は突き刺さったままで、セラは柄を掴んだまま。ヴォルガスは彼女を振る。水から犬を振り落とすように。{/i}"
+    new "{i}ヴォルガスが起き上がる。骨の玉座が軋む。剣は突き刺さったままで、セラは柄を掴んだまま。ヴォルガスは彼女を振る。犬が水を振り払うように。{/i}"
 
     old "Anoto: no basta. Anoto: nunca basta. Anoto: hay que hacerlo dos veces, siempre hay que hacerlo dos veces, como los trámites, como la firma y el sello, como la copia y el original."
     new "記録：足りない。記録：いつでも足りない。記録：二度やらねばならない。手続と同じだ。署名と印のように、写しと原本のように。いつも二度やるのだ。"
@@ -23,8 +23,8 @@ translate japanese strings:
     old "{i}Kazuki salta a la espalda de Vorgath. Es una escena ridícula: un demonio de un metro y medio montado en otro de tres, con las manos en la garganta, con los cuernos clavados en la nuca.{/i}"
     new "{i}カズキがヴォルガスの背に飛び乗る。馬鹿げた光景だ。1.5メートルの魔族が3メートルの魔族にまたがり、手を喉に回し、角をうなじに食い込ませている。{/i}"
 
-    old "{i}Sera, en el suelo, con la boca llena de sangre ajena, se levanta con el cuchillo de caza que lleva desde Liria —el mismo, el de la cocina, el que limpiaba Elena— y lo hunde por el oído derecho.{/i}"
-    new "{i}セラは地面で、他人の血で口をいっぱいにしたまま起き上がる。リリアから持ち続けている狩猟用の刃物——同じものだ。あの台所の。エレナが磨いていたあの刃物——を、右の耳から突き刺す。{/i}"
+    old "{i}Sera, en el suelo, con la boca llena de sangre ajena, se levanta con el cuchillo de caza que Kazuki trajo desde Liria —el mismo, el de la cocina, el que limpiaba Elena— y lo hunde por el oído derecho.{/i}"
+    new "{i}セラは地面で、他人の血で口をいっぱいにしたまま起き上がる。カズキがリリアから持ってきた狩猟用の刃物——同じものだ。あの台所の。エレナが磨いていたあの刃物——を、右の耳から突き刺す。{/i}"
 
     old "{i}Vorgath cae, despacio, como una torre.{/i}"
     new "{i}ヴォルガスが倒れる。ゆっくりと、塔のように。{/i}"

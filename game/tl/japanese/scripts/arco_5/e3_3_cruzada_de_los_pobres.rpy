@@ -6,7 +6,7 @@ translate japanese strings:
     new "アーク5 · 貧者たちの十字軍"
 
     old "{i}Lo que la Coalición no controla es el pueblo. El pueblo, que no firma concordatos, se levanta solo, con horcas, con hoces, con una fe que le sale por las orejas.{/i}"
-    new "{i}連合が制御できないのは民衆だ。民衆は協約に署名しない。独りで立ち上がる。絞首台を持ち、鎌を持ち、耳からこぼれるほどの信仰を持って。{/i}"
+    new "{i}連合が制御できないのは民衆だ。民衆は協約に署名しない。独りで立ち上がる。熊手を持ち、鎌を持ち、耳からこぼれるほどの信仰を持って。{/i}"
 
     old "{i}En los caminos del sur, columnas de aldeanos con cruces de madera van hacia la frontera. No saben luchar. Vienen igual.{/i}"
     new "{i}南の街道に、木の十字架を掲げた村人の列が国境へ向かう。戦い方は知らぬ。それでも来る。{/i}"
@@ -18,7 +18,7 @@ translate japanese strings:
     new "年老いた村人"
 
     old "Yo no vine a pelear. Vine a que no se diga que no vine."
-    new "わしは戦いに来たんじゃ。来なかったと言われぬために来た。"
+    new "わしは戦いに来たんじゃない。来なかったと言われぬために来た。"
 
     old "Anoto: esta frase es la mejor frase del siglo. Anoto: me la voy a robar. Anoto: ya me la robé."
     new "記録：この一文は、この百年で最高の一文だ。記録：盗む。記録：もう盗んだ。"

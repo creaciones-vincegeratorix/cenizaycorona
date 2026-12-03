@@ -48,7 +48,7 @@ translate english strings:
     new "{i}He moves the mirror: a kneeling woman, her mouth sewn shut. We do not show her. We see only Sera's hand going to her own mouth, and the gesture of someone who has seen this many times.{/i}"
 
     old "{i}(al fin, con la voz rota){/i} No le mires. No le escuches. Es un trámite. Los trámites no se discuten: se acaban."
-    new "{i}(at last, her voice broken){/i} Don't look at her. Don't listen to her. It's a formality. Formalities are not discussed: they are finished."
+    new "{i}(at last, her voice broken){/i} Don't look at him. Don't listen to him. It's a formality. Formalities are not discussed: they are finished."
 
     old "{i}(riendo, sin alegría){/i} Mi querida Sera. La única persona que me dice la verdad. Por eso la conservo."
     new "{i}(laughing, without mirth){/i} My dear Sera. The only person who tells me the truth. That is why I keep her."

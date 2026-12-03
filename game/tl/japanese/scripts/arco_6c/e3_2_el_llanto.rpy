@@ -44,5 +44,5 @@ translate japanese strings:
     old "No lo sé. No lo sé y no quiero saberlo."
     new "知らない。知らないし、知りたくもない。"
 
-    old "{i}Se va. El guardia se queda mirando la tienda. Dentro, el cuerpo. El cuerpo no se mueve. Afuera, el campamento empieza a ruidar, y el ruido es el ruido de un ejército que se ha quedado sin señor: no es dolor, es confusión, que es peor.{/i}"
+    old "{i}Se va. El guardia se queda mirando la tienda. Dentro, el cuerpo. El cuerpo no se mueve. Afuera, el campamento empieza a hacer ruido, y el ruido es el ruido de un ejército que se ha quedado sin señor: no es dolor, es confusión, que es peor.{/i}"
     new "{i}去っていく。衛兵はテントを見つめたまま。中には遺体。遺体は動かない。外では陣営がざわめき始める。主を失った軍の音だ。苦痛ではない。困惑だ。こちらの方がひどい。{/i}"

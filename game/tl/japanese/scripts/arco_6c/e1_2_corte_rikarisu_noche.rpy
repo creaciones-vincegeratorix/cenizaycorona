@@ -42,7 +42,7 @@ translate japanese strings:
     new "峠には種が蒔かれている。錨の契約だ。裏返しの血の契約。署名した者を奴隷にはしない。破った者が支払わなければ、軍全体を奴隷にする。"
 
     old "El ancla tiene que ser un alma convocada de fuera. Una alma de otro mundo. Nota: el único alma de otro mundo que hay en el continente, además de la mía, es la del héroe. Nota: él lo verá. Nota: pagará."
-    new "錨は、外から召された魂でなくてはならない。異界の魂だ。記録：この大陸にある異界の魂は、俺のほかには勇者の魂だけだ。記録：あの子には見える。記録：支払う。"
+    new "錨は、外から召された魂でなくてはならない。異界の魂だ。記録：この大陸にある異界の魂は、私のほかには勇者の魂だけだ。記録：あの子には見える。記録：支払う。"
 
     old "¿Y si no paga?"
     new "支払わなかったら？"
@@ -54,7 +54,7 @@ translate japanese strings:
     new "で、支払わない場合は？"
 
     old "Entonces el ejército queda atado al cuerpo que yo habito. Cuatro mil hombres con un solo dueño. Es una forma de ganar."
-    new "なら、軍は俺の宿る身体に縛り付ける。持ち主ただ一人に、4000の兵。これも勝ち方の一つだ。"
+    new "なら、軍は私の宿る身体に縛り付ける。持ち主ただ一人に、4000の兵。これも勝ち方の一つだ。"
 
     old "No me gusta."
     new "気に入らない。"
@@ -84,4 +84,4 @@ translate japanese strings:
     new "記録：勇者は明日死ぬ。記録：祝ってはならない。記録：勇者の死は勝利ではない。貸付だ。"
 
     old "La esperanza que se pierde pesa más que la esperanza que se tiene. Los humanos la van a pagar en años. Nota: nosotros cobramos en la Paz."
-    new "失われた希望は、持っている希望より重い。人間たちはそれを年月で払うだろう。記録：俺たちの取り立ては和平だ。"
+    new "失われた希望は、持っている希望より重い。人間たちはそれを年月で払うだろう。記録：私たちの取り立ては和平だ。"

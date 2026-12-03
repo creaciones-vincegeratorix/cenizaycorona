@@ -11,11 +11,11 @@ translate japanese strings:
     old "{i}Se lo enseña a Kazuki, sobre la mesa de obsidiana.{/i}"
     new "{i}黒曜石の卓の上で、カズキに見せる。{/i}"
 
-    old "Los niños de Torrava. Los de las marcas de la muñeca. Cuarenta y siete. He puesto el nombre de los que supe y una raya para los que no."
-    new "トッラヴァの子供たち。手首に刻印のついた子供たち。47人。分かった者は名を、分からなかった者は線を1本引いた。"
+    old "Los niños de Torrava. Los de las marcas de la muñeca. Ochenta y siete. He puesto el nombre de los que supe y una raya para los que no."
+    new "トッラヴァの子供たち。手首に刻印のついた子供たち。87人。分かった者は名を、分からなかった者は線を1本引いた。"
 
-    old "Cuarenta y siete rayas. Anoto: la señora de la maldad lleva la contabilidad de la maldad."
-    new "47の線。記録：悪の女が、悪の会計をつけている。"
+    old "Ochenta y siete rayas. Anoto: la señora de la maldad lleva la contabilidad de la maldad."
+    new "87の線。記録：悪の女が、悪の会計をつけている。"
 
     old "Anoto: eso no lo hace nadie. Anoto: eso lo hacen los santos y los locos y ella no es ni lo uno ni lo otro y por eso le tiembla la mano."
     new "記録：こんなこと、誰もしない。記録：するのは聖人と狂人だけだ。彼女はどちらでもない。だから手が震える。"

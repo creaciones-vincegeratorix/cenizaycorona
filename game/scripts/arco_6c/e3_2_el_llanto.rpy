@@ -34,6 +34,6 @@ label a6c_e3_2:
 
     hide fg sera_demonio with dissolve
 
-    "{i}Se va. El guardia se queda mirando la tienda. Dentro, el cuerpo. El cuerpo no se mueve. Afuera, el campamento empieza a ruidar, y el ruido es el ruido de un ejército que se ha quedado sin señor: no es dolor, es confusión, que es peor.{/i}"
+    "{i}Se va. El guardia se queda mirando la tienda. Dentro, el cuerpo. El cuerpo no se mueve. Afuera, el campamento empieza a hacer ruido, y el ruido es el ruido de un ejército que se ha quedado sin señor: no es dolor, es confusión, que es peor.{/i}"
 
     return

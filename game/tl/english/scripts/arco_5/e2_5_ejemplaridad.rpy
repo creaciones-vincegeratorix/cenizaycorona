@@ -8,7 +8,7 @@ translate english strings:
     old "{i}La plaza, al mediodía, con la luz blanca y sin piedad. Seis horcas de madera de roble, construidas en una noche por los orcos.{/i}"
     new "{i}The square at noon, in white light without pity. Six oak gallows, built in one night by the orcs.{/i}"
 
-    old "{i}Seis notables: el alcalde, el herrero, el capitán de la guardia, el recaudador, el monaguillo mayor y el padre Anselmo. Los seis son adultos. Los niños están detrás, junto a las madres. Se les deja mirar. Esa es la crueldad: que miren.{/i}"
+    old "{i}Seis notables: la alcaldesa, el herrero, el capitán de la guardia, el recaudador, el monaguillo mayor y el padre Anselmo. Los seis son adultos. Los niños están detrás, junto a las madres. Se les deja mirar. Esa es la crueldad: que miren.{/i}"
     new "{i}Six notables: the mayor, the blacksmith, the captain of the guard, the tax collector, the senior altar boy, and Father Anselmo. All six are adults. The children are behind, with their mothers. They are allowed to watch. That is the cruelty: that they watch.{/i}"
 
     old "Que se entere el valle. Que se entere Asura. Que se entere el obispo. Que se entere la Iglesia. Que se entere el héroe que aún no ha nacido. Esta aldea no existe. Es un aviso."

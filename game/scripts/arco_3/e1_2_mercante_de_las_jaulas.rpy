@@ -13,17 +13,17 @@ label a3_e1_2:
 
     brusco "Sacerdote. No me miento a mí mismo: te reconozco. El de Liria. La recompensa la paga el gremio y la paga la Iglesia, y entre los dos suman lo que yo gano en dos años de mareas."
 
-    k "Entonces ya hiciste la cuenta. ¿Por qué sigues hablando?"
+    ke "Entonces ya hiciste la cuenta. ¿Por qué sigues hablando?"
 
     brusco "Porque la cuenta tiene una resta. El Continente Demoníaco está lleno de demonios que te comen el hígado. Los demonios no leen carteles de «se busca»."
 
     brusco "Tú quieres ir allá. Yo quiero ir allá. El pasaje cuesta lo mismo si te entrego vivo o si te llevo muerto, y muerto pesa menos."
 
-    k "¿Y si te pagara más que la recompensa?"
+    ke "¿Y si te pagara más que la recompensa?"
 
     brusco "¿Con qué? ¿Con el rosario?"
 
-    k "Con la mano. El cuerpo de Eberardo cura. Magia sagrada. La Iglesia la vende en frascos a las viudas; yo la doy en bruto, sin el frasco y sin el sermón."
+    ke "Con la mano. El cuerpo de Eberardo cura. Magia sagrada. La Iglesia la vende en frascos a las viudas; yo la doy en bruto, sin el frasco y sin el sermón."
 
     show fg eberardo_poseido at center with dissolve
 
@@ -33,15 +33,15 @@ label a3_e1_2:
 
     hide fg eberardo_poseido with dissolve
 
-    k "Tu hijo, el del ron. Tiene la tos de sangre. La curación de una noche no te la da ningún médico de Zanto. Te la doy yo por el pasaje."
+    ke "Tu hijo, el del ron. Tiene la tos de sangre. La curación de una noche no te la da ningún médico de Zanto. Te la doy yo por el pasaje."
 
     brusco "{i}(larga pausa, el silencio de un hombre que pesa){/i} El niño no tiene tos de sangre. Tiene sarampión. Lo vi ayer."
 
-    k "{i}(sin inmutarme){/i} El sarampión, entonces. Te cobro la mitad."
+    ke "{i}(sin inmutarme){/i} El sarampión, entonces. Te cobro la mitad."
 
     brusco "Eres un sacerdote de mierda."
 
-    k "Fui muchas cosas. Ahora soy un pasajero."
+    ke "Fui muchas cosas. Ahora soy un pasajero."
 
     menu:
         "¿Cómo conseguir el cruce?"

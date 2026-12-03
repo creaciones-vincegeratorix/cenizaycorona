@@ -42,16 +42,16 @@ translate japanese strings:
     new "神父の声が叫ぶ。長い叫び。主の祈りが一本、途中で折れる。そして沈黙。何ヶ月も聞いていなかった沈黙。彼の沈黙、降伏した沈黙。死んだのではない。降伏したのだ。"
 
     old "{i}(un hilo, lejísimos){/i} No... te... conozco..."
-    new "{i}（細く、遥か遠くで）{/i} お前……は……知ら……ん……"
+    new "{i}（細く、遥か遠くで）{/i} お前……は……知ら……ない……"
 
     old "No me conoces. No me vas a conocer. Eres la pared, y me estoy comiendo la pared."
-    new "知らん。これからも知ることはない。お前は壁だ。私はその壁を喰っている。"
+    new "知らん。これからも知ることはない。お前は壁だ。俺はその壁を喰っている。"
 
     old "Me levanto. El mundo es distinto. El aire tiene vetas. El suelo tiene un pulso. La sangre del demonio me ha dejado algo: un recuerdo que no es mío."
-    new "立ち上がる。世界が違う。空気に脈理がある。地面に脈打つものがある。魔族の血が何かを置いていった。私のものではない記憶を。"
+    new "立ち上がる。世界が違う。空気に脈理がある。地面に脈打つものがある。魔族の血が何かを置いていった。俺のものではない記憶を。"
 
     old "Una tarde de sol, un nido de ramas, una madre de escamas, un nombre que no entiendo. El demonio menor tuvo una madre. El demonio menor tuvo una tarde. Y yo me lo he comido."
-    new "陽の射す午後、枝の巣、鱗の母、理解できぬ名前。下位魔族には母がいた。下位魔族には午後があった。そして私はそれを喰らった。"
+    new "陽の射す午後、枝の巣、鱗の母、理解できぬ名前。下位魔族には母がいた。下位魔族には午後があった。そして俺はそれを喰らった。"
 
     old "{i}(con las manos temblando){/i} Sera."
     new "{i}（手を震わせて）{/i} セラ。"
@@ -66,4 +66,4 @@ translate japanese strings:
     new "何かは残る。十分に。"
 
     old "Ella me mira. Sigue sin asco. Sigue sin piedad. Y yo quiero más. Eso es lo peor. No quiero dejar de tener frío. Quiero más. Es una pendiente, y ya estoy resbalando."
-    new "彼女は私を見る。相変わらず穢れなく。相変わらず哀れみなく。そして私は、もっと欲しいのだ。それが最悪だ。寒さから抜け出したいのではない。もっと欲しいのだ。坂だ。すでに滑り始めている。"
+    new "彼女は俺を見る。相変わらず嫌悪なく。相変わらず哀れみなく。そして俺は、もっと欲しいのだ。それが最悪だ。寒さから抜け出したいのではない。もっと欲しいのだ。坂だ。すでに滑り始めている。"

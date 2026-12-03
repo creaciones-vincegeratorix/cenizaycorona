@@ -42,7 +42,7 @@ label a0_e4_1:
 
     "{i}En el interior, una palabra, una sola palabra, dicha con la voz de quien reza.{/i}"
 
-    eb_int "No."
+    eb_int "No.{#eb_int}"
 
     "{i}Y yo abro la boca, y la boca dice lo que yo quiero que diga, y la voz que sale es la de un hombre de cuarenta años, ronca, rota.{/i}"
 

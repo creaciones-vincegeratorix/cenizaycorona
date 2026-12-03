@@ -35,11 +35,11 @@ translate english strings:
     old "¿Y me lo dices?"
     new "And you tell me so?"
 
-    old "Te lo digo porque te debo una verdad. Me diste la tuya. La de las cinco niñas. La de la horca. Me la diste entera, y yo te doy esta: me quedo. Me quedo y no sé por qué. Y eso es lo más parecido a una verdad que tengo."
-    new "I tell you because I owe you a truth. You gave me yours. The one about the five girls. The one about the gallows. You gave it to me whole, and I give you this one: I am staying. I am staying, and I do not know why. And that is the closest thing to a truth that I have."
+    old "Te lo digo porque te debo una verdad. Me diste tu cara sin máscara. Lo que trajiste del otro mundo. Me lo diste sin pedir piedad, y yo te doy esto: me quedo. Me quedo y no sé por qué. Y eso es lo más parecido a una verdad que tengo."
+    new "I tell you because I owe you a truth. You gave me your face without a mask. What you brought from the other world. You gave it to me without asking for pity, and I give you this: I am staying. I am staying, and I do not know why. And that is the closest thing to a truth that I have."
 
-    old "Se queda dormida contra mi hombro. Yo no duermo. Miro el cráter, que respira rojo en la oscuridad. Miro la vena azul de mi brazo."
-    new "She falls asleep against my shoulder. I do not sleep. I watch the crater, breathing red in the dark. I look at the blue vein in my arm."
+    old "Se queda dormida contra mi hombro. Yo no duermo. Miro el cráter, que respira rojo en la oscuridad. Miro la marca oscura en mi brazo."
+    new "She falls asleep against my shoulder. I do not sleep. I watch the crater, breathing red in the dark. I look at the dark mark on my arm."
 
     old "Miro a la mujer que me mira sin asco y sin piedad, y pienso que eso no es amor: es una coincidencia de monstruos."
     new "I look at the woman who looks at me with no disgust and no pity, and I think that this is not love: it is a coincidence of monsters."

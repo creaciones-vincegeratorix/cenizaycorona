@@ -11,7 +11,7 @@ translate english strings:
     old "{i}Los demonios forman un semicírculo sin armaduras: escamas, cuernos, magia quieta.{/i}"
     new "{i}The demons form a semicircle without armor: scales, horns, quiet magic.{/i}"
 
-    old "{i}El capellán, Padre Anselmo, un hombre de sesenta años con las manos temblorosas, sostiene un libro de salmos. A su lado están la alcaldesa y el capitán de la guardia —dos hombres con una lanza rota entre los dos—.{/i}"
+    old "{i}El capellán, Padre Anselmo, un hombre de sesenta años con las manos temblorosas, sostiene un libro de salmos. A su lado están la alcaldesa y el capitán de la guardia —los dos con una lanza rota entre ambos—.{/i}"
     new "{i}The chaplain, Father Anselmo, a man of sixty with trembling hands, holds a book of psalms. At his side stand the mayor and the captain of the guard — the two of them with one broken spear between them —.{/i}"
 
     old "{i}Los niños están detrás, junto a las madres. Se cuentan: ochenta y siete. No se les hace nada. Se les cuenta.{/i}"

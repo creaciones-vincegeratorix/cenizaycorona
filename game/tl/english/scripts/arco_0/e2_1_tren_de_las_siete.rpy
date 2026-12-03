@@ -5,8 +5,8 @@ translate english strings:
     old "Arco 0 · El tren de las 7:42"
     new "Arc 0 · The 7:42 Train"
 
-    old "{i}El tren de las siete y cuarenta y dos, quince años antes.{/i}"
-    new "{i}The 7:42 train, fifteen years earlier.{/i}"
+    old "{i}El tren de las siete y cuarenta y dos, tres años antes.{/i}"
+    new "{i}The 7:42 train, three years earlier.{/i}"
 
     old "{i}Un vagón de metro. Las 7:42 a. m. La luz blanca. El traqueteo rítmico. Todo el mundo de pie, con los ojos perdidos, con el móvil en la mano, con el hombro del de delante en la cara.{/i}"
     new "{i}A subway car. 7:42 a.m. White light. The rhythmic clatter. Everyone standing, eyes adrift, phone in hand, the shoulder of the person in front in your face.{/i}"

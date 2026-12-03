@@ -5,20 +5,20 @@ translate japanese strings:
     old "Arco 6b · El campo de las lápidas"
     new "アーク6b · 墓標の野"
 
-    old "{i}Un campo de madera: cientos de losas, unas con nombre, otras sin él. La de Kaede. La de Veyra. La de Sera, sin nombre.{/i}"
+    old "{i}Un campo de madera: cientos de losas, unas con nombre, otras sin él. La de Kadee. La de Veyra. La de Sera, sin nombre.{/i}"
     new "{i}木の墓標の野。何百という板が並ぶ。名のあるもの、名なきもの。カディの。ヴェイラの。名前のない、セラの。{/i}"
 
-    old "{i}La de los doce niños de la mina, con nombres que Romelia anotó. La de Dario, que murió al invierno, sin hablar, con la mano en la de Aya.{/i}"
-    new "{i}坑の12人の子供たちの。ロメリアが書き留めた名前が付いている。ダリオの。冬に死んだ。喋らないまま。アヤの手を握ったまま。{/i}"
+    old "{i}La de los cuarenta y tres de la mina, con nombres que Romelia anotó. La de Dario, que murió al invierno, sin hablar, con la mano en la de Aya.{/i}"
+    new "{i}坑の43人の。ロメリアが書き留めた名前が付いている。ダリオの。冬に死んだ。喋らないまま。アヤの手を握ったまま。{/i}"
 
     old "{i}Liora está de pie, con una lista en la mano. Lleva la capa de su hermano; el hombro le duele con el frío. Ren está a su lado, con las manos vendadas, el pelo blanco en las sienes, el reloj apagado en el bolsillo.{/i}"
     new "{i}リオラが立っている。名簿を手に。弟の外套をまとい、寒さで肩が痛む。レンが隣にいる。手は包帯を巻かれ、こめかみに白髪が混じり、ポケットには止まった時計。{/i}"
 
-    old "{i}(leyendo la lista){/i} Kaede, rango A, Ashwick. Veyra, sabia de Milis. Sera, sin nombre. Dario, de Tarem. Nilo, de Tarem, nueve años."
-    new "{i}（名簿を読み上げる）{/i}カディ、A級、アシュウィック。ヴェイラ、ミリスの賢者。セラ、名前なし。ダリオ、タレムの。ニロ、タレムの、9歳。"
+    old "{i}(leyendo la lista){/i} Kadee, rango A, Ashwick. Veyra, sabia de Milis. La espada del monstruo, sin nombre. Dario, de Tarem. Nilo, de Tarem, nueve años."
+    new "{i}（名簿を読み上げる）{/i}カディ、A級、アシュウィック。ヴェイラ、ミリスの賢者。怪物の剣、名前なし。ダリオ、タレムの。ニロ、タレムの、9歳。"
 
-    old "Los doce de la mina. Los trescientos del desfiladero. Los ciento cuarenta de la puerta del cráter. Los que no caben en la lista."
-    new "坑の12人。峡谷の300人。火口の門の140人。名簿に収まらぬ者たち。"
+    old "Los cuarenta y tres de la mina. Los trescientos del desfiladero. Los ciento cuarenta de la puerta del cráter. Los que no caben en la lista."
+    new "坑の43人。峡谷の300人。火口の門の140人。名簿に収まらぬ者たち。"
 
     old "{i}(con la voz pequeña){/i} ¿Cuántos son en total?"
     new "{i}（小さな声で）{/i}合計で、何人だ。"

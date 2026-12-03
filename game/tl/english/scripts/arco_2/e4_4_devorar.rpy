@@ -20,13 +20,13 @@ translate english strings:
     old "Y yo voy. Voy yo, o voy el cuerpo, o va la palabra."
     new "And I go. I go, or the body goes, or the word goes."
 
-    old "Me agacho entre los puestos, con las manos en la sangre, y el corazón está caliente, y el olor es de cobre y de mar y de algo más, algo que no tiene nombre y que me abre la boca por dentro. La arte prohibida no se dice: se hace."
+    old "Me agacho entre los puestos, con las manos en la sangre, y el corazón está caliente, y el olor es de cobre y de mar y de algo más, algo que no tiene nombre y que me abre la boca por dentro. El arte prohibido no se dice: se hace."
     new "I crouch among the stalls with my hands in the blood, and the heart is warm, and the smell is copper and sea and something else, something with no name that opens my mouth from the inside. A forbidden art is not spoken: it is done."
 
     old "Devorar es comer el corazón y la sangre de un demonio para absorber su poder."
     new "Devour is eating the heart and blood of a demon to absorb its power."
 
-    old "El garm no es un demonio, es un monstruo, un bicho, un animal con mal humor, y por eso la arte no encaja, no encaja del todo, se queda a medias, como una llave en una cerradura que no es. Pero entra algo."
+    old "El garm no es un demonio, es un monstruo, un bicho, un animal con mal humor, y por eso el arte no encaja, no encaja del todo, se queda a medias, como una llave en una cerradura que no es. Pero entra algo."
     new "The garm is not a demon, it is a monster, a bug, an animal in a foul temper, and so the art does not fit, does not quite fit, it stays halfway, like a key in the wrong lock. But something gets in."
 
     old "Entra un calor, un latido que no es el mío, un zumbido en los huesos. La sangre me sabe a hierro y a pan. Me sabe a un almuerzo que no he comprado. Me sabe a pecado, que es el único sabor que no se puede fingir."

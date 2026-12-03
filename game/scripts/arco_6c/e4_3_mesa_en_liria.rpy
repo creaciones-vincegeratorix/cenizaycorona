@@ -6,7 +6,7 @@ label a6c_e4_3:
     $ save_name = _("Arco 6c · La mesa en Liria")
     scene bg a6c_e4_3 with fade
 
-    "{i}La aldea de Liria, en el valle de Brumalbajo. La aldea está quemada desde el primer arco: las casas son cajas de ceniza, la iglesia es una boca sin dientes, el pozo está tapado con una viga.{/i}"
+    "{i}La aldea de Liria, en el valle de Brumalbajo. La aldea está quemada desde el principio de la guerra: las casas son cajas de ceniza, la iglesia es una boca sin dientes, el pozo está tapado con una viga.{/i}"
 
     "{i}La casa del sacerdote sigue en pie, a medias: la puerta cuelga de una bisagra, el tejado se ha venido, el interior es un agujero con una mesa. La mesa es la del sacerdote. Sobre la mesa, un papel. Nadie lo ha leído en años.{/i}"
 

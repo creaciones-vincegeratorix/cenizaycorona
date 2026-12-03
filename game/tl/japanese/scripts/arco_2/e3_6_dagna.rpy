@@ -5,7 +5,7 @@ translate japanese strings:
     old "Arco 2 · Dagna, Opción C"
     new "アーク2 · ダグナ、選択肢C"
 
-    old "{i}La trastienda del gremio. Una mesa de roble, una lámpara de aceite. Dagna, con la libreta y una pluma. Un mapa del Conflict Zone.{/i}"
+    old "{i}La trastienda del gremio. Una mesa de roble, una lámpara de aceite. Dagna, con la libreta y una pluma. Un mapa de la Zona de Conflicto.{/i}"
     new "{i}ギルドの奥。楢の台。油ランプ。手帳と羽根ペンのダグナ。紛争地帯の地図。{/i}"
 
     old "¿Un monstruo C en las salinas? ¿Y tú lo sabes y no lo has cazado?"

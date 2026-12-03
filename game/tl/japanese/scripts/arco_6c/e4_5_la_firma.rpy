@@ -8,8 +8,8 @@ translate japanese strings:
     old "{i}El momento. La cámara baja a la mano. La mano de Sera coge la pluma. La mano le tiembla: le tiembla desde la tienda, y no se le quita. La pluma se le mueve un poco sobre el papel.{/i}"
     new "{i}その瞬間。視線が手へ下りる。セラの手が羽根を取る。手が震える。テントの時から震えていて、止まらない。羽根が紙の上でわずかに揺れる。{/i}"
 
-    old "{i}Nadie dice nada. La mano escribe: «Serafina Vhal». Tres sílabas y un apellido. No hay título. No hay espada. No hay música.{/i}"
-    new "{i}誰も何も言わない。手が書く。「セラフィナ・ヴァール」。三音節と姓。称号はない。剣はない。音楽もない。{/i}"
+    old "{i}Nadie dice nada. La mano escribe: «Serafina Vhal». Cuatro sílabas y un apellido. No hay título. No hay espada. No hay música.{/i}"
+    new "{i}誰も何も言わない。手が書く。「セラフィナ・ヴァール」。四音節と姓。称号はない。剣はない。音楽もない。{/i}"
 
     old "{i}Después firma Romelia: «Por la Coalición del Sur, Romelia, condesa de...», y el título se le queda a medias porque nadie recuerda ya el título completo. Después firma Vhessa, con una garra, y la garra rasga el papel, y no pasa nada.{/i}"
     new "{i}続いてロメリアが署名する。「南部連合を代表し、ロメリア、……の伯爵夫人」。称号が途中で途切れる。もはや誰も称号の全文を覚えていない。続いてヴェシャが署名する。鉤爪で。鉤爪が紙を裂く。何も起こらない。{/i}"
@@ -45,7 +45,7 @@ translate japanese strings:
     new "委員会はアシュウィックに置かれる。議長はあなただ。"
 
     old "No quiero presidir nada."
-    new "何も議長したくない。"
+    new "何の議長も務めたくない。"
 
     old "No tiene que querer. Tiene que presidir. Eso es lo que tiene la paz: no la quieres, la presides."
     new "好きでなくてよい。務めるのだ。和平とはそういうものだ。望まず、ただ務める。"

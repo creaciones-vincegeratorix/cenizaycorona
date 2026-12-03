@@ -23,7 +23,7 @@ translate english strings:
     old "{i}El cuerpo se queda dormido veintidós años. Sera lo cuida veintidós años porque no se le ocurre nada mejor que cuidar y porque cuidar es quedarse quieta y ella se queda quieta muy bien.{/i}"
     new "{i}The body sleeps for twenty-two years. Sera tends it for twenty-two years because she can think of nothing better than tending, and because tending is keeping still, and she keeps still very well.{/i}"
 
-    old "{i}(Al año veintitrés, ya con canas, ya con la espada oxidada en la pared){/i} Bueno. Hoy no tampoco."
+    old "{i}(Al año veintitrés, ya con canas, ya con la espada oxidada en la pared){/i} Bueno. Hoy tampoco."
     new "{i}(in the twenty-third year, grey-haired now, the sword rusted on the wall){/i} Well. Not today either."
 
     old "{i}El cráter no hace ruido. El cráter nunca hace ruido.{/i}"

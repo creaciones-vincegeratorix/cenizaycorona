@@ -47,8 +47,8 @@ translate japanese strings:
 ## DUP (dedupe_tl.py, ya traducido en game/tl/japanese/scripts/arco_0/e1_1_celda_numero_4.rpy:71)     old "Gracias."
 ## DUP     new "ありがとう。"
 
-    old "No me des las gracias. Devórame. Es la regla."
-    new "礼は要らない。私を喰らえ。それが掟だ。"
+    old "No me des las gracias. Ahora te devoro. Es la regla."
+    new "礼は要らない。これからお前を喰らう。それが掟だ。"
 
     old "{i}Y aquí la regla se me atraganta. Devorar no es matar. Matar es limpio: un agujero, un hilo que se corta. Devorar es abrir, es meter la mano, es caliente, es un sabor a hierro y a hierba quemada, es un recuerdo que no es mío que entra por la boca.{/i}"
     new "{i}そしてここで掟が喉に詰まる。喰らいは殺しではない。殺しはきれいだ。穴が一つ、糸が一本切れるだけ。喰らいは裂くことだ。手を突っ込むことだ。熱い。鉄と焦げた草の味がする。私のものでない思い出が、口から入ってくる。{/i}"

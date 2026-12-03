@@ -26,7 +26,7 @@ label a3_e7_4:
 
     "El jefe" "Eberardo de Liria. La Coalición te reclama."
 
-    k "Ya no soy Eberardo."
+    ke "Ya no soy Eberardo."
 
     "El jefe" "Entrégate."
 
@@ -64,7 +64,7 @@ label a3_e7_4:
 
         "El jefe se limpia las manos y dice: «Un trámite menos». Y se va."
 
-        "Sera no llegó a tiempo. O llegó demasiado. Da igual: el resultado de los trámites que no se firman a tiempo es siempre el mismo. El final malo no es una muerte. Es una mesa vacía con dos sillas."
+        "Sera no llegó a tiempo. O llegó demasiado tarde. Da igual: el resultado de los trámites que no se firman a tiempo es siempre el mismo. El final malo no es una muerte. Es una mesa vacía con dos sillas."
 
     else:
 

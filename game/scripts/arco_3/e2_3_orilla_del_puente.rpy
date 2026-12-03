@@ -6,7 +6,7 @@ label a3_e2_3:
     scene bg a3_e2_3 with fade
     show fg sera at center with dissolve
 
-    "Sera se levanta. No desenvaina: la espada sale con un canto corto, un murmullo de viento."
+    "La mujer se levanta. No desenvaina: la espada sale con un canto corto, un murmullo de viento."
 
     "Hace un gesto con la mano libre, y el aire se vuelve denso, como agua. La magia del viento de la Orden del Grifo no hace fuegos: corta. Corta la ropa, corta la carne, corta el silencio."
 
@@ -14,7 +14,7 @@ label a3_e2_3:
 
     "Los cuervos de tres ojos levantan el vuelo, contando. El inquisidor reza, y el rezo se apaga con un sonido húmedo."
 
-    "Dura menos de un minuto. Cuando termina, Sera está de pie en el centro del puente, con la espada baja y la respiración tranquila, como si acabara de colocar una compra en la bolsa."
+    "Dura menos de un minuto. Cuando termina, la mujer está de pie en el centro del puente, con la espada baja y la respiración tranquila, como si acabara de colocar una compra en la bolsa."
 
     "Queda un cazador vivo. El grande. Está arrodillado, sin la ballesta, con una mano en el hombro. La mira con los ojos de un hombre que ha visto su propia muerte pasar de largo."
 
@@ -24,9 +24,9 @@ label a3_e2_3:
 
     sera "Nadie. Una mujer en un puente."
 
-    "El cazador se va cojeando. Sera se limpia la espada con un trozo de tela y se sienta de nuevo en el pretil, como si no hubiera pasado nada. Los cuervos vuelven a sus vergas."
+    "El cazador se va cojeando. La mujer se limpia la espada con un trozo de tela y se sienta de nuevo en el pretil, como si no hubiera pasado nada. Los cuervos vuelven a sus vergas."
 
-    k "Eso ha sido... limpio."
+    ke "Eso ha sido... limpio."
 
     sera "Eso ha sido sucio. Tú no has visto el agua."
 

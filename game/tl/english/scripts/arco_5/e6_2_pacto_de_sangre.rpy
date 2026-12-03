@@ -17,8 +17,8 @@ translate english strings:
     old "Comandante rendido"
     new "Surrendered Commander"
 
-    old "Padre. Nosotros entregamos. Con condiciones."
-    new "Father. We surrender. On terms."
+    old "Señor. Nos rendimos. Con condiciones."
+    new "My lord. We surrender. On terms."
 
     old "{i}Sentado en la silla del comandante, con el mazo entre las piernas, Kazuki responde.{/i}"
     new "{i}Sitting in the commander's chair, the mace between his knees, Kazuki answers.{/i}"

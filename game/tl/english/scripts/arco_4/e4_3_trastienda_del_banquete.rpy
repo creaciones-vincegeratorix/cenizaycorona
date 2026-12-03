@@ -61,3 +61,6 @@ translate english strings:
 
     old "Los Viejos ofrecen oro, pasajes y paciencia. También meten un espía en nuestra propia cama. Acepto el riesgo: todos los trámites tienen letra pequeña."
     new "The Old Ones offer gold, passage and patience. They also slip a spy into our own bed. I accept the risk: every formality comes with small print."
+
+    old "No.{#llano}"
+    new "No.{#llano}"

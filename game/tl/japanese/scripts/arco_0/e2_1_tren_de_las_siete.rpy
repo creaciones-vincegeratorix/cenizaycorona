@@ -5,8 +5,8 @@ translate japanese strings:
     old "Arco 0 · El tren de las 7:42"
     new "アーク0 · 7時42分の電車"
 
-    old "{i}El tren de las siete y cuarenta y dos, quince años antes.{/i}"
-    new "{i}7時42分の電車。15年前。{/i}"
+    old "{i}El tren de las siete y cuarenta y dos, tres años antes.{/i}"
+    new "{i}7時42分の電車。3年前。{/i}"
 
     old "{i}Un vagón de metro. Las 7:42 a. m. La luz blanca. El traqueteo rítmico. Todo el mundo de pie, con los ojos perdidos, con el móvil en la mano, con el hombro del de delante en la cara.{/i}"
     new "{i}地下鉄の車両。午前7時42分。白い光。規則正しいガタンガタン。全員立っている。視線は空ろ、手に携帯、前の人の肩が顔の前にある。{/i}"

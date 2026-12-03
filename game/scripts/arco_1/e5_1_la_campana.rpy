@@ -22,7 +22,7 @@ label a1_e5_1:
 
     eb_int "Confiesa. Pide perdón. La Madre perdona."
 
-    kn "Le contesto con la mente: la Madre no me conoce. Le contesto: yo ya me he confesado una vez, en un pasillo, ante un hombre con una aguja, y no me perdonaron."
+    kn "Le contesto con la mente: la Madre no me conoce. Le contesto: yo ya me he confesado una vez, en un pasillo, ante un hombre con una soga, y no me perdonaron."
 
     kn "Le contesto: tú reza, yo trato. La voz se apaga, ofendida, y el cuerpo se queda con las manos quietas, esperando órdenes."
 
@@ -38,7 +38,7 @@ label a1_e5_1:
 
     mara "Entonces vete. Y no vuelvas a decir mi nombre."
 
-    kn "Mara me perdona con el desprecio. Mara me echa con la puerta. Mara se queda con la corona rota, que le he robado. Mara se queda con la casa, con la mesa, con la cama fría de la niña. Mara se queda, y eso es peor que morirse: Mara se queda."
+    kn "Mara me perdona con el desprecio. Mara me echa con la puerta. Mara se queda sin la corona rota, que le he robado. Mara se queda con la casa, con la mesa, con la cama fría de la niña. Mara se queda, y eso es peor que morirse: Mara se queda."
 
     hide fg mara with dissolve
     return

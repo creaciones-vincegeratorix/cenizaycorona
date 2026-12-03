@@ -39,7 +39,7 @@ label a4_e1_3:
 
     vek "Gracias."
 
-    ke "No me des las gracias. Devórame. Es la regla."
+    ke "No me des las gracias. Ahora te devoro. Es la regla."
 
     "{i}Y aquí la regla se me atraganta. Devorar no es matar. Matar es limpio: un agujero, un hilo que se corta. Devorar es abrir, es meter la mano, es caliente, es un sabor a hierro y a hierba quemada, es un recuerdo que no es mío que entra por la boca.{/i}"
 

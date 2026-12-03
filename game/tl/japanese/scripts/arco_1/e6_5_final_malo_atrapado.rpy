@@ -9,13 +9,13 @@ translate japanese strings:
     new "{i}身体は敷居に留まる。身体がためらう。微笑みを試み、祈りを試み、もう一晩エベラルドであろうとする。言葉は黒く出てくる。中の台所の灯りが、ひとりでに揺らめく。{/i}"
 
     old "{i}Duran entra, con la lanza, sin prisa, porque los hombres honrados no tienen prisa. El cuerpo no corre. El cuerpo se deja atar. El cuerpo sube la escalera, entra en la casa, se sienta en la silla de la cabecera, en la cocina, y la casa se queda a oscuras, con la puerta abierta y la aldea mirando.{/i}"
-    new "{i}デュランが槍を持って入ってくる。急がない。正直者は急がないからだ。身体は走らない。身体は縛られる。身体ははしごを上り、家に入り、台所の上座の椅子に座る。家は闇のまま。扉は開き、村が見ている。{/i}"
+    new "{i}デュランが槍を持って入ってくる。急がない。正直者は急がないからだ。身体は走らない。身体は縛られる。身体は階段を上り、家に入り、台所の上座の椅子に座る。家は闇のまま。扉は開き、村が見ている。{/i}"
 
     old "La casa se convierte en la celda. La higuera, en la ventana, se convierte en los barrotes. El altar de la virgen, con sus velas, se convierte en el único testigo."
     new "家が牢になる。窓に見えるイチジクの木が、格子になる。蝋燭の灯る聖母の祭壇が、唯一の証人になる。"
 
-    old "Mara se sienta enfrente, con la corona rota, y no habla. Elena está en la plaza, con Duran, y no entra. Luz está en la cama, debajo de la sábana, y no se mueve. La casa me tiene. La casa me ha tenido antes que la horca."
-    new "マーラが壊れた王冠を抱えて向かいに座り、口を開かない。エレナは広場にいて、デュランと一緒で、入ってこない。ルスは寝台でシーツの下にいて、動かない。家が俺を捕らえている。家は絞首台より先に、俺を捕らえた。"
+    old "Mara se sienta enfrente, con las manos vacías, y no habla. Elena está en la plaza, con Duran, y no entra. Luz está en la cama, debajo de la sábana, y no se mueve. La casa me tiene. La casa me ha tenido antes que la horca."
+    new "マーラが空手のまま向かいに座り、口を開かない。エレナは広場にいて、デュランと一緒で、入ってこない。ルスは寝台でシーツの下にいて、動かない。家が俺を捕らえている。家は絞首台より先に、俺を捕らえた。"
 
     old "{i}Los días pasan. La guardia se releva. Old Marta pregunta. El vicario pregunta. El cuerpo responde con silencio, que es la respuesta que el cuerpo ha aprendido de mí. El cuerpo se lava las manos en la pila del patio, y el agua baja clara, y los guardias lo miran y se persignan.{/i}"
     new "{i}日が過ぎる。衛兵が交替する。老マルタが問う。代理司祭が問う。身体は沈黙で答える。身体が俺から学んだ答えだ。身体は庭の洗い場で手を洗い、水は澄んで流れ、衛兵はそれを見て十字を切る。{/i}"

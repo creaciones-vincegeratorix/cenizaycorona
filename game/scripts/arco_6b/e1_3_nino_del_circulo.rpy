@@ -42,7 +42,7 @@ label a6b_e1_3:
 
     ren "{i}(temblando, con las manos en la piedra){/i} Llegué tarde. Llegué tarde. Llegué tarde."
 
-    "{i}Liora baja al coro, con la espada desenvainada, y se interpone entre el niño y la criatura muerta. Kaede, la espadachín de la guardia, baja detrás de ella.{/i}"
+    "{i}Liora baja al coro, con la espada desenvainada, y se interpone entre el niño y la criatura muerta. Kadee, la espadachín de la guardia, baja detrás de ella.{/i}"
 
     "{i}Veyra se acerca al niño y le toma la muñeca. En la palma, una marca: un reloj sin manecillas, que gira solo.{/i}"
 

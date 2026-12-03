@@ -35,11 +35,11 @@ label a3_e5_2:
 
     "Sera negocia el paso con una pulsera de escamas. El viejo la mira a ella, no a mí. Me mira a mí de refilón, con sus ojos de arcilla, y dice algo que Sera no traduce."
 
-    k "¿Qué ha dicho?"
+    ke "¿Qué ha dicho?"
 
     sera "Nada. Una superstición de Migurd. Que los inquilinos no ven el agua."
 
-    k "¿Yo soy un inquilino?"
+    ke "¿Yo soy un inquilino?"
 
     sera "Aquí todos son inquilinos. Los Migurd creen que el mundo es una casa alquilada a los dioses. Y que los dioses van a subir el alquiler."
 

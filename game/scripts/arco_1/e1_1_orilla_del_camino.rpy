@@ -15,7 +15,7 @@ label a1_e1_1:
 
     kn "Después, la luz del pasillo se apagó por secciones, como un almacén al cerrar: primero el tubo de la derecha, luego el del centro, luego el de la izquierda."
 
-    kn "Y después la oscuridad, que no era oscuridad sino un negro con textura, con olor, con una máquina que latía y que no era mi corazón. Y después esto."
+    kn "Y después la oscuridad, que no era oscuridad sino un negro con textura, con olor, con una máquina que latía y que no era mi corazón, un techo de piedra entre fiebre y una voz que me llamaba Eberardo. Y después esto."
 
     kn "Esto es un techo de vigas. Esto es una mano que me toca. Esto es una boca que se mueve sobre mí y que dice palabras que no entiendo y que, sin embargo, el cuerpo sí entiende, porque el cuerpo llora."
 
@@ -33,7 +33,7 @@ label a1_e1_1:
 
     kn "No sé qué hago aquí. No sé qué es aquí. Solo sé que la boca que se ha movido no era la mía y que la mano que ha rezado no me ha pedido permiso."
 
-    "{i}La molinera habla y habla. El cuerpo asiente. El cuerpo responde. Las palabras salen de la garganta con una voz gastada, de hombre de cuarenta años, una voz que no he estrenado.{/i}"
+    "{i}La molinera habla y habla. El cuerpo asiente. El cuerpo responde. Las palabras salen de la garganta con una voz gastada, de hombre de cuarenta años, la misma voz rota que oí en la fiebre.{/i}"
 
     "La molinera" "Tres días ha estado malo, padre. El camino, la fiebre. La mula lo trajo sola. El niño del molino está peor; si el padre puede..."
 

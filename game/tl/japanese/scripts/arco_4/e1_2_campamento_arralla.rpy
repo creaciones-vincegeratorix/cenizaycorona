@@ -39,7 +39,7 @@ translate japanese strings:
     new "{i}火のそばに積まれた骨を指す。{/i}"
 
     old "Es de mi hijo. Llegó hace tres lunas, más fuerte que yo, y me mandó. Yo le dejé mandar. Luego llegó otro, más fuerte que él, y le mandó a él. Luego yo volví."
-    new "息子のだ。3ヶ月前に来た。わしより強くて、わしを従えた。わしは従えた。次に別の奴が来た。息子より強くて、息子を従えた。それからわしが戻った。"
+    new "息子のだ。3ヶ月前に来た。わしより強くて、わしを従えた。わしは従った。次に別の奴が来た。息子より強くて、息子を従えた。それからわしが戻った。"
 
     old "Así, durante cuatrocientos años. No hay rey. Hay una fila. La fila avanza cuando alguien empuja."
     new "そうして400年だ。王はおらん。列があるだけだ。誰かが押したとき、列は進む。"

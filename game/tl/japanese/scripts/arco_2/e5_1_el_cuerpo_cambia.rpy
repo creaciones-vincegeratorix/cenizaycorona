@@ -15,7 +15,7 @@ translate japanese strings:
     new "身体が変わる。目を開ける前に分かる。起き抜けに。胸に新しい重み。水では癒せない渇き。寒さではない指の冷たさ。目を開ける。"
 
     old "Las ojeras de Eberardo, que ya eran profundas, ahora son dos pozos, dos pozos con un fondo que no se ve. La piel, que era de un hombre de pueblo, ahora es de un hombre de cripta. La boca sabe a cobre."
-    new "エベラルドの隈は元から深いが、今は2つの井戸だ。底の見えない2つの井戸。肌は村人の肌だったが、今は納骨堂の男の肌だ。口の中が青銅の味だ。"
+    new "エベラルドの隈は元から深いが、今は2つの井戸だ。底の見えない2つの井戸。肌は村人の肌だったが、今は納骨堂の男の肌だ。口の中が銅の味だ。"
 
     old "Y el maná: el maná es un hilo que antes era una grieta y ahora es una herida, y la herida pide. Pide. Pide más luz, más sangre, más corazón, más. El cuerpo de un sanador es un depósito; el cuerpo de un devorador es un pozo sin fondo."
     new "そして魔力。魔力は筋だった。以前は亀裂だった。今は傷だ。傷が欲しがる。欲しがる。もっと光を、もっと血を、もっと心臓を、もっと。治し屋の身体は貯蔵だ。喰らいし者の身体は底なしの井戸だ。"

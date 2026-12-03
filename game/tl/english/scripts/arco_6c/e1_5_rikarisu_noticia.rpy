@@ -23,8 +23,8 @@ translate english strings:
     old "Nota: el héroe ha muerto a las doce y cuarto. Nota: la princesa no ha llorado. Nota: la capitana ha dado la orden de retirada."
     new "Note: the hero died at quarter past twelve. Note: the princess did not cry. Note: the captain gave the order to retreat."
 
-    old "Nota: la Coalición ha perdido cuatro mil efectivos y la esperanza. Nota: la esperanza no se pesa, pero pesa."
-    new "Note: the Coalition has lost four thousand effectives and its hope. Note: hope cannot be weighed, but it weighs."
+    old "Nota: la Coalición ha perdido cuatrocientos doce efectivos y la esperanza. Nota: la esperanza no se pesa, pero pesa."
+    new "Note: the Coalition has lost four hundred and twelve effectives and its hope. Note: hope cannot be weighed, but it weighs."
 
     old "¿Qué hacemos, mi señor?"
     new "What do we do, my lord?"

@@ -14,7 +14,7 @@ translate japanese strings:
     old "El monstruo entra por el lado del puerto, porque los monstruos que entran en Ashwick entran por donde huele a pescado, que es el olor que más se parece al de su cueva."
     new "魔物は港の側から入ってくる。アシュウィックに入ってくる魔物は、魚の匂いのする方から入る。巣穴の匂いに一番近いからだ。"
 
-    old "Es un garm de rango C, un bicho de cuatro patas con la espalda de escamas y la cabeza de caballo podrido, y viene arrastrando una cadena de un barco, una cadena que se le ha clavado en la pata y que arrastra y suena, suena, suena, como un reloj de pendiente."
+    old "Es un garm de rango C, un bicho de cuatro patas con la espalda de escamas y la cabeza de caballo podrido, y viene arrastrando una cadena de un barco, una cadena que se le ha clavado en la pata y que arrastra y suena, suena, suena, como un reloj de péndulo."
     new "C級のガルムだ。4本脚の獣。背は鱗。頭は腐った馬のよう。船の鎖を引きずっている。脚に食い込んだ鎖。引きずり、鳴る、鳴る、鳴る。振り子時計のように。"
 
     old "La gente grita. Los tratantes gritan. Los guardias gritan. El garm no grita. El garm tiene hambre, y el hambre no grita: muerde."
@@ -32,7 +32,7 @@ translate japanese strings:
     old "Nota: el garm es rango C. Un C es un problema serio para cuatro F y un D. Un C es un problema mediano para dos B. Un C es un problema pequeño para un A."
     new "記録：ガルムはC級。C級はF級4人とD級1人には深刻な問題だ。B級2人には中程度の問題。A級1人には小さな問題。"
 
-    old "Para mí, que soy un F con un cuerpo prestado y una arte prohibida que no domina, un C es un problema grande."
+    old "Para mí, que soy un F con un cuerpo prestado y un arte prohibido que no domina, un C es un problema grande."
     new "借りものの身体と、使いこなせない禁呪を持つF級である俺には、C級は大きな問題だ。"
 
     old "Un C es la excusa perfecta para que la ciudad se vacíe, para que el gremio se ocupe, para que la caravana de Corvin salga con la ciudad distraída. Un C es una puerta. Las puertas se abren."

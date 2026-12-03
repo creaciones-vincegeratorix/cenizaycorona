@@ -17,8 +17,8 @@ translate japanese strings:
     old "Después, la luz del pasillo se apagó por secciones, como un almacén al cerrar: primero el tubo de la derecha, luego el del centro, luego el de la izquierda."
     new "それから、廊下の灯りは区画ごとに消えていった。閉店する倉庫のようだ。まず右の蛍光灯、次に中央、次に左。"
 
-    old "Y después la oscuridad, que no era oscuridad sino un negro con textura, con olor, con una máquina que latía y que no era mi corazón. Y después esto."
-    new "そして闇。闇ではなく、質感と匂いのある黒で、鼓動する機械のいた黒だ。あれは俺の心臓ではない。そしてそのあと、これだ。"
+    old "Y después la oscuridad, que no era oscuridad sino un negro con textura, con olor, con una máquina que latía y que no era mi corazón, un techo de piedra entre fiebre y una voz que me llamaba Eberardo. Y después esto."
+    new "そして闇。闇ではなく、質感と匂いのある黒で、鼓動する機械のいた黒だ。あれは俺の心臓ではない。熱の中で見た石の天井と、エベラルドと呼ぶ声。そしてそのあと、これだ。"
 
     old "Esto es un techo de vigas. Esto es una mano que me toca. Esto es una boca que se mueve sobre mí y que dice palabras que no entiendo y que, sin embargo, el cuerpo sí entiende, porque el cuerpo llora."
     new "これは梁の天井だ。これは俺に触れる手だ。これは俺の上で動く口で、意味のわからない言葉を発している。だが身体には分かる。身体が泣いているからだ。"
@@ -47,8 +47,8 @@ translate japanese strings:
     old "No sé qué hago aquí. No sé qué es aquí. Solo sé que la boca que se ha movido no era la mía y que la mano que ha rezado no me ha pedido permiso."
     new "なぜここにいるのかはわからない。ここが何なのかもわからない。動いた口が俺のものではなかったこと。祈った手が俺の許可を求めなかったこと。それだけはわかっている。"
 
-    old "{i}La molinera habla y habla. El cuerpo asiente. El cuerpo responde. Las palabras salen de la garganta con una voz gastada, de hombre de cuarenta años, una voz que no he estrenado.{/i}"
-    new "{i}粉屋の女房がしゃべり続ける。身体は頷く。身体が答える。言葉が喉から出る。擦り切れた声で。40歳の男の声で。俺の一度も使っていない声で。{/i}"
+    old "{i}La molinera habla y habla. El cuerpo asiente. El cuerpo responde. Las palabras salen de la garganta con una voz gastada, de hombre de cuarenta años, la misma voz rota que oí en la fiebre.{/i}"
+    new "{i}粉屋の女房がしゃべり続ける。身体は頷く。身体が答える。言葉が喉から出る。擦り切れた声で。40歳の男の声で。熱の中で聞いたあの嗄れた声と同じ声で。{/i}"
 
     old "Tres días ha estado malo, padre. El camino, la fiebre. La mula lo trajo sola. El niño del molino está peor; si el padre puede..."
     new "3日もお悪しかったのです、神父様。道の労れと、熱で。ラバ一頭でお戻りになりました。粉屋の子はもっと悪いのです。お力添えをいただけるなら……"

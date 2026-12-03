@@ -28,7 +28,7 @@ label a0_e1_2:
 
     "{i}Kazuki firma.{/i}"
 
-    k "Gracias."
+    k "Gracias.{#formal}"
 
     "{i}Ella pregunta sin levantar la vista.{/i}"
 
@@ -68,7 +68,7 @@ label a0_e1_2:
 
     "Funcionaria" "Las nueve y cinco."
 
-    k "Gracias."
+    k "Gracias.{#formal}"
 
     "{i}Se levanta.{/i}"
 

@@ -27,7 +27,7 @@ label a6_e4_1:
 
     sera "{i}(pasado un rato){/i} ¿Sabes lo que me gusta de ti?"
 
-    kv "No."
+    kv "No.{#llano}"
 
     sera "Que nunca me tuviste lástima. Que me miraste como se mira a una cosa. Y yo estaba tan cansada de que me mirasen como a una persona."
 

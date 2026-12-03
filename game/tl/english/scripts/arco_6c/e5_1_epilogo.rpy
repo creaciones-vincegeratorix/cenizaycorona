@@ -50,8 +50,8 @@ translate english strings:
     old "{i}Sera se sienta en el dintel, con las piernas fuera, y mira el valle. El valle es verde. El verde es un color que no perdona: crece sobre la ceniza como si nada.{/i}"
     new "{i}Sera sits on the threshold, her legs hanging out, and looks at the valley. The valley is green. Green is a color that does not forgive: it grows over the ash as if nothing had happened.{/i}"
 
-    old "No sé por quién lloré. Todavía. A veces me despierto y la almohada está húmeda y no sé si es por él, por mí, por la niña que fui, por la que no cogí la mano, por el mundo."
-    new "I do not know whom I cried for. I still do not. Sometimes I wake and the pillow is damp and I do not know whether it is for him, for me, for the girl I was, for the one whose hand I did not take, for the world."
+    old "No sé por quién lloré. Todavía. A veces me despierto y la almohada está húmeda y no sé si es por él, por mí, por la niña que fui, por la que no me cogió la mano, por el mundo."
+    new "I do not know whom I cried for. I still do not. Sometimes I wake and the pillow is damp and I do not know whether it is for him, for me, for the girl I was, for the one who would not take my hand, for the world."
 
     old "No lo sé. No lo sabré. Eso es lo que tiene llorar sin saber: no se puede firmar. No se puede archivar. Solo se puede dejar que pase."
     new "I do not know. I will never know. That is what crying without knowing is like: it cannot be signed. It cannot be filed. You can only let it happen."

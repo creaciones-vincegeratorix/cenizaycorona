@@ -13,7 +13,7 @@ label a2_e3_2:
     kn "Hay que apartar a dos para verlo. Lo veo. Y ahí está."
     kn "La cara. Mi cara. La cara del cuerpo, la de Eberardo, la del cartel del poste, pero mejor dibujada, con la barba cuidada y los ojos de un hombre que ha visto algo que no debía."
     kn "Debajo, la letra de Dagna, que escribe claro porque anota: {b}EBERARDO DE LIRIA. POSEÍDO POR DEMONIO. ASESINO. PELIGROSO. NO ACERCARSE. RECOMPENSA: 50 CORONAS VIVO; 25 MUERTO.{/b} Y debajo, más pequeña: {i}La Iglesia de Milis requiere el cuerpo para purificación. La guardia de la Coalición requiere la cabeza para ejemplo.{/i}"
-    kn "La recompensa llega tarde. Llega con seis días de retraso, con la cera todavía blanda, con el jinete que no se ha lavado. Llega cuando ya estoy registrado como Tomás, sanador, rango F. Llega cuando ya he curado a media plaza."
+    kn "La recompensa llega tarde. Llega con seis días de retraso, con la cera todavía blanda, con el jinete que no se ha lavado. Llega cuando ya estoy registrado como Tomás, sanador, rango F. Llega cuando ya he empezado a moverme por la ciudad."
     kn "Llega cuando ya tengo monedas en la alforja y un espejo de latón que me mira con cara de otro. La recompensa llega tarde, que es la única manera en que las recompensas llegan: tarde, cuando ya te has acostumbrado a no verlas."
     kn "Apunta. Cara. Cincuenta vivo, veinticinco muerto. La Iglesia quiere el cuerpo para purificarlo, que es una manera elegante de decir que lo van a quemar."
     kn "La Coalición quiere la cabeza para ejemplo, que es una manera elegante de decir que la van a poner en una pica. Las dos quieren lo mismo: que el expediente se cierre. Y yo soy el expediente."

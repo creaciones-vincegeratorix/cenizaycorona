@@ -47,7 +47,7 @@ label a6b_e4_5:
 
     k "{i}(con la voz que se le apaga, sin demonio, sin oficina, solo un hombre){/i} Oh. Oh. Ya veo."
 
-    "{i}Ren se levanta. La espada de Kaede está en el suelo, junto al trono. La coge. No la sostiene bien: la sostiene con las dos manos, como la sostuvo la primera noche, torpe, mala, y sin embargo la sostiene.{/i}"
+    "{i}Ren se levanta. La espada de Kadee está en el suelo, junto al trono. La coge. No la sostiene bien: la sostiene con las dos manos, como la sostuvo la primera noche, torpe, mala, y sin embargo la sostiene.{/i}"
 
     ren "{i}(con la voz rota){/i} No te voy a dar un discurso. No tengo discursos. Solo tengo esto."
 

@@ -69,4 +69,4 @@ translate japanese strings:
     new "その必要はない。もう殺されている。"
 
     old "Dagna anota. Dagna siempre anota. Me da una ficha de cobre con una F grabada. La ficha pesa menos que una moneda y más que una vida. Estoy registrado. Estoy dentro. Estoy en un expediente."
-    new "ダグナは記録する。ダグナはいつも記録する。Fの刻印がある真鍮の札を渡される。札は貨幣より軽く、人生より重い。登録された。中に入った。書類に入った。"
+    new "ダグナは記録する。ダグナはいつも記録する。Fの刻印がある銅の札を渡される。札は貨幣より軽く、人生より重い。登録された。中に入った。書類に入った。"

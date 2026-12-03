@@ -11,10 +11,10 @@ translate english strings:
     old "Capitán"
     new "Captain"
 
-    old "{i}(Sin odio, con oficio){/i} Padre. Baje los brazos. Cuesta lo mismo viva que muerto."
+    old "{i}(Sin odio, con oficio){/i} Padre. Baje los brazos. Cuesta lo mismo vivo que muerto."
     new "{i}(without hate, professionally){/i} Father. Lower your arms. It pays the same, alive or dead."
 
-    old "Viva. Muerto. Lo ponen en singular y en plural y en todas las formas posibles porque en este mundo la gramática de la muerte es la única que se estudia bien."
+    old "Vivo. Muerto. Lo ponen en singular y en plural y en todas las formas posibles porque en este mundo la gramática de la muerte es la única que se estudia bien."
     new "Alive. Dead. They put it in the singular and the plural and every possible form, because in this world the grammar of death is the only grammar anybody studies properly."
 
     old "{i}Intenta devorar. Falla. La sangre de demonio a medio comer se le revuelve y le ciega un ojo desde dentro.{/i}"
@@ -41,7 +41,7 @@ translate english strings:
     old "{i}(Bajito){/i} No te mueras. No te mueras ahora. Todavía no."
     new "{i}(quietly){/i} Don't die. Don't die now. Not yet."
 
-    old "Todavía no. Como si hubiera un horario para las cosas de estas. Como si la muerte fuese una cita que se puede mover."
+    old "Todavía no. Como si hubiera un horario para cosas como estas. Como si la muerte fuese una cita que se puede mover."
     new "Not yet. As if there were a schedule for things like this. As if death were an appointment that can be moved."
 
     old "{i}Pero esta vez sí lo es. Esta vez la muerte espera. Y la espada que entró antes entró en el hígado, que es un órgano que tarda.{/i}"

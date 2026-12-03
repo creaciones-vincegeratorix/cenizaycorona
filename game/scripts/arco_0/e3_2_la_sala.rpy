@@ -32,7 +32,7 @@ label a0_e3_2:
 
     "{i}Pienso que esta cuerda ha colgado de otros, que esta cuerda ha hecho su trabajo, que esta cuerda no tiene culpa, que la culpa no está en la cuerda, que la culpa está en la cifra, en los cinco, en mí.{/i}"
 
-    k "Gracias."
+    k "Gracias.{#formal}"
 
     "Sacerdote laico" "¿Quiere rezar?"
 

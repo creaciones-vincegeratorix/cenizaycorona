@@ -54,7 +54,7 @@ translate japanese strings:
     new "ここに慈悲はない。作法がある。老人は残酷ではない。効率的だ。教会の慈悲よりましだ。教会は主の祈りを唱えながら殺す。"
 
     old "Sera negocia el paso con una pulsera de escamas. El viejo la mira a ella, no a mí. Me mira a mí de refilón, con sus ojos de arcilla, y dice algo que Sera no traduce."
-    new "セラは鱗の腕輪で通行を買い取る。老人は私ではなく彼女を見る。そして粘土の目でちらりと私を見て、セラが訳さない何かを言う。"
+    new "セラは鱗の腕輪で通行を買い取る。老人は俺ではなく彼女を見る。そして粘土の目でちらりと俺を見て、セラが訳さない何かを言う。"
 
     old "¿Qué ha dicho?"
     new "何と言った？"
@@ -63,7 +63,7 @@ translate japanese strings:
     new "何でもない。ミグルドの迷信だ。下宿人は水が見えん、と。"
 
     old "¿Yo soy un inquilino?"
-    new "私が下宿人？"
+    new "俺が下宿人？"
 
     old "Aquí todos son inquilinos. Los Migurd creen que el mundo es una casa alquilada a los dioses. Y que los dioses van a subir el alquiler."
     new "ここでは全員が下宿人だ。ミグルドは、世界は神々から借りた家だと思っている。そして神々が家賃を上げるつもりだ、とも。"

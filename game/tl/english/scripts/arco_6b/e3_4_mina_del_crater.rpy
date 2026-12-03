@@ -47,11 +47,11 @@ translate english strings:
     old "{i}Se levanta. Sale. En la entrada, se apoya en la pared y se queda quieta un rato. No llora. No puede. Lleva un año sin llorar y ya no sabe cómo se hace.{/i}"
     new "{i}She stands. Goes out. At the entrance she leans against the wall and stays still a while. She does not cry. She cannot. She has not cried in a year and no longer knows how it is done.{/i}"
 
-    old "{i}Ren entra con Kaede. Ve a los niños. Se arrodilla. Abre el reloj.{/i}"
+    old "{i}Ren entra con Kadee. Ve a los niños. Se arrodilla. Abre el reloj.{/i}"
     new "{i}Ren comes in with Kadee. He sees the children. He kneels. Opens the watch.{/i}"
 
-    old "{i}(bajo){/i} Puedo. Puedo devolverles... el miedo. El miedo es un recuerdo. Puedo rebobinarlo."
-    new "{i}(low){/i} I can. I can give them back... the fear. Fear is a memory. I can rewind it."
+    old "{i}(bajo){/i} Puedo. Puedo quitarles... el miedo. El miedo es un recuerdo. Puedo rebobinarlo."
+    new "{i}(low){/i} I can. I can take away... their fear. Fear is a memory. I can rewind it."
 
 ## DUP (dedupe_tl.py, ya traducido en game/tl/english/scripts/arco_0/e3_1_corredor_de_la_muerte.rpy:41)     old "No."
 ## DUP     new "No."
@@ -68,13 +68,13 @@ translate english strings:
     old "{i}(con una sonrisa pequeña){/i} Eres un niño con un reloj. Es peor. Y es mejor."
     new "{i}(with a small smile){/i} You're a boy with a watch. It's worse. And it's better."
 
-    old "{i}Esa noche, Dario muere. No hay sangre: simplemente se queda quieto, con los dedos en el aire, a mitad de \"siete\". Aya lo sienta en la cama, le cierra los ojos, le coge la mano. No dice nada.{/i}"
-    new "{i}That night, Dario dies. There is no blood: he simply goes still, his fingers in the air, halfway through “seven”. Aya sits him on the bed, closes his eyes, takes his hand. She says nothing.{/i}"
+    old "{i}Esa noche, muere uno de los viejos de la mina. No hay sangre: simplemente se queda quieto, con los dedos en el aire, a mitad de \"siete\". Dario se queda mirando, contando bajito. Aya le cierra los ojos al muerto, le coge la mano. No dice nada.{/i}"
+    new "{i}That night, one of the old men from the mine dies. There is no blood: he simply goes still, his fingers in the air, halfway through “seven”. Dario watches, counting under his breath. Aya closes the dead man's eyes, takes his hand. She says nothing.{/i}"
 
-    old "{i}Al día siguiente, lo entierra detrás de la mina, con los otros. No hay ataúd. Hay una losa de madera con su nombre, que Aya escribe con un carbón.{/i}"
-    new "{i}The next day, she buries him behind the mine with the others. There is no coffin. There is a wooden slab with his name, which Aya writes with a piece of charcoal.{/i}"
+    old "{i}Al día siguiente, lo entierran detrás de la mina, con los otros cuarenta y tres. No hay ataúd. Hay una losa de madera con su nombre, que Aya escribe con un carbón.{/i}"
+    new "{i}The next day, they bury him behind the mine with the other forty-three. There is no coffin. There is a wooden slab with his name, which Aya writes with a piece of charcoal.{/i}"
 
-    old "{i}Ren ayuda a cavar. La pala le corta las manos. No dice nada. Kaede le venda las manos.{/i}"
+    old "{i}Ren ayuda a cavar. La pala le corta las manos. No dice nada. Kadee le venda las manos.{/i}"
     new "{i}Ren helps dig. The shovel cuts his hands. He says nothing. Kadee bandages his hands.{/i}"
 
     old "Cada tumba es un segundo que no vas a poder rebobinar."

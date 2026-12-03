@@ -7,7 +7,7 @@ label a2_e4_2:
 
     "{i}El rincón del mercado, detrás de los puestos de pescado. El garm pasa a diez pasos. Huele a sal y a sangre.{/i}"
     show fg eberardo_poseido at center with dissolve
-    kn "Esto no estaba en el plan. El plan era: caravana, sur, mar, nombres nuevos, trámites. El plan no incluye una arte prohibida que no domino."
+    kn "Esto no estaba en el plan. El plan era: caravana, sur, mar, nombres nuevos, trámites. El plan no incluye un arte prohibido que no domino."
     kn "Pero el cuerpo se ha quedado quieto, y en la quietud del cuerpo hay una palabra que no es de Eberardo y no es mía, una palabra que sabe a sangre y a bronce, y la palabra es: {i}devorar{/i}. No la digo yo."
     kn "La dice el cuerpo, o la dice algo que está por debajo del cuerpo, algo que vino conmigo cuando crucé el umbral y que ha estado dormido, esperando a que algo muera cerca."
     kn "El garm pasa a diez pasos. La cadena arrastra. Un guardia le clava una lanza en el flanco y el garm se gira y se lo lleva por delante. Sangre."

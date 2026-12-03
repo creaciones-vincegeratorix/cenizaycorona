@@ -62,8 +62,8 @@ translate english strings:
     old "Entregarse para que la dejen a ella"
     new "Give yourself up so they let her go"
 
-    old "Te adelantas para que la recompensa te separe de ella, pero Sera no lo permite."
-    new "You step forward so that the bounty will separate you from her, but Sera does not allow it."
+    old "Te adelantas para que la recompensa te separe de ella, pero ella no lo permite."
+    new "You step forward so that the bounty will separate you from her, but she does not allow it."
 
     old "Su espada canta en el viento y abre paso hacia el otro lado del canal."
     new "Her sword sings in the wind and cuts a path to the other side of the canal."

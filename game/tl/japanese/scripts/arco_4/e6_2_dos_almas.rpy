@@ -18,7 +18,7 @@ translate japanese strings:
     new "{i}ヴォルガスの身体が震える。内は熱く、外は冷たい。暖炉に火が入ったまま窓を開け放った家のようだ。{/i}"
 
     old "Kazuki Tōdō. Veintisiete años. Archivador. Condenado por cinco. Ejecutado."
-    new "トウドウ・カズキ。27歳。書類係。5によって断罪。執行済み。"
+    new "トウドウ・カズキ。27歳。書類係。5人の件で断罪。執行済み。"
 
     old "{i}Y ahora la tercera parte. Y la tercera parte es la más difícil porque consiste en querer ir, y uno no quiere ir a un cuerpo que huele a ceniza y que tiene quinientos años y que ha matado a su propio hijo.{/i}"
     new "{i}次は3番目の部分。最も難しい。行かねばならぬと願うことだからだ。灰の匂いがする身体へは行きたくない。500歳で、実の息子を殺した身体へは。{/i}"

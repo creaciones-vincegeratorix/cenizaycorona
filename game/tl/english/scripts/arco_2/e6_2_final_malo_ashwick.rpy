@@ -53,7 +53,7 @@ translate english strings:
     old "Hay un cadalso de madera, con una escalera y una soga, y un sacerdote de la Iglesia que reza por mi alma, y un verdugo que afila, y un cartel nuevo, con mi cara, con el número subido: {b}100 CORONAS{/b}. Cien coronas. El doble."
     new "There is a wooden scaffold, with a ladder and a rope, and a priest of the Church praying for my soul, and a headsman sharpening, and a new poster, with my face, with the figure raised: {b}100 CROWNS{/b}. A hundred crowns. Double."
 
-    old "Alguien los ha pagado ya por adelantado. Alguien ha comprado mi cabeza antes de que sea mía. Eso es Ashwick: te compran antes de venderte."
+    old "Alguien las ha pagado ya por adelantado. Alguien ha comprado mi cabeza antes de que sea mía. Eso es Ashwick: te compran antes de venderte."
     new "Someone has already paid in advance. Someone bought my head before it was mine to sell. That is Ashwick: they buy you before they sell you."
 
     old "La gente lanza cosas. Una verdura podrida. Un hueso. Un grito. La madre del corral está en primera fila, con la niña contra el pecho, y la niña mira, y la niña no llora, que es lo peor: que no llore. Yo subo la escalera. La escalera cruje."

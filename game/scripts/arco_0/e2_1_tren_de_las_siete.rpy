@@ -6,7 +6,7 @@ label a0_e2_1:
     $ save_name = _("Arco 0 · El tren de las 7:42")
     scene bg a0_e2_1 with fade
 
-    "{i}El tren de las siete y cuarenta y dos, quince años antes.{/i}"
+    "{i}El tren de las siete y cuarenta y dos, tres años antes.{/i}"
 
     "{i}Un vagón de metro. Las 7:42 a. m. La luz blanca. El traqueteo rítmico. Todo el mundo de pie, con los ojos perdidos, con el móvil en la mano, con el hombro del de delante en la cara.{/i}"
 

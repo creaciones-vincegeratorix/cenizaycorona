@@ -62,7 +62,7 @@ translate japanese strings:
     old "{i}(con la voz que se le apaga, sin demonio, sin oficina, solo un hombre){/i} Oh. Oh. Ya veo."
     new "{i}（声が消えかかって。魔族でもなく、事務員でもなく、ただの男として）{/i}……あ。……ああ。そうか。"
 
-    old "{i}Ren se levanta. La espada de Kaede está en el suelo, junto al trono. La coge. No la sostiene bien: la sostiene con las dos manos, como la sostuvo la primera noche, torpe, mala, y sin embargo la sostiene.{/i}"
+    old "{i}Ren se levanta. La espada de Kadee está en el suelo, junto al trono. La coge. No la sostiene bien: la sostiene con las dos manos, como la sostuvo la primera noche, torpe, mala, y sin embargo la sostiene.{/i}"
     new "{i}レンが立ち上がる。カディの剣が玉座の脇の床にある。拾い上げる。上手く持てない。両手で持つ。最初の夜と同じように。不器用に、下手に。それでも、握り続けている。{/i}"
 
     old "{i}(con la voz rota){/i} No te voy a dar un discurso. No tengo discursos. Solo tengo esto."

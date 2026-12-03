@@ -19,7 +19,7 @@ label a1_e1_4:
 
     eb_int "No toques."
 
-    kn "Dos palabras. Una orden y un nombre. No toques a quién. No toques nada. No toques a los niños. La voz lo dice en un susurro que no sé si he oído o si me lo he inventado."
+    kn "Dos palabras. Una orden sin nombre. No toques a quién. No toques nada. No toques a los niños. La voz lo dice en un susurro que no sé si he oído o si me lo he inventado."
 
     kn "Da igual. Anoto: el inquilino tiene miedo. Los trámites se aceleran cuando el anterior tiene miedo."
 

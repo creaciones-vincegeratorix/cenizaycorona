@@ -16,13 +16,13 @@ label a5_e1_1:
 
     kn "Pienso eso antes de pensar nada piadoso, y la primera voz que me sale no es la mía. Es la de él: una cadencia lenta, educada, de anfitrión."
 
-    kn "El cuerpo recuerda la cortesía aunque el alma haya cambiado de inquilino. A veces, cuando me siento en la losa, la columna se endereza sola y las manos, estas manos de dos metros y medio con garras negras, se cruzan sobre las rodillas con una delicadeza horrible."
+    kn "El cuerpo recuerda la cortesía aunque el alma haya cambiado de inquilino. A veces, cuando me siento en la losa, la columna se endereza sola y las manos, estas manos de un cuerpo de tres metros, con garras negras, se cruzan sobre las rodillas con una delicadeza horrible."
 
     kn "Otras veces la boca sonríe antes de que yo decida sonreír. Lo llamo el inquilino. No responde. Solo deja muecas."
 
     kn "Me miro las palmas. Escamas frías. Venas que brillan cuando el maná sube."
 
-    kn "Cuarenta años de oficinista en Tokio, veintisiete de ellos contando papeles, y ahora cuento otra cosa: granos, carros, bocas, cadenas, corazones. Un trámite es un trámite. Cambia el membrete y poco más."
+    kn "Veintisiete años de vida en Tokio, los últimos contando papeles, y ahora cuento otra cosa: granos, carros, bocas, cadenas, corazones. Un trámite es un trámite. Cambia el membrete y poco más."
 
     kn "El alma de Eberardo no está aquí. Lo digo porque a veces busco su voz, el sacerdote que fue mi primera casa, la costumbre de bendecir el pan y la frente. No está. Se quedó en un cuerpo que abandoné cuando dejó de servir."
 
@@ -45,7 +45,7 @@ label a5_e1_1:
 
     sera "¿Señor?"
 
-    kv "Si Zarn me habla de prudencia, tú me miras. Si me mira, yo recuerdo por qué estoy aquí."
+    kv "Si Zarn me habla de prudencia, tú me miras. Si me miras, yo recuerdo por qué estoy aquí."
 
     "{i}Una sonrisa rota cruza su rostro, de demonio y de otra cosa más vieja.{/i}"
 

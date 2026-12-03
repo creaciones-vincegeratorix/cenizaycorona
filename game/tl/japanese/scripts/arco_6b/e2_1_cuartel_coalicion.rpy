@@ -44,7 +44,7 @@ translate japanese strings:
     old "No lo hagas más."
     new "もう、するな。"
 
-    old "{i}Kaede, veinte años, el pelo corto, una cicatriz que le cruza la mejilla izquierda desde la oreja hasta la comisura. Lleva la espada al costado, no a la espalda: una espadachín de verdad, que sabe que la espalda es para los muertos.{/i}"
+    old "{i}Kadee, veinte años, el pelo corto, una cicatriz que le cruza la mejilla izquierda desde la oreja hasta la comisura. Lleva la espada al costado, no a la espalda: una espadachín de verdad, que sabe que la espalda es para los muertos.{/i}"
     new "{i}カディ。20歳。短髪。左頬に耳から口角まで走る傷。剣は背中でなく腰に佩く。本物の剣士だ。背中に佩くのは死者だけだと知っている。{/i}"
 
     old "{i}(escondiendo la taza){/i} No he hecho nada."
@@ -65,7 +65,7 @@ translate japanese strings:
     old "No. Voy a enseñarte a sostener la espada. Si vas a morir, que sea con la empuñadura en la mano y no con el reloj."
     new "いや。剣の持ち方を教えてやる。死ぬのなら、時計じゃなく、柄を握って死ね。"
 
-    old "{i}Le pone la espada en la mano. Le corrige los dedos. La postura. El peso. Ren es malo. Malísimo. Se equivoca con los pies, con los hombros, con la respiración. Kaede no se ríe. Solo corrige.{/i}"
+    old "{i}Le pone la espada en la mano. Le corrige los dedos. La postura. El peso. Ren es malo. Malísimo. Se equivoca con los pies, con los hombros, con la respiración. Kadee no se ríe. Solo corrige.{/i}"
     new "{i}剣を手に握らせる。指の位置を直す。構えを直す。重心を直す。レンは下手だ。とても下手だ。足も、肩も、呼吸も間違っている。カディは笑わない。直すだけだ。{/i}"
 
     old "¿Por qué me proteges?"

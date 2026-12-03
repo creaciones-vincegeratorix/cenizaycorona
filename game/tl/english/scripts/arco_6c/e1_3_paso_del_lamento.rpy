@@ -83,7 +83,7 @@ translate english strings:
     old "No estoy llorando. Estoy furiosa. Es distinto."
     new "I am not crying. I am furious. It is different."
 
-    old "Hacedme el favor: no te cases con nadie que no pueda llegar a casa."
+    old "Hazme el favor: no te cases con nadie que no pueda llegar a casa."
     new "Do me a favor: do not marry anyone who cannot make it home."
 
     old "{i}Entra en el círculo. El zumbido para. Hay un silencio tan grande que se oye la lluvia de hace tres horas.{/i}"
@@ -110,7 +110,7 @@ translate english strings:
     old "¡Ren!"
     new "Ren!"
 
-    old "No tengo a nadie a quién decírselo. Bien."
+    old "No tengo a nadie a quien decírselo. Bien."
     new "There is no one for me to say it to. Good."
 
     old "{i}Se cae de lado. El barro le llena la boca. La princesa se suelta y corre; Brune la sujeta, y la sujeta bien, y ese es el gesto más cruel de toda la guerra.{/i}"

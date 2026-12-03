@@ -6,7 +6,7 @@ label a5_e1_3:
     $ save_name = _("Arco 5 · La contabilidad de la guerra")
     scene bg a5_e1_3 with fade
 
-    "{i}La cámara se queda con Kazuki solo. Una lámpara de maná. Un escritorio de madera petrificada. Libros de contabilidad: el de Zarn, el de Kurama, el de los esclavos.{/i}"
+    "{i}Kazuki se queda solo en la estancia. Una lámpara de maná. Un escritorio de madera petrificada. Libros de contabilidad: el de Zarn, el de Kurama, el de los esclavos.{/i}"
 
     "{i}La mano grande de Vorgath escribe con una pluma diminuta, y la letra sale torcida, humana, como la de un niño. En la pared, la sombra del cuerpo se proyecta enorme, y por un momento la sombra hace un gesto que la mano no hace: se lleva la copa a los labios con una cortesía perfecta.{/i}"
 

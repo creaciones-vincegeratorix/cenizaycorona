@@ -82,3 +82,6 @@ translate japanese strings:
 
     old "{i}Negro. Silencio. Un latido. El latido que no es el mío.{/i}"
     new "{i}黒。沈黙。一つの拍動。私のものでない拍動。{/i}"
+
+    old "No.{#eb_int}"
+    new "だめだ。{#eb_int}"

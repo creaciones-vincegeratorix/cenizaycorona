@@ -11,11 +11,11 @@ label a3_e1_3:
 
     "El cuerpo de Eberardo lo nota primero: respira mejor, respira hondo, como un hombre que sale de un cuarto pequeño y entra en una catedral. Él lo llama gracia. Yo lo llamo presión."
 
-    k "El maná no es un recurso. Es un clima. En el Continente Central llueve poco y la gente se queja de la sequía. Aquí el clima se mete por la piel."
+    kn "El maná no es un recurso. Es un clima. En el Continente Central llueve poco y la gente se queja de la sequía. Aquí el clima se mete por la piel."
 
-    k "Al cuarto día, los marineros se ríen más alto, se tocan más, se miran con ojos que no son los de ellos. El maná es un borracho que entra en la sangre y te suelta la lengua."
+    kn "Al cuarto día, los marineros se ríen más alto, se tocan más, se miran con ojos que no son los de ellos. El maná es un borracho que entra en la sangre y te suelta la lengua."
 
-    k "Brusco ordena bajar las velas al mediodía. Nadie obedece. Se ríe. Se ríe él también."
+    kn "Brusco ordena bajar las velas al mediodía. Nadie obedece. Se ríe. Se ríe él también."
 
     "Una noche, el barco canta. No es el viento: es una garganta bajo el casco. Un canto largo, de ballena, de mujer, de cosa que no tiene nombre."
 
@@ -23,7 +23,7 @@ label a3_e1_3:
 
     brusco "La raza del mar. Kurasuma. No atacan si no les debes nada. No les debas nada."
 
-    k "¿Y si te deben a ti?"
+    ke "¿Y si te deben a ti?"
 
     brusco "Entonces te cantan."
 

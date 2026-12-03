@@ -44,5 +44,5 @@ translate english strings:
     old "No lo sé. No lo sé y no quiero saberlo."
     new "I do not know. I do not know and I do not want to know."
 
-    old "{i}Se va. El guardia se queda mirando la tienda. Dentro, el cuerpo. El cuerpo no se mueve. Afuera, el campamento empieza a ruidar, y el ruido es el ruido de un ejército que se ha quedado sin señor: no es dolor, es confusión, que es peor.{/i}"
+    old "{i}Se va. El guardia se queda mirando la tienda. Dentro, el cuerpo. El cuerpo no se mueve. Afuera, el campamento empieza a hacer ruido, y el ruido es el ruido de un ejército que se ha quedado sin señor: no es dolor, es confusión, que es peor.{/i}"
     new "{i}She goes. The guard stays looking at the tent. Inside, the body. The body does not move. Outside, the camp begins to make noise, and the noise is the noise of an army that has been left without a lord: it is not grief, it is confusion, which is worse.{/i}"

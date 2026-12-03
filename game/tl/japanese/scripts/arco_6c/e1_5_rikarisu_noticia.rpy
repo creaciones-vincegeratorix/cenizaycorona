@@ -23,8 +23,8 @@ translate japanese strings:
     old "Nota: el héroe ha muerto a las doce y cuarto. Nota: la princesa no ha llorado. Nota: la capitana ha dado la orden de retirada."
     new "記録：勇者は12時15分に死んだ。記録：王女は泣かなかった。記録：隊長が撤退を命じた。"
 
-    old "Nota: la Coalición ha perdido cuatro mil efectivos y la esperanza. Nota: la esperanza no se pesa, pero pesa."
-    new "記録：連合は兵4000と、希望を失った。記録：希望は量れない。だが重い。"
+    old "Nota: la Coalición ha perdido cuatrocientos doce efectivos y la esperanza. Nota: la esperanza no se pesa, pero pesa."
+    new "記録：連合は兵412と、希望を失った。記録：希望は量れない。だが重い。"
 
     old "¿Qué hacemos, mi señor?"
     new "どうなさいますか、主上。"

@@ -5,8 +5,8 @@ translate english strings:
     old "Arco 6c · La mesa en Liria"
     new "Arc 6c · The Table in Liria"
 
-    old "{i}La aldea de Liria, en el valle de Brumalbajo. La aldea está quemada desde el primer arco: las casas son cajas de ceniza, la iglesia es una boca sin dientes, el pozo está tapado con una viga.{/i}"
-    new "{i}The village of Liria, in the Brumalbajo valley. The village has been burned since the first arc: the houses are boxes of ash, the church is a mouth with no teeth, the well is covered over with a beam.{/i}"
+    old "{i}La aldea de Liria, en el valle de Brumalbajo. La aldea está quemada desde el principio de la guerra: las casas son cajas de ceniza, la iglesia es una boca sin dientes, el pozo está tapado con una viga.{/i}"
+    new "{i}The village of Liria, in the Brumalbajo valley. The village has been burned since the start of the war: the houses are boxes of ash, the church is a mouth with no teeth, the well is covered over with a beam.{/i}"
 
     old "{i}La casa del sacerdote sigue en pie, a medias: la puerta cuelga de una bisagra, el tejado se ha venido, el interior es un agujero con una mesa. La mesa es la del sacerdote. Sobre la mesa, un papel. Nadie lo ha leído en años.{/i}"
     new "{i}The priest's house is still standing, half of it: the door hangs from one hinge, the roof has come down, the inside is a hole with a table. The table is the priest's. On the table, a paper. No one has read it in years.{/i}"

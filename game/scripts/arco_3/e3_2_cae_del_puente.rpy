@@ -23,19 +23,19 @@ label a3_e3_2:
 
     sera "¿Estás vivo?"
 
-    k "No lo sé. ¿Tú?"
+    ke "No lo sé. ¿Tú?"
 
     sera "No lo sé. Hace años que no lo sé."
 
     "Y entonces me mira."
 
-    "Serafina Vhal me mira sin asco y sin piedad. No ve a un sacerdote. No ve a un monstruo. No ve a un condenado. No ve a un hombre."
+    "La mujer del puente me mira sin asco y sin piedad. No ve a un sacerdote. No ve a un monstruo. No ve a un condenado. No ve a un hombre."
 
     "Ve algo que le interesa, como un animal raro en un mercado. Y yo, que he pasado mi vida entera —la primera en Tokio y la segunda en este cuerpo— siendo mirado con asco o con piedad, no sé dónde meterme."
 
     sera "¿Qué eres?"
 
-    k "Nada. Un cuerpo prestado. Una deuda."
+    ke "Nada. Un cuerpo prestado. Una deuda."
 
     sera "Bien. Los que son algo me dan lástima. Los que no son nada me dan curiosidad."
 

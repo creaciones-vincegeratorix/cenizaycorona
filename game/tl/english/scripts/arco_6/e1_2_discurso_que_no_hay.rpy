@@ -17,8 +17,8 @@ translate english strings:
     old "{i}La corte no sabe qué hacer un segundo. Luego aplaude.{/i}"
     new "{i}The Court does not know what to do for one second. Then it applauds.{/i}"
 
-    old "{i}El aplauso dura más de lo que debería, porque la gente aplaudida demasiado tiempo empieza a tener miedo de dejar de aplaudir y ese miedo es el pegamento de este imperio.{/i}"
-    new "{i}The applause lasts longer than it should, because people who are applauded too long grow afraid to stop applauding, and that fear is the glue of this empire.{/i}"
+    old "{i}El aplauso dura más de lo que debería, porque la gente que aplaude demasiado tiempo empieza a tener miedo de dejar de aplaudir y ese miedo es el pegamento de este imperio.{/i}"
+    new "{i}The applause lasts longer than it should, because people who applaud too long grow afraid to stop applauding, and that fear is the glue of this empire.{/i}"
 
     old "Bonito. Un aplauso que no se atreve a parar. Es lo más cerca que he estado de una oración en años."
     new "Pretty. An applause that doesn't dare stop. It's the closest I've been to a prayer in years."

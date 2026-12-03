@@ -11,8 +11,8 @@ translate english strings:
     old "{i}Kazuki está sentado a la mesa larga, tres puestos más abajo del trono. Sera está de pie detrás de él, que es el sitio de los que no tienen rango y que Sera ocupa con una dignidad que le llena la cara de algo que no es felicidad pero se le parece mucho.{/i}"
     new "{i}Kazuki is seated at the long table, three places below the throne. Sera stands behind him, which is the place for those who hold no rank, and Sera fills it with a dignity that fills her face with something that is not happiness but looks very much like it.{/i}"
 
-    old "{i}Una demonia Devoradora, enorme, con el cuello lleno de dientes de enemigos, se inclina sobre la mesa.{/i}"
-    new "{i}A Devourer demoness, enormous, her neck hung with the teeth of enemies, leans over the table.{/i}"
+    old "{i}Un demonio Devorador, enorme, con el cuello lleno de dientes de enemigos, se inclina sobre la mesa.{/i}"
+    new "{i}A Devourer demon, enormous, his neck hung with the teeth of enemies, leans over the table.{/i}"
 
     old "El del cuerpo prestado. Cuéntenos otra, cuéntenos otra de la caja de cristal."
     new "You with the borrowed body. Tell us another — tell us another about the glass box."

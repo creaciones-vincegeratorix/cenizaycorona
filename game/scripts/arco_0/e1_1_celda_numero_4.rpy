@@ -16,7 +16,7 @@ label a0_e1_1:
 
     show fg kazuki_moderno at center with dissolve
 
-    k "Hoy es el día. Mañana no, hoy. Me lo dijeron a las seis y cuarto, con el café, que no me lo he tomado, con el café que sabe a agua caliente y a papel."
+    k "Mañana es el día. No la semana que viene, mañana. Me lo dijeron a las seis, con el café, que no me lo he tomado, con el café que sabe a agua caliente y a papel."
 
     k "Me lo dijeron sin mirarme a los ojos, que es la forma en que lo dicen todos aquí, sin mirar, porque mirar sería reconocer que estoy aquí, que estoy vivo, que dentro de unas horas no voy a estarlo."
 
@@ -26,7 +26,7 @@ label a0_e1_1:
 
     "{i}Pausa. La mirada baja hacia el bloc. Las páginas están llenas de letra pequeña, apretada, inclinada hacia la derecha, como si las palabras corrieran hacia un borde que no existe.{/i}"
 
-    k "Llevo veintiséis meses escribiendo en este bloc. Veintiséis meses, que son dos años y dos meses, que son setecientos treinta días, que son un número redondo si lo miras desde lejos, desde muy lejos..."
+    k "Llevo veintiséis meses escribiendo en este bloc. Veintiséis meses, que son dos años y dos meses, que son setecientos noventa días, que son un número redondo si lo miras desde lejos, desde muy lejos..."
 
     k "Desde la ventana de una oficina en el piso catorce, donde los días también eran un número, y los lunes, y los martes, y las reuniones, y el tren de las siete y cuarenta y dos, y el mismo asiento, y el mismo hombro, y el mismo silencio."
 

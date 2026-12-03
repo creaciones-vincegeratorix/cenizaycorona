@@ -8,7 +8,7 @@ label a6b_e4_4:
 
     "{i}El salón del trono está vacío. Los esclavos han huido por las celdas. Los demonios de la guardia están muertos o huidos. Solo quedan: el trono, la mesa larga, Sera, y Kazuki.{/i}"
 
-    "{i}Sera está herida: la herida de Kaede, en el costado, que no cierra. Se apoya en la espada.{/i}"
+    "{i}Sera está herida: la herida de Kadee, en el costado, que no cierra. Se apoya en la espada.{/i}"
 
     show fg kazuki_en_vorgath at right with dissolve
 
@@ -24,7 +24,7 @@ label a6b_e4_4:
 
     kv "{i}(encogiéndose de hombros){/i} Eso dicen todos. Siéntate. Tengo vino. Tengo pan. Tengo una mesa larga y doce personas que no hablan. Podrías ser la número trece."
 
-    ren "No."
+    ren "No.{#llano}"
 
     kv "Entonces, si no quieres comer, habla. Los héroes siempre quieren hablar antes de matar. Es su manera de no llegar tarde."
 
@@ -41,7 +41,7 @@ label a6b_e4_4:
 
     "{i}El combate es corto. Liora abre una vía en el brazo de Sera; Sera abre una vía en el hombro de Liora. Las dos caen. Liora se levanta. Sera no.{/i}"
 
-    "{i}La herida del costado no cierra; la magia de Kaede, o la de Veyra, o simplemente el cuerpo de Sera, que ya no es del todo cuerpo.{/i}"
+    "{i}La herida del costado no cierra; la magia de Kadee, o la de Veyra, o simplemente el cuerpo de Sera, que ya no es del todo cuerpo.{/i}"
 
     sera "{i}(en el suelo, con la voz que se le apaga){/i} No me mires. No me compadezcas. No me des pena."
 

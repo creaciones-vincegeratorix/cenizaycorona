@@ -16,7 +16,7 @@ label a6_e1_2:
 
     "{i}La corte no sabe qué hacer un segundo. Luego aplaude.{/i}"
 
-    "{i}El aplauso dura más de lo que debería, porque la gente aplaudida demasiado tiempo empieza a tener miedo de dejar de aplaudir y ese miedo es el pegamento de este imperio.{/i}"
+    "{i}El aplauso dura más de lo que debería, porque la gente que aplaude demasiado tiempo empieza a tener miedo de dejar de aplaudir y ese miedo es el pegamento de este imperio.{/i}"
 
     kn "Bonito. Un aplauso que no se atreve a parar. Es lo más cerca que he estado de una oración en años."
 

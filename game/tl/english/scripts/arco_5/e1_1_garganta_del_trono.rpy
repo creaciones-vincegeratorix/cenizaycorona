@@ -17,8 +17,8 @@ translate english strings:
     old "Pienso eso antes de pensar nada piadoso, y la primera voz que me sale no es la mía. Es la de él: una cadencia lenta, educada, de anfitrión."
     new "I think it before I think anything pious, and the first voice that comes out is not mine. It is his: a slow, courteous cadence, a host's."
 
-    old "El cuerpo recuerda la cortesía aunque el alma haya cambiado de inquilino. A veces, cuando me siento en la losa, la columna se endereza sola y las manos, estas manos de dos metros y medio con garras negras, se cruzan sobre las rodillas con una delicadeza horrible."
-    new "The body remembers courtesy even though the soul has changed tenants. Sometimes, when I sit on the slab, the spine straightens on its own and the hands — these hands of a body two and a half meters tall, with black claws — fold over the knees with a horrible delicacy."
+    old "El cuerpo recuerda la cortesía aunque el alma haya cambiado de inquilino. A veces, cuando me siento en la losa, la columna se endereza sola y las manos, estas manos de un cuerpo de tres metros, con garras negras, se cruzan sobre las rodillas con una delicadeza horrible."
+    new "The body remembers courtesy even though the soul has changed tenants. Sometimes, when I sit on the slab, the spine straightens on its own and the hands — these hands of a body three meters tall, with black claws — fold over the knees with a horrible delicacy."
 
     old "Otras veces la boca sonríe antes de que yo decida sonreír. Lo llamo el inquilino. No responde. Solo deja muecas."
     new "Other times the mouth smiles before I decide to smile. I call him the tenant. He does not answer. All he leaves behind are grimaces."
@@ -26,8 +26,8 @@ translate english strings:
     old "Me miro las palmas. Escamas frías. Venas que brillan cuando el maná sube."
     new "I look at my palms. Cold scales. Veins that shine when the mana rises."
 
-    old "Cuarenta años de oficinista en Tokio, veintisiete de ellos contando papeles, y ahora cuento otra cosa: granos, carros, bocas, cadenas, corazones. Un trámite es un trámite. Cambia el membrete y poco más."
-    new "Forty years as a salaryman in Tokyo, twenty-seven of them counting paper, and now I count other things: grain, carts, mouths, chains, hearts. A formality is a formality. Change the letterhead and little else."
+    old "Veintisiete años de vida en Tokio, los últimos contando papeles, y ahora cuento otra cosa: granos, carros, bocas, cadenas, corazones. Un trámite es un trámite. Cambia el membrete y poco más."
+    new "Twenty-seven years of life in Tokyo, the last of them counting paper, and now I count other things: grain, carts, mouths, chains, hearts. A formality is a formality. Change the letterhead and little else."
 
     old "El alma de Eberardo no está aquí. Lo digo porque a veces busco su voz, el sacerdote que fue mi primera casa, la costumbre de bendecir el pan y la frente. No está. Se quedó en un cuerpo que abandoné cuando dejó de servir."
     new "Eberardo's soul is not here. I say this because sometimes I look for his voice — the priest who was my first house, the habit of blessing the bread and the brow. It is not there. It stayed behind in a body I abandoned when it stopped being of use."
@@ -56,8 +56,8 @@ translate english strings:
     old "¿Señor?"
     new "My lord?"
 
-    old "Si Zarn me habla de prudencia, tú me miras. Si me mira, yo recuerdo por qué estoy aquí."
-    new "If Zarn speaks to me of prudence, you look at me. If he looks at me, I remember why I am here."
+    old "Si Zarn me habla de prudencia, tú me miras. Si me miras, yo recuerdo por qué estoy aquí."
+    new "If Zarn speaks to me of prudence, you look at me. If you look at me, I remember why I am here."
 
     old "{i}Una sonrisa rota cruza su rostro, de demonio y de otra cosa más vieja.{/i}"
     new "{i}A broken smile crosses her face — a demon's smile, and something older.{/i}"

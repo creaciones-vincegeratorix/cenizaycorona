@@ -22,7 +22,7 @@ label a2_e6_2:
     kn "Me sacan a la plaza al cuarto día. La plaza del mercado, la de los esclavos, la de los tratantes, la de los carteles."
     kn "La plaza está llena, porque una ejecución es un espectáculo gratis, y en Ashwick lo gratis es lo único que llena las plazas."
     kn "Hay un cadalso de madera, con una escalera y una soga, y un sacerdote de la Iglesia que reza por mi alma, y un verdugo que afila, y un cartel nuevo, con mi cara, con el número subido: {b}100 CORONAS{/b}. Cien coronas. El doble."
-    kn "Alguien los ha pagado ya por adelantado. Alguien ha comprado mi cabeza antes de que sea mía. Eso es Ashwick: te compran antes de venderte."
+    kn "Alguien las ha pagado ya por adelantado. Alguien ha comprado mi cabeza antes de que sea mía. Eso es Ashwick: te compran antes de venderte."
     kn "La gente lanza cosas. Una verdura podrida. Un hueso. Un grito. La madre del corral está en primera fila, con la niña contra el pecho, y la niña mira, y la niña no llora, que es lo peor: que no llore. Yo subo la escalera. La escalera cruje."
     kn "El cuerpo reza. El cuerpo reza y yo cuento los peldaños, uno, dos, tres, como quien cuenta monedas, como quien cuenta trámites, como quien cuenta los días que le quedan. Cuatro. Cinco. Seis."
     kn "El verdugo me pone la soga. La soga es de cáñamo, como la de las manos, y huele a cáñamo y a otros. El sacerdote reza el salmo del arrepentimiento. Yo no me arrepiento. Arrepentirse es de los que tienen a dónde volver."

@@ -54,7 +54,7 @@ translate japanese strings:
     new "5の話。"
 
     old "{i}Le cuento, sin nombres y sin detalles, que en aquel otro país fui condenado por cinco. Lo digo con la misma voz plana con la que se lee un recibo.{/i}"
-    new "{i}名前も詳細も伏せて語る。あの異国の地で、私は5によって断罪された、と。領収書を読み上げるのと同じ平坦な声で。{/i}"
+    new "{i}名前も詳細も伏せて語る。あの異国の地で、私は5人の件で断罪された、と。領収書を読み上げるのと同じ平坦な声で。{/i}"
 
     old "{i}Vorgath se queda callado un rato largo, con los seis dedos quietos sobre el brazo de hueso del trono.{/i}"
     new "{i}ヴォルガスは長いこと黙る。6本の指を玉座の骨の肘掛けに、動かさずに置いたまま。{/i}"

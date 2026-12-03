@@ -74,8 +74,8 @@ translate english strings:
     old "Mañana marchamos. Si quieres decir algo a tu mundo, dilo ahora. No habrá despedidas después."
     new "We march tomorrow. If you want to say something to your world, say it now. There will be no goodbyes after."
 
-    old "No tengo a nadie."
-    new "I have no one."
+    old "No sé qué decirles."
+    new "I wouldn't know what to tell them."
 
     old "Entonces eres el más afortunado de los dos."
     new "Then you are the luckier of the two."

@@ -14,7 +14,7 @@ label a0_e1_4:
 
     show fg kazuki_moderno at center with dissolve
 
-    k "No he rezado. No he llamado. No he hecho nada de lo que se supone que se hace la noche antes de morir, y sin embargo me siento bien, me siento en orden."
+    k "No me he despedido de nadie. No he hecho nada de lo que se supone que se hace la noche antes de morir, y sin embargo me siento bien, me siento en orden."
 
     k "Me siento como cuando entregas un informe y te dan el recibo y sabes que ya no es tu problema, que el papel ha pasado a otra mano, que la carga ya está archivada."
 

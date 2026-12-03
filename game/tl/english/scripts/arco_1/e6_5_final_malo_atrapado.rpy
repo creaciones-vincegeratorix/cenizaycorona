@@ -14,8 +14,8 @@ translate english strings:
     old "La casa se convierte en la celda. La higuera, en la ventana, se convierte en los barrotes. El altar de la virgen, con sus velas, se convierte en el único testigo."
     new "The house becomes the cell. The fig tree at the window becomes the bars. The altar of the virgin, with its candles, becomes the only witness."
 
-    old "Mara se sienta enfrente, con la corona rota, y no habla. Elena está en la plaza, con Duran, y no entra. Luz está en la cama, debajo de la sábana, y no se mueve. La casa me tiene. La casa me ha tenido antes que la horca."
-    new "Mara sits opposite, with the broken crown, and does not speak. Elena is in the square, with Duran, and does not come in. Luz is in the bed, under the sheet, and does not move. The house has me. The house had me before the gallows did."
+    old "Mara se sienta enfrente, con las manos vacías, y no habla. Elena está en la plaza, con Duran, y no entra. Luz está en la cama, debajo de la sábana, y no se mueve. La casa me tiene. La casa me ha tenido antes que la horca."
+    new "Mara sits opposite, with empty hands, and does not speak. Elena is in the square, with Duran, and does not come in. Luz is in the bed, under the sheet, and does not move. The house has me. The house had me before the gallows did."
 
     old "{i}Los días pasan. La guardia se releva. Old Marta pregunta. El vicario pregunta. El cuerpo responde con silencio, que es la respuesta que el cuerpo ha aprendido de mí. El cuerpo se lava las manos en la pila del patio, y el agua baja clara, y los guardias lo miran y se persignan.{/i}"
     new "{i}The days go by. The guard is relieved. Old Marta asks questions. The vicar asks questions. The body answers with silence, which is the answer the body learned from me. The body washes its hands at the yard stone, and the water runs clear, and the guards watch and cross themselves.{/i}"

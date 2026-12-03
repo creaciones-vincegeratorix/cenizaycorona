@@ -12,7 +12,7 @@ translate english strings:
     new "{i}The body of a monster that has eaten other monsters.{/i}"
 
     old "{i}(con la voz de oficina, seca){/i} Puedes devolver el tiempo. Puedes rebobinar. Puedes detenerme nueve segundos, doce, veinte, lo que hayas aprendido. Pero yo tengo algo que tú no tienes."
-    new "{i}(in his clerk's voice, dry){/i} You can give time back. You can rewind. You can stop me for nine seconds, twelve, twenty, whatever you have learned. But I have something you do not have."
+    new "{i}(in his clerk's voice, dry){/i} You can turn back time. You can rewind. You can stop me for nine seconds, twelve, twenty, whatever you have learned. But I have something you do not have."
 
     old "¿Qué?"
     new "What?"
@@ -62,7 +62,7 @@ translate english strings:
     old "{i}(con la voz que se le apaga, sin demonio, sin oficina, solo un hombre){/i} Oh. Oh. Ya veo."
     new "{i}(his voice going out, no demon in it, no office in it, only a man){/i} Oh. Oh. I see."
 
-    old "{i}Ren se levanta. La espada de Kaede está en el suelo, junto al trono. La coge. No la sostiene bien: la sostiene con las dos manos, como la sostuvo la primera noche, torpe, mala, y sin embargo la sostiene.{/i}"
+    old "{i}Ren se levanta. La espada de Kadee está en el suelo, junto al trono. La coge. No la sostiene bien: la sostiene con las dos manos, como la sostuvo la primera noche, torpe, mala, y sin embargo la sostiene.{/i}"
     new "{i}Ren stands. Kadee's sword is on the ground, next to the throne. He picks it up. He does not hold it well: he holds it with both hands, the way he held it that first night, clumsy, unskilled, and yet he holds it.{/i}"
 
     old "{i}(con la voz rota){/i} No te voy a dar un discurso. No tengo discursos. Solo tengo esto."

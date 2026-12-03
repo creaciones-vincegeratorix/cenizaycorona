@@ -24,11 +24,11 @@ label a6b_e4_6:
 
     ren "Es la única que tengo."
 
-    "{i}Se quedan. Abajo, Romelia cierra el libro. Aya siembra. Kaede está enterrada en el bosque, junto a Veyra, con una losa de madera y su nombre.{/i}"
+    "{i}Se quedan. Abajo, Romelia cierra el libro. Aya siembra. Kadee está enterrada en el bosque, junto a Veyra, con una losa de madera y su nombre.{/i}"
 
     "{i}Sera está enterrada al lado, con otra losa, sin nombre: nadie sabe qué nombre ponerle. La Iglesia quiere quemarla; Liora lo impide.{/i}"
 
-    liora "¿Por qué la entierras junto a Kaede?"
+    liora "¿Por qué la entierras junto a Kadee?"
 
     ren "{i}(con la voz pequeña){/i} Porque alguien tuvo que quererla."
 

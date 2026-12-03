@@ -78,7 +78,7 @@ translate english strings:
     old "El jefe se limpia las manos y dice: «Un trámite menos». Y se va."
     new "The boss wipes his hands and says, “One less formality.” And he leaves."
 
-    old "Sera no llegó a tiempo. O llegó demasiado. Da igual: el resultado de los trámites que no se firman a tiempo es siempre el mismo. El final malo no es una muerte. Es una mesa vacía con dos sillas."
+    old "Sera no llegó a tiempo. O llegó demasiado tarde. Da igual: el resultado de los trámites que no se firman a tiempo es siempre el mismo. El final malo no es una muerte. Es una mesa vacía con dos sillas."
     new "Sera did not arrive in time. Or she arrived too late. It makes no difference: the outcome of formalities that are not signed in time is always the same. The bad end is not a death. It is an empty table with two chairs."
 
     old "La última imagen es del cielo de Gaslow, verde y bajo, con un cuervo de tres ojos que pasa por encima y cuenta. Y cuenta. Y cuenta. Y no termina."

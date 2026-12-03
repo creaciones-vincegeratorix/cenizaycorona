@@ -14,7 +14,7 @@ label a3_e6_2:
 
     sera "El corazón y la sangre. Nada más. La carne no. La carne es solo carne."
 
-    k "{i}(mirando){/i} Late."
+    ke "{i}(mirando){/i} Late."
 
     sera "Late. Late hasta que lo tragues. Y entonces deja de latir en él y empieza a latir en ti. Eso es lo que dicen."
 

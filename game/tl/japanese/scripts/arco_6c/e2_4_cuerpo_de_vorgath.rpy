@@ -11,8 +11,8 @@ translate japanese strings:
     old "{i}La mano todavía tiene el abrecartas. El cuchillo sigue en la herida, pequeño, ridículo, como un palillo en una puerta.{/i}"
     new "{i}手にはまだ開封刀がある。包丁は傷口に刺さったまま。小さく、馬鹿げていて。扉に刺した楊枝のよう。{/i}"
 
-    old "{i}Sera está de rodillas, con las manos en el regazo. No lo toca. No se mueve. La lámpara, que no se apagó, hace sombras que suben y bajan.{/i}"
-    new "{i}セラは跪き、手を膝に置いている。触れもせず、動きもしない。消えなかった油灯が、上下に揺れる影を作る。{/i}"
+    old "{i}Sera está de rodillas, con las manos en el regazo. No lo toca. No se mueve. La luz de las hogueras de fuera entra por la tela y hace sombras que suben y bajan.{/i}"
+    new "{i}セラは跪き、手を膝に置いている。触れもせず、動きもしない。外の焚き火の光が布越しに差し込み、上下に揺れる影を作る。{/i}"
 
     old "{i}Desde dentro, cada vez más lejos...{/i}"
     new "{i}内側から、遠ざかっていく……{/i}"

@@ -24,7 +24,7 @@ label a6b_e3_3:
 
     "{i}El tiempo vuelve. El grito de los demonios, el de los hombres, el de los caballos, todo junto. La carga se rompe. La pendiente se llena de cuerpos.{/i}"
 
-    "{i}Ren se desploma en el carro. Le sangra la nariz, el oído izquierdo. Kaede lo atrapa.{/i}"
+    "{i}Ren se desploma en el carro. Le sangra la nariz, el oído izquierdo. Kadee lo atrapa.{/i}"
 
     kadee "{i}(gritando){/i} ¡Basta! ¡Basta ya!"
 
@@ -44,7 +44,7 @@ label a6b_e3_3:
 
     ren "¿Se va?"
 
-    liora "{i}(rompiendo la carta){/i} Sí. Se va. Se lleva las naves, los víveres y la esperanza. Lo deja en hebroso, pero se lleva la esperanza."
+    liora "{i}(rompiendo la carta){/i} Sí. Se va. Se lleva las naves, los víveres y la esperanza. Nos deja en harapos, pero se lleva la esperanza."
 
     ren "¿Y ahora qué?"
 

@@ -18,7 +18,7 @@ label a6c_e1_5:
 
     kv "Nota: el héroe ha muerto a las doce y cuarto. Nota: la princesa no ha llorado. Nota: la capitana ha dado la orden de retirada."
 
-    kv "Nota: la Coalición ha perdido cuatro mil efectivos y la esperanza. Nota: la esperanza no se pesa, pero pesa."
+    kv "Nota: la Coalición ha perdido cuatrocientos doce efectivos y la esperanza. Nota: la esperanza no se pesa, pero pesa."
 
     "Mensajero" "¿Qué hacemos, mi señor?"
 

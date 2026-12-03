@@ -38,8 +38,8 @@ translate english strings:
     old "Y entonces me mira."
     new "And then she looks at me."
 
-    old "Serafina Vhal me mira sin asco y sin piedad. No ve a un sacerdote. No ve a un monstruo. No ve a un condenado. No ve a un hombre."
-    new "Serafina Vhal looks at me with no disgust and no pity. She does not see a priest. She does not see a monster. She does not see a condemned man. She does not see a man."
+    old "La mujer del puente me mira sin asco y sin piedad. No ve a un sacerdote. No ve a un monstruo. No ve a un condenado. No ve a un hombre."
+    new "The woman from the bridge looks at me with no disgust and no pity. She does not see a priest. She does not see a monster. She does not see a condemned man. She does not see a man."
 
     old "Ve algo que le interesa, como un animal raro en un mercado. Y yo, que he pasado mi vida entera —la primera en Tokio y la segunda en este cuerpo— siendo mirado con asco o con piedad, no sé dónde meterme."
     new "She sees something that interests her, like a rare animal in a market. And I, who have spent my whole life —the first in Tokyo, the second in this body— being looked at with disgust or with pity, do not know where to put myself."

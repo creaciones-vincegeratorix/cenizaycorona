@@ -6,7 +6,7 @@ translate japanese strings:
     new "アーク3 · セラの拒絶"
 
     old "Le pido que lo haga por mí. Que meta su mano, que coja el corazón, que me lo dé a tragar, que ella cargue con el banquete. Sera me mira con una tristeza que no es enojo."
-    new "代わりにやってくれと頼む。手を突っ込み、心臓を掴み、呑み込ませ、宴の荷を彼女に背負ってほしい。セラは怒りではない悲しみを湛えて私を見る。"
+    new "代わりにやってくれと頼む。手を突っ込み、心臓を掴み、呑み込ませ、宴の荷を彼女に背負ってほしい。セラは怒りではない悲しみを湛えて俺を見る。"
 
 ## DUP (dedupe_tl.py, ya traducido en game/tl/japanese/scripts/arco_0/e3_1_corredor_de_la_muerte.rpy:41)     old "No."
 ## DUP     new "いいえ。"

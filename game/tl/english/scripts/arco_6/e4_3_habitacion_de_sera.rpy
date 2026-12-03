@@ -24,7 +24,7 @@ translate english strings:
     new "{i}(before falling asleep, with a smile that surprises even her){/i} Listen. It was nice. In its way. It was very ugly, and it was very nice."
 
     old "Fue muy feo y fue muy bonito. Con eso me la entierro."
-    new "It was very ugly and it was very nice. I take that to the grave."
+    new "It was very ugly and it was very nice. With that, I'll bury her."
 
     old "{i}Muere. El cráter no hace ruido. El cráter nunca hace ruido.{/i}"
     new "{i}She dies. The crater makes no sound. The crater never makes a sound.{/i}"

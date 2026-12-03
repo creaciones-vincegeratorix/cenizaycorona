@@ -11,11 +11,11 @@ translate english strings:
     old "{i}Se lo enseña a Kazuki, sobre la mesa de obsidiana.{/i}"
     new "{i}She shows it to Kazuki, over the obsidian table.{/i}"
 
-    old "Los niños de Torrava. Los de las marcas de la muñeca. Cuarenta y siete. He puesto el nombre de los que supe y una raya para los que no."
-    new "The children of Torrava. The ones with the marks on their wrists. Forty-seven. I wrote down the names of the ones I knew and a stroke for the ones I didn't."
+    old "Los niños de Torrava. Los de las marcas de la muñeca. Ochenta y siete. He puesto el nombre de los que supe y una raya para los que no."
+    new "The children of Torrava. The ones with the marks on their wrists. Eighty-seven. I wrote down the names of the ones I knew and a stroke for the ones I didn't."
 
-    old "Cuarenta y siete rayas. Anoto: la señora de la maldad lleva la contabilidad de la maldad."
-    new "Forty-seven strokes. Note: the lady of evil keeps the accounts of evil."
+    old "Ochenta y siete rayas. Anoto: la señora de la maldad lleva la contabilidad de la maldad."
+    new "Eighty-seven strokes. Note: the lady of evil keeps the accounts of evil."
 
     old "Anoto: eso no lo hace nadie. Anoto: eso lo hacen los santos y los locos y ella no es ni lo uno ni lo otro y por eso le tiembla la mano."
     new "Note: nobody does that. Note: saints and madmen do that, and she is neither one nor the other, which is why her hand shakes."

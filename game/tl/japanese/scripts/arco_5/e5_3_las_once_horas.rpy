@@ -12,7 +12,7 @@ translate japanese strings:
     new "{i}振り返り、ある将校に言う。{/i}"
 
     old "Han ganado ustedes el valle. Yo les he ganado el invierno. Mañana veremos quién de los dos ha hecho un buen negocio."
-    new "諸君は谷を取った。私は諸君から冬を取った。明日、どちらが良い商売をしたか分かる。"
+    new "奴らは谷を取った。私は奴らから冬を取った。明日、どちらが良い商売をしたか分かる。"
 
     old "{i}Y se va. Y tiene razón. Y esa es la peor parte.{/i}"
     new "{i}そして去る。そして、正しい。そこが最も悪い。{/i}"

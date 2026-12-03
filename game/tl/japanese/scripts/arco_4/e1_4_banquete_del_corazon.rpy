@@ -33,7 +33,7 @@ translate japanese strings:
     new "{i}その返しは乾いて、鋭い。{/i}"
 
     old "No. Aquí sospechar es morir. Yo ya morí una vez de hambre, en un tejado de la Zona de Conflicto, y no pienso morir otra. Come."
-    new "だめだ。ここでは疑われることは死ぬことだ。私はもう一度、飢えで死んだことがある。紛争地帯の屋根の上で。二度は死ぬつもりはない。喰え。"
+    new "だめだ。ここでは疑われることは死ぬことだ。私はすでに一度、飢えで死んだことがある。紛争地帯の屋根の上で。二度は死ぬつもりはない。喰え。"
 
     old "{i}Comemos. La carne sabe a humo y a sal. No digo más. No voy a describir lo que se siente al comer a un demonio que habló contigo una hora antes. El lector que haya llegado hasta aquí ya sabe lo que es comer a alguien. Todos comemos a alguien cada día.{/i}"
     new "{i}食べる。肉は煙と塩の味がする。それ以上は書かない。一時間前に自分と話していた魔族を喰う気持ちを、描写するつもりはない。ここまで読み進めた読者は、もう誰かを喰らうとは何かを知っている。誰もが毎日、誰かを喰っている。{/i}"

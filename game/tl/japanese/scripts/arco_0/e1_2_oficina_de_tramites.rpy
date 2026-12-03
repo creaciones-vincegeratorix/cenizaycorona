@@ -109,3 +109,6 @@ translate japanese strings:
 
     old "{i}Sale. El pasillo se lo traga. Queda sola la puerta de salida, por donde entra un chorro de luz blanca, de sol de invierno, de un sol que no calienta, que es solo luz, que es solo una lámpara más.{/i}"
     new "{i}出る。廊下が彼を飲み込む。扉だけが残る。そこから白い光が差し込む。冬の陽。温まらない陽。光にすぎない。もう一つの照明にすぎない。{/i}"
+
+    old "Gracias.{#formal}"
+    new "ありがとうございます。{#formal}"

@@ -17,8 +17,8 @@ translate english strings:
     old "Después, la luz del pasillo se apagó por secciones, como un almacén al cerrar: primero el tubo de la derecha, luego el del centro, luego el de la izquierda."
     new "After that, the light in the corridor went out in sections, like a warehouse at closing time: first the tube on the right, then the one in the middle, then the one on the left."
 
-    old "Y después la oscuridad, que no era oscuridad sino un negro con textura, con olor, con una máquina que latía y que no era mi corazón. Y después esto."
-    new "And after that, the darkness, which was not darkness but a black with texture, with smell, with a machine beating that was not my heart. And after that, this."
+    old "Y después la oscuridad, que no era oscuridad sino un negro con textura, con olor, con una máquina que latía y que no era mi corazón, un techo de piedra entre fiebre y una voz que me llamaba Eberardo. Y después esto."
+    new "And after that, the darkness, which was not darkness but a black with texture, with smell, with a machine beating that was not my heart, a stone ceiling through fever and a voice calling me Eberardo. And after that, this."
 
     old "Esto es un techo de vigas. Esto es una mano que me toca. Esto es una boca que se mueve sobre mí y que dice palabras que no entiendo y que, sin embargo, el cuerpo sí entiende, porque el cuerpo llora."
     new "This is a ceiling of beams. This is a hand touching me. This is a mouth moving above me, saying words I do not understand and that the body, all the same, does understand, because the body weeps."
@@ -47,11 +47,11 @@ translate english strings:
     old "No sé qué hago aquí. No sé qué es aquí. Solo sé que la boca que se ha movido no era la mía y que la mano que ha rezado no me ha pedido permiso."
     new "I do not know what I am doing here. I do not know what here is. I only know that the mouth that moved was not mine, and that the hand that prayed did not ask my permission."
 
-    old "{i}La molinera habla y habla. El cuerpo asiente. El cuerpo responde. Las palabras salen de la garganta con una voz gastada, de hombre de cuarenta años, una voz que no he estrenado.{/i}"
-    new "{i}The miller's wife talks and talks. The body nods. The body answers. The words come out of the throat in a worn voice, a forty-year-old man's voice, a voice I have never worn in.{/i}"
+    old "{i}La molinera habla y habla. El cuerpo asiente. El cuerpo responde. Las palabras salen de la garganta con una voz gastada, de hombre de cuarenta años, la misma voz rota que oí en la fiebre.{/i}"
+    new "{i}The miller's wife talks and talks. The body nods. The body answers. The words come out of the throat in a worn voice, a forty-year-old man's voice, the same broken voice I heard in the fever.{/i}"
 
     old "Tres días ha estado malo, padre. El camino, la fiebre. La mula lo trajo sola. El niño del molino está peor; si el padre puede..."
-    new "He has been ill three days, father. The road, the fever. The mule brought him back on her own. The mill boy is worse; if father can..."
+    new "You have been ill three days, Father. The road, the fever. The mule brought you back on her own. The mill boy is worse; if Father can..."
 
     old "{i}La molinera se lleva las manos a la boca. El cuerpo ya se ha levantado. El cuerpo sabe a dónde va. El cuerpo camina solo, y yo voy dentro, mirando por los ojos de otro.{/i}"
     new "{i}The miller's wife brings her hands to her mouth. The body is already on its feet. The body knows where it is going. The body walks on its own, and I ride inside, looking out through another man's eyes.{/i}"

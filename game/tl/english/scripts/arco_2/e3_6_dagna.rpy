@@ -5,7 +5,7 @@ translate english strings:
     old "Arco 2 · Dagna, Opción C"
     new "Arc 2 · Dagna, Option C"
 
-    old "{i}La trastienda del gremio. Una mesa de roble, una lámpara de aceite. Dagna, con la libreta y una pluma. Un mapa del Conflict Zone.{/i}"
+    old "{i}La trastienda del gremio. Una mesa de roble, una lámpara de aceite. Dagna, con la libreta y una pluma. Un mapa de la Zona de Conflicto.{/i}"
     new "{i}The guild back room. An oak table, an oil lamp. Dagna, with the notebook and a pen. A map of the Conflict Zone.{/i}"
 
     old "¿Un monstruo C en las salinas? ¿Y tú lo sabes y no lo has cazado?"

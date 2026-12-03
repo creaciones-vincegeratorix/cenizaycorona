@@ -66,7 +66,7 @@ translate japanese strings:
     new "嫌いなのか。"
 
     old "No. Me da pena. La pena es peor."
-    new "いや。哀れんだ。哀れみのほうが、始末が悪い。"
+    new "いや。哀れんでいる。哀れみのほうが、始末が悪い。"
 
     old "{i}Se quita el puntero. En su mano, un papel doblado: una lista de nombres. La mira un segundo y la guarda.{/i}"
     new "{i}指揮棒を置く。手には折り畳まれた紙。名簿だ。1秒だけ見て、仕舞う。{/i}"
@@ -74,8 +74,8 @@ translate japanese strings:
     old "Mañana marchamos. Si quieres decir algo a tu mundo, dilo ahora. No habrá despedidas después."
     new "明日、出る。自分の世界に伝えることがあれば、今、言え。以後、別れの時間はない。"
 
-    old "No tengo a nadie."
-    new "俺には、誰もいない。"
+    old "No sé qué decirles."
+    new "何を伝えればいいか分からない。"
 
     old "Entonces eres el más afortunado de los dos."
     new "なら、二人のうちお前が幸運だ。"

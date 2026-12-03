@@ -8,11 +8,11 @@ label a3_e7_2:
 
     "El cuerpo de Eberardo ya no es el de Eberardo. En el espejo de un charco, veo mis ojos: la pupila se ha hecho vertical, como la del Ojo Viejo."
 
-    "La vena azul del antebrazo se ha ramificado. Los dientes, al sonreír, son un poco más largos. La voz de Eberardo ya no reza: solo dice nombres, a veces. Nombres de la aldea. Nombres de los muertos."
+    "El pulso en el antebrazo late distinto, más hondo. Los dientes, al sonreír, son un poco más largos. La voz de Eberardo ya no reza: solo dice nombres, a veces. Nombres de la aldea. Nombres de los muertos."
 
     eb_int "{i}(muy bajo, como desde el fondo de un pozo){/i} Mara. Luz. Elena. Perdón."
 
-    k "No hay perdón. Hay un trámite, y ya lo he firmado."
+    kn "No hay perdón. Hay un trámite, y ya lo he firmado."
 
     show fg sera at right with dissolve
 
@@ -20,17 +20,17 @@ label a3_e7_2:
 
     sera "Ahora eres más tú."
 
-    k "¿Y eso es bueno?"
+    ke "¿Y eso es bueno?"
 
     sera "No. Es verdad. Que no es lo mismo."
 
-    k "{i}(una risa seca){/i} La chica del puente me mira sin asco y sin piedad, y me dice que ahora soy más yo. ¿Sabes lo que es eso? Es el final de la función."
+    ke "{i}(una risa seca){/i} La chica del puente me mira sin asco y sin piedad, y me dice que ahora soy más yo. ¿Sabes lo que es eso? Es el final de la función."
 
-    k "El sacerdote ha muerto. El inquilino se ha comido la casa. Lo que queda es el demonio."
+    ke "El sacerdote ha muerto. El inquilino se ha comido la casa. Lo que queda es el demonio."
 
     sera "¿Y qué demonio?"
 
-    k "{i}(mirándome en el charco){/i} El que quería ser."
+    ke "{i}(mirándome en el charco){/i} El que quería ser."
 
     "El cráter respira. A lo lejos, una silueta gigante se mueve entre las nubes: es solo un Señor Demonio lejano, un rumor, un nombre que no sé pronunciar."
 

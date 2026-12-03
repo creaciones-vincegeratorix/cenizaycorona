@@ -26,8 +26,8 @@ translate japanese strings:
     old "No toques."
     new "触れるな。"
 
-    old "Dos palabras. Una orden y un nombre. No toques a quién. No toques nada. No toques a los niños. La voz lo dice en un susurro que no sé si he oído o si me lo he inventado."
-    new "二語だ。命令と、名前。誰に触れるなと。何に触れるなと。子供に触れるなと。声は囁いて言った。聞いたのか、それとも俺がでっち上げたのか、わからないまま。"
+    old "Dos palabras. Una orden sin nombre. No toques a quién. No toques nada. No toques a los niños. La voz lo dice en un susurro que no sé si he oído o si me lo he inventado."
+    new "たった一言。名前のない命令だ。誰に触れるなと。何に触れるなと。子供に触れるなと。声は囁いて言った。聞いたのか、それとも俺がでっち上げたのか、わからないまま。"
 
     old "Da igual. Anoto: el inquilino tiene miedo. Los trámites se aceleran cuando el anterior tiene miedo."
     new "どうでもいい。記録：借家人は怖がっている。前の者が怖がると、手続は早まる。"

@@ -17,11 +17,11 @@ label a3_e4_3:
 
     sera "No has dormido."
 
-    k "No.{#negacion}"
+    ke "No.{#negacion}"
 
     sera "¿Piensas en tus vigas?"
 
-    k "¿Cómo sabes que tengo vigas?"
+    ke "¿Cómo sabes que tengo vigas?"
 
     sera "Todo el mundo tiene vigas. Los que no las tienen, tienen paredes. Y las paredes son peores, porque no se pueden contar."
 
@@ -33,13 +33,13 @@ label a3_e4_3:
 
     sera "Yo quería que mi padre me mirara como miraba a los muebles que le debían dinero. Yo quería que me dijera «hija, ven». Y no me lo dijo. Me dijo «sé agradecida». Y yo le di las gracias."
 
-    k "Te estás defendiendo. No te he preguntado."
+    ke "Te estás defendiendo. No te he preguntado."
 
     sera "Lo sé. Me defiendo sola. Llevo años haciéndolo."
 
-    k "{i}(pausa){/i} Yo también me defendía solo. En una celda, esperando la horca, escribía cartas que no mandaba. A mi madre. A mi hermana. A nadie."
+    ke "{i}(pausa){/i} Yo también me defendía solo. En una celda, esperando la horca, escribía cartas que no mandaba. Al juez. A la pared. A nadie."
 
-    k "Las escribía para que alguien me escuchara. Nadie me escuchó. Hasta que me ejecutaron, y entonces me escuchó todo el mundo."
+    ke "Las escribía para que alguien me escuchara. Nadie me escuchó. Hasta que me ejecutaron, y entonces me escuchó todo el mundo."
 
     sera "¿Por qué te ejecutaron?"
 

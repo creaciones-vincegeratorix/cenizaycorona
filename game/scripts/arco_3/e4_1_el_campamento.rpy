@@ -12,19 +12,19 @@ label a3_e4_1:
 
     sera "¿Cómo te llamas? El nombre de verdad. No el del cuerpo."
 
-    k "Kazuki. Tōdō. Me llamo Kazuki Tōdō."
+    ke "Kazuki. Tōdō. Me llamo Kazuki Tōdō."
 
     sera "{i}(repitiendo, como probando){/i} Kazuki. En el idioma de los Superd, «Kaz» quiere decir «inquilino». «Uki» quiere decir «que se pudre». Kazuki: el inquilino que se pudre."
 
-    k "Me gusta. Es exacto."
+    ke "Me gusta. Es exacto."
 
     sera "¿Y el cuerpo?"
 
-    k "Eberardo. Sacerdote de Liria. Cuarenta años. Cansado."
+    ke "Eberardo. Sacerdote de Liria. Cuarenta años. Cansado."
 
     sera "¿Y tú? ¿Cuántos años tienes?"
 
-    k "Veintisiete. O más. El cuerpo suma. El alma no."
+    ke "Veintisiete. O más. El cuerpo suma. El alma no."
 
     sera "{i}(con una risa seca){/i} Entonces eres un viejo en un cuerpo de viejo. Qué grima."
 
@@ -36,7 +36,7 @@ label a3_e4_1:
 
     sera "Mi madre murió al parirme, que es una manera de irse sin dejar nota."
 
-    k "¿Y la casa?"
+    ke "¿Y la casa?"
 
     sera "La casa me tuvo catorce años. Me dieron un cuarto con ventana al patio de los sirvientes. Me dieron un vestido para las fiestas y una nodriza que me quería."
 

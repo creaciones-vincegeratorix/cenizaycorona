@@ -14,19 +14,19 @@ label a3_e6_1:
 
     sera "Es un menor. No es un monstruo. Es un animal con hambre. Pero tiene maná. Y tú necesitas maná."
 
-    k "¿Por qué necesito maná?"
+    ke "¿Por qué necesito maná?"
 
     sera "Porque te estás comiendo la pared. Porque el cuerpo de Eberardo no es tu cuerpo, y cuanto más lo uses, más te reconoce como dueño y más te rechaza."
 
     sera "Necesitas combustible. El maná de los demonios es el único que quema sin pedir permiso."
 
-    k "¿Y eso es todo?"
+    ke "¿Y eso es todo?"
 
     sera "No. Es un arte prohibida. La Iglesia la llama «devorar». La Orden la llamaba «el banquete del Grifo». Se come el corazón y la sangre de un demonio."
 
     sera "Y el demonio te deja algo: su fuerza, su memoria, su hambre. Y tú te quedas con algo de él. Es un trato. Y como todos los tratos, te deja marcado."
 
-    k "¿Tú lo has hecho?"
+    ke "¿Tú lo has hecho?"
 
     sera "No. Lo he visto. Vi a un mago-espadachín de la Orden hacerlo para curarse de una herida mortal. Se curó. Se curó y ya no pudo dormir."
 

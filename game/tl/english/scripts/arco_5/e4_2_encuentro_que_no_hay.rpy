@@ -32,8 +32,8 @@ translate english strings:
     old "{i}Al levantarse, ya en la puerta, Sera se detiene un segundo.{/i}"
     new "{i}As she gets up, already at the door, Sera pauses for a second.{/i}"
 
-    old "Oye. Varga va a cortar la carretera de la ceniza en primavera. No en el paso del norte: en el vado de Torrava. Lo sabe porque le he dejado una carta falsa y él la ha creído porque los hombres honrados creen las cartas."
-    new "Listen. Varga is going to cut the ash road in spring. Not at the northern pass: at the Torrava ford. You know it because I left him a false letter and he believed it, because honest men believe letters."
+    old "Oye. Varga va a cortar la carretera de la ceniza en primavera. No en el paso del norte: en el vado de Torrava. Lo sé porque le he dejado una carta falsa y él la ha creído porque los hombres honrados creen las cartas."
+    new "Listen. Varga is going to cut the ash road in spring. Not at the northern pass: at the Torrava ford. I know it because I left him a false letter and he believed it, because honest men believe letters."
 
     old "{i}Romelia sigue escribiendo, sin mirarla.{/i}"
     new "{i}Romelia goes on writing without looking at her.{/i}"

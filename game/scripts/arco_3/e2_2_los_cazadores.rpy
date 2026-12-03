@@ -16,17 +16,17 @@ label a3_e2_2:
 
     "Cazador grande" "Porque el gremio paga por información y tú estás en mi información. El sacerdote de Liria desembarcó esta mañana. Tú eres la única que le ha hablado."
 
-    k "{i}(en voz baja, para ella){/i} No te metas."
+    ke "{i}(en voz baja, para ella){/i} No te metas."
 
     sera "{i}(en voz baja, para él){/i} Ya estoy metida. Tú me metiste."
 
     "Inquisidor" "{i}(con la voz de un hombre que ha leído demasiado){/i} El que porta el cuerpo de Eberardo de Liria es un alma condenada. La Iglesia lo reclama. El gremio lo reclama. No hay nombre para lo que eres, pero hay precio."
 
-    kn "{i}(seco){/i} Aquí no hay Iglesia. Aquí hay un puente y un canal y un tipo que lee demasiado. La Iglesia no paga en Puerto Viento. El gremio no paga en Puerto Viento. ¿Quién os paga?"
+    ke "{i}(seco){/i} Aquí no hay Iglesia. Aquí hay un puente y un canal y un tipo que lee demasiado. La Iglesia no paga en Puerto Viento. El gremio no paga en Puerto Viento. ¿Quién os paga?"
 
     "Cazador grande" "Un intermediario. Un hombre de Ashwick que manda oro a los puertos. El oro no tiene bandera."
 
-    k "Todo el oro tiene bandera. La tuya es de mendigo con suerte."
+    ke "Todo el oro tiene bandera. La tuya es de mendigo con suerte."
 
     "El cazador grande se adelanta. La vara del inquisidor brilla con luz amarilla, la magia sagrada, la misma que el cuerpo de Eberardo usa para curar y que aquí, en este puente, sabe a herejía."
 
@@ -40,7 +40,7 @@ label a3_e2_2:
         "¿Qué haces en el puente?"
 
         "Entregarse para que la dejen a ella":
-            "Te adelantas para que la recompensa te separe de ella, pero Sera no lo permite."
+            "Te adelantas para que la recompensa te separe de ella, pero ella no lo permite."
             "Su espada canta en el viento y abre paso hacia el otro lado del canal."
             return "a3_e3_1"
 

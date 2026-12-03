@@ -41,7 +41,7 @@ translate english strings:
     old "{i}(con la voz baja){/i} A mí sí me diste de comer. Me diste de comer y no me preguntaste nada."
     new "{i}(in a low voice){/i} You fed me. You fed me and you asked me nothing."
 
-    old "{i}(sin mirarla){/i} No te lo agradezcas. No me gusta que me lo agradezcan."
+    old "{i}(sin mirarla){/i} No me lo agradezcas. No me gusta que me lo agradezcan."
     new "{i}(without looking at her){/i} Don't thank me for it. I don't like being thanked."
 
     old "No te lo agradezco. Solo lo cuento."

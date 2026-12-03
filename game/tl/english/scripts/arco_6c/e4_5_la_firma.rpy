@@ -8,8 +8,8 @@ translate english strings:
     old "{i}El momento. La cámara baja a la mano. La mano de Sera coge la pluma. La mano le tiembla: le tiembla desde la tienda, y no se le quita. La pluma se le mueve un poco sobre el papel.{/i}"
     new "{i}The moment. The camera comes down to the hand. Sera's hand takes the pen. Her hand shakes: it has been shaking since the tent, and it will not stop. The pen moves a little on the paper.{/i}"
 
-    old "{i}Nadie dice nada. La mano escribe: «Serafina Vhal». Tres sílabas y un apellido. No hay título. No hay espada. No hay música.{/i}"
-    new "{i}No one says anything. The hand writes: “Serafina Vhal”. Three syllables and a surname. There is no title. There is no sword. There is no music.{/i}"
+    old "{i}Nadie dice nada. La mano escribe: «Serafina Vhal». Cuatro sílabas y un apellido. No hay título. No hay espada. No hay música.{/i}"
+    new "{i}No one says anything. The hand writes: “Serafina Vhal”. Four syllables and a surname. There is no title. There is no sword. There is no music.{/i}"
 
     old "{i}Después firma Romelia: «Por la Coalición del Sur, Romelia, condesa de...», y el título se le queda a medias porque nadie recuerda ya el título completo. Después firma Vhessa, con una garra, y la garra rasga el papel, y no pasa nada.{/i}"
     new "{i}Then Romelia signs: “For the Southern Coalition, Romelia, countess of...”, and the title trails off because no one remembers the full title anymore. Then Vhessa signs, with a claw, and the claw tears the paper, and nothing happens.{/i}"

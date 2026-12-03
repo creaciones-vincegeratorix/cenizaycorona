@@ -27,7 +27,7 @@ translate japanese strings:
     new "身体は祈り、紙は風に揺れ、報奨金は50金貨。神父には多い。魔族には少ない。"
 
     old "Cincuenta coronas. Apunta. Cincuenta coronas son un caballo, un nombre falso, un barco, una vida entera si se administra. Cincuenta coronas son cuatro hombres con lanceta y una plaza llena de gente que prefiere mirar a mirarse."
-    new "50金貨だ。記録：50金貨は馬1頭、偽名、船。やりくりすれば人生一式ぶん。50金貨は、短剣を持った男4人と、見つめ合うより見られることを好む群衆で埋まる広場1つ。"
+    new "50金貨だ。記録：50金貨は馬1頭、偽名、船。やりくりすれば人生一式ぶん。50金貨は、短剣を持った男4人と、自分を見つめるより見物することを好む群衆で埋まる広場1つ。"
 
     old "Yo me quedo mirando el cartel un rato, el rato que se queda un oficinista mirando un formulario que sabe que va a rellenar mal. Luego arranco el cartel, lo doblo, me lo meto en la alforja."
     new "俺は手配書をしばらく眺める。書き損じると分かっている用紙を、事務員が眺める時間ぶん。それから手配書を剥がし、折り、鞍袋にしまう。"

@@ -104,7 +104,7 @@ translate english strings:
     old "{i}(llorando, con la sangre en la boca){/i} No puedo. No puedo. No puedo."
     new "{i}(crying, with blood in his mouth){/i} I can't. I can't. I can't."
 
-    old "{i}Kaede se arrodilla junto a él. Le coge la muñeca, donde está la marca del reloj. Se la aprieta.{/i}"
+    old "{i}Kadee se arrodilla junto a él. Le coge la muñeca, donde está la marca del reloj. Se la aprieta.{/i}"
     new "{i}Kadee kneels beside him. She takes his wrist, where the watch mark is. She grips it.{/i}"
 
     old "Basta. Basta. No puedes arreglar un agujero que no es del cuerpo."

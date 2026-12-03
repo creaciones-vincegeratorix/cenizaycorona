@@ -6,7 +6,7 @@ translate english strings:
     new "Bad End 4 · The Room Below"
 
     old "{i}Aquí otra vez el guion se corta. Lo que pasa en la sala de debajo del cráter pasa en varios días y en varios órganos y no se narra porque el narrador ya no es quien cuenta.{/i}"
-    new "{i}Here the script cuts out again. What happens in the room beneath the crater happens over several days and in several organs, and it goes un-narrated, because the narrator is no longer the one who counts.{/i}"
+    new "{i}Here the script cuts out again. What happens in the room beneath the crater happens over several days and in several organs, and it goes un-narrated, because the narrator is no longer the one telling it.{/i}"
 
     old "Dicen que el infierno es fuego. Mentira. El infierno es una sala donde uno sigue existiendo. El infierno es que te siguen dejando existir."
     new "They say hell is fire. A lie. Hell is a room where you go on existing. Hell is that they go on letting you exist."

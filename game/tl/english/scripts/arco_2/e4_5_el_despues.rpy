@@ -23,8 +23,8 @@ translate english strings:
     old "Oro"
     new "Gold"
 
-    old "Has curado a nueve. Has curado a los F. ¿Tú eres el cura del cartel?"
-    new "You healed nine. You healed the F-ranks. Are you the priest on the poster?"
+    old "Te he visto por el gremio y por la plaza. ¿Tú eres el cura del cartel?"
+    new "I have seen you around the guild and the square. Are you the priest on the poster?"
 
     old "Yo soy Tomás. Sanador del camino."
     new "I am Tomás. A healer of the road."

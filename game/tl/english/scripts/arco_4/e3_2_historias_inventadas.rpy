@@ -54,7 +54,7 @@ translate english strings:
     new "The story of the five."
 
     old "{i}Le cuento, sin nombres y sin detalles, que en aquel otro país fui condenado por cinco. Lo digo con la misma voz plana con la que se lee un recibo.{/i}"
-    new "{i}I tell him, with no names and no details, that in that other country I was condemned by five. I say it in the same flat voice in which one reads out a receipt.{/i}"
+    new "{i}I tell him, with no names and no details, that in that other country I was condemned for five. I say it in the same flat voice in which one reads out a receipt.{/i}"
 
     old "{i}Vorgath se queda callado un rato largo, con los seis dedos quietos sobre el brazo de hueso del trono.{/i}"
     new "{i}Vorgath stays quiet a long while, his six fingers still on the throne's bone arm.{/i}"

@@ -33,7 +33,7 @@ translate japanese strings:
     new "{i}（笑う）{/i} そりゃあない。そりゃあない。水にも継ぎ目はないよな？　それでも濡れる。"
 
     old "Se me acerca. Su pipa huele a hierbas que no son hierbas. Me toca la frente con un dedo frío."
-    new "こちらへ寄ってくる。パイプは、草ではない草の匂いがする。冷たい指で私の額に触れる。"
+    new "こちらへ寄ってくる。パイプは、草ではない草の匂いがする。冷たい指で俺の額に触れる。"
 
     old "Ese cuerpo no es tu casa. Tú eres el inquilino que se está comiendo la pared. Comes despacio, eso sí. Despacito. Como los buenos inquilinos."
     new "その身体はお前の家ではない。お前は壁を喰らい続けている下宿人だ。喰い方は遅い、それは認める。じわじわと。良い下宿人のように。"
@@ -51,7 +51,7 @@ translate japanese strings:
     new "{i}（退き、笑って）{/i} 怒らんよ。我は猫だ。猫は見て、黙る。黙らないときは、ネズミが面白いときだ。"
 
     old "Se queda en su piedra, fumando. Nos vamos. Sera no habla hasta que el pozo queda atrás."
-    new "老人は石の上でパイプを燻らせている。私たちは去る。井戸が背後になるまで、セラは口を開かなかった。"
+    new "老人は石の上でパイプを燻らせている。俺たちは去る。井戸が背後になるまで、セラは口を開かなかった。"
 
     old "No le hagas caso. Los Ojos ven maná, no verdades."
     new "気にするな。眼どもは魔力は見るが、真実は見ん。"

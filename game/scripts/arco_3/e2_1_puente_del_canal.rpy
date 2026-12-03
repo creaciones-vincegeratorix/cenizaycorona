@@ -17,19 +17,19 @@ label a3_e2_1:
 
     "La Orden del Grifo. Una orden de magos-espadachines que la Iglesia tolera y el gremio envidia. La capa es de la orden, pero está remendada con hilo de pescar."
 
-    k "No hay que ser muy listo. Una maga-espadachín de la Orden del Grifo, en un puerto de demonios, sola, con la espada a mano y la mirada en el agua: o está esperando a alguien o está esperando no estar esperando a nadie."
+    ke "No hay que ser muy listo. Una maga-espadachín de la Orden del Grifo, en un puerto de demonios, sola, con la espada a mano y la mirada en el agua: o está esperando a alguien o está esperando no estar esperando a nadie."
 
-    k "Yo apuesto por lo segundo. La gente que espera a alguien compra vino. La gente que espera no estar esperando a nadie compra silencio, y el silencio es gratis."
+    ke "Yo apuesto por lo segundo. La gente que espera a alguien compra vino. La gente que espera no estar esperando a nadie compra silencio, y el silencio es gratis."
 
     "Me siento a dos metros de ella en el pretil. El agua del canal es negra y lenta. No me mira. Tarda doce segundos en hablar."
 
     sera "El agua de aquí no refleja. Llevo una semana intentando ver mi cara en ella y no sale. Es el maná, dicen. El maná se come los reflejos."
 
-    k "¿Te interesa tu cara?"
+    ke "¿Te interesa tu cara?"
 
     sera "No. Me interesa la de otra persona. La busco hace años y no sale."
 
-    k "¿Y si no sale?"
+    ke "¿Y si no sale?"
 
     sera "Entonces me siento aquí hasta que el agua se canse de mí."
 
@@ -37,11 +37,11 @@ label a3_e2_1:
 
     sera "Tú hueles a incienso."
 
-    k "Me baño poco."
+    ke "Me baño poco."
 
     sera "No. Hueles a Iglesia. A cera quemada y a libros que nadie abre. Eres del norte."
 
-    k "Soy de ninguna parte. Y tú, con esa capa, eres de la Orden. ¿Qué hace una maga-espadachín de la Orden del Grifo en un puente de demonios?"
+    ke "Soy de ninguna parte. Y tú, con esa capa, eres de la Orden. ¿Qué hace una maga-espadachín de la Orden del Grifo en un puente de demonios?"
 
     sera "Lo mismo que un sacerdote de aldea en un puente de demonios. Nada. Todo el mundo hace nada hasta que el mundo le pide algo."
 

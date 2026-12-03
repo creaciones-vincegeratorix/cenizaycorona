@@ -15,7 +15,7 @@ translate english strings:
     new "{i}Sera has grown faster and quieter. I have grown stronger and emptier. Eberardo's body ages a little less; the mana stitches it up from the inside, like a patient tailor.{/i}"
 
     old "{i}A veces, por la noche, reza. Yo no rezo. Pero el cuerpo reza, y yo lo dejo, porque las oraciones son el único trámite que el cuerpo conserva y no quiero que se me acaben los trámites.{/i}"
-    new "{i}Sometimes, at night, she prays. I don't pray. But the body prays, and I let it, because prayers are the only formality the body has kept, and I don't want to run out of formalities.{/i}"
+    new "{i}Sometimes, at night, it prays. I don't pray. But the body prays, and I let it, because prayers are the only formality the body has kept, and I don't want to run out of formalities.{/i}"
 
     old "{i}Una noche, junto al fuego, Sera descansa con la espada desnuda sobre las rodillas, limpiándola sin mirar la hoja.{/i}"
     new "{i}One night, by the fire, Sera rests with the bare sword across her knees, cleaning it without looking at the blade.{/i}"

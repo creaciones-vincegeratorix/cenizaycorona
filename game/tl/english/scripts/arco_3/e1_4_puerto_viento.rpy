@@ -65,8 +65,8 @@ translate english strings:
     old "Pagar con una mentira"
     new "Pay with a lie"
 
-    old "Les dices que eres un mensajero de la Señora Vorgath. Te dejan pasar, pero tu paso queda registrado en la tabla de conchas."
-    new "You tell them you are a messenger of Lady Vorgath. They let you pass, but your passage is recorded on the shell board."
+    old "Les dices que eres un mensajero de el Señor Vorgath. Te dejan pasar, pero tu paso queda registrado en la tabla de conchas."
+    new "You tell them you are a messenger of Lord Vorgath. They let you pass, but your passage is recorded on the shell board."
 
     old "Más tarde, junto al canal, te cruzas con una mujer solitaria sentada en el pretil del puente, con la capa rasgada de la Orden del Grifo... justo cuando el pasado te alcanza."
     new "Later, by the canal, you cross paths with a lone woman sitting on the parapet of the bridge, wearing the torn cloak of the Order of the Griffon... just as your past catches up with you."

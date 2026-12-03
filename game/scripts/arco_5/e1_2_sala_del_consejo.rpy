@@ -45,7 +45,7 @@ label a5_e1_2:
 
     urag "Los niños son un mal negocio. Comen, crecen y escapan. Los adultos rinden más. Una cuadrilla de carga, bien encadenada, mueve una cantera."
 
-    urag "El Continente Central tiene mil aldeas como la que perdimos en la Zona de Conflicto. Mil aldeadas de trigo y de brazos. No hay que matar a todos. Hay que {i}medirlos{/i}."
+    urag "El Continente Central tiene mil aldeas como la que perdimos en la Zona de Conflicto. Mil aldeas de trigo y de brazos. No hay que matar a todos. Hay que {i}medirlos{/i}."
 
     "{i}Hablo con la voz de Vorgath, que es la mía, que es la de él.{/i}"
 

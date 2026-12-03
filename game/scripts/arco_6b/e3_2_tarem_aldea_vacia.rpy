@@ -73,7 +73,7 @@ label a6b_e3_2:
 
     ren "{i}(llorando, con la sangre en la boca){/i} No puedo. No puedo. No puedo."
 
-    "{i}Kaede se arrodilla junto a él. Le coge la muñeca, donde está la marca del reloj. Se la aprieta.{/i}"
+    "{i}Kadee se arrodilla junto a él. Le coge la muñeca, donde está la marca del reloj. Se la aprieta.{/i}"
 
     kadee "Basta. Basta. No puedes arreglar un agujero que no es del cuerpo."
 

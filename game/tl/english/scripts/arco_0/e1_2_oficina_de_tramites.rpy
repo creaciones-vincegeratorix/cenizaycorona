@@ -109,3 +109,6 @@ translate english strings:
 
     old "{i}Sale. El pasillo se lo traga. Queda sola la puerta de salida, por donde entra un chorro de luz blanca, de sol de invierno, de un sol que no calienta, que es solo luz, que es solo una lámpara más.{/i}"
     new "{i}He leaves. The corridor swallows him. Only the exit door is left, with a jet of white light coming in, winter sun, a sun that gives no heat, that is only light, that is only one more lamp.{/i}"
+
+    old "Gracias.{#formal}"
+    new "Thank you.{#formal}"

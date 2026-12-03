@@ -9,13 +9,13 @@ translate japanese strings:
     new "{i}夜。身体ははしごを下り、屋根を渡り、家畜小屋へ飛び下り、物音もなく生垣を抜ける。ブルマルバホの森。楢。蕨。泥。{/i}"
 
     old "{i}El cuerpo corre; yo voy dentro, contando los pasos. Atrás, la campana. Atrás, los perros. Atrás, la voz de Duran: «¡Padre! ¡Vuelva!». El cuerpo no vuelve. El cuerpo corre. La luna se esconde. El bosque huele a lluvia.{/i}"
-    new "{i}身体が走る。俺は中で、歩数を数えている。後ろで鐘が鳴る。後ろで犬が吠える。後ろからデュランの声がする、「神父！ 戻りください！」と。身体は戻らない。身体は走る。月が隠れる。森は雨の匂いがする。{/i}"
+    new "{i}身体が走る。俺は中で、歩数を数えている。後ろで鐘が鳴る。後ろで犬が吠える。後ろからデュランの声がする、「神父！ お戻りください！」と。身体は戻らない。身体は走る。月が隠れる。森は雨の匂いがする。{/i}"
 
     old "{i}A la una, el cuerpo se detiene junto a un arroyo. La magia sale de las manos hacia el barro: una zancada falsa, una pista que se borra. La magia cobra: la mano se queda fría, la marca negra sube por la muñeca.{/i}"
     new "{i}午前1時、身体が小川のそばで立ち止まる。魔法が手から泥へ放たれる。偽りの足跡。消される痕跡。魔法は代価を取る。手は冷えたままになり、黒い印が手首を上っていく。{/i}"
 
     old "Anoto: el bosque me cubre. Anoto: los perros se confunden. Anoto: el reflejo de Eberardo quiere volver; le doy un Padrenuestro, y el reflejo se calla."
-    new "記録：森は俺を隠す。記録：犬は迷う。記録：エベラルドの映し身は帰りたがる。主の祈りを一つ与えると、映し身は黙る。"
+    new "記録：森は俺を隠す。記録：犬は迷う。記録：エベラルドの反射は帰りたがる。主の祈りを一つ与えると、反射は黙る。"
 
     old "{i}Al alba, el cuerpo sube una loma. Abajo, el valle de Brumalbajo, con el humo de Liria, con el campanario, con la casa de adobe y la higuera, blanca bajo la escarcha. El cuerpo mira atrás un minuto. El cuerpo no mira atrás un minuto más.{/i}"
     new "{i}夜明け、身体が丘を登る。眼下にブルマルバホの谷。リリアの煙。鐘楼。土壁の家とイチジクの木。霜の下で白んでいる。身体は一分だけ振り返る。身体はそれ以上振り返らない。{/i}"

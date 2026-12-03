@@ -27,7 +27,7 @@ label a5_e4_2:
 
     "{i}Al levantarse, ya en la puerta, Sera se detiene un segundo.{/i}"
 
-    sera "Oye. Varga va a cortar la carretera de la ceniza en primavera. No en el paso del norte: en el vado de Torrava. Lo sabe porque le he dejado una carta falsa y él la ha creído porque los hombres honrados creen las cartas."
+    sera "Oye. Varga va a cortar la carretera de la ceniza en primavera. No en el paso del norte: en el vado de Torrava. Lo sé porque le he dejado una carta falsa y él la ha creído porque los hombres honrados creen las cartas."
 
     "{i}Romelia sigue escribiendo, sin mirarla.{/i}"
 

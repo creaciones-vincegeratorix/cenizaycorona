@@ -17,8 +17,8 @@ translate english strings:
     old "{i}Una mesita atornillada. Una taza de plástico. Un bloc de notas del hospital, de papel fino, con el logo azul de una aseguradora. La tinta ya va escaseando.{/i}"
     new "{i}A small table bolted down. A plastic cup. A hospital notepad, thin paper, with the blue logo of an insurance company. The ink is already running low.{/i}"
 
-    old "Hoy es el día. Mañana no, hoy. Me lo dijeron a las seis y cuarto, con el café, que no me lo he tomado, con el café que sabe a agua caliente y a papel."
-    new "Today is the day. Not tomorrow, today. They told me at six fifteen, with the coffee, which I did not drink, with the coffee that tastes of hot water and paper."
+    old "Mañana es el día. No la semana que viene, mañana. Me lo dijeron a las seis, con el café, que no me lo he tomado, con el café que sabe a agua caliente y a papel."
+    new "Tomorrow is the day. Not next week, tomorrow. They told me at six, with the coffee, which I did not drink, with the coffee that tastes of hot water and paper."
 
     old "Me lo dijeron sin mirarme a los ojos, que es la forma en que lo dicen todos aquí, sin mirar, porque mirar sería reconocer que estoy aquí, que estoy vivo, que dentro de unas horas no voy a estarlo."
     new "They told me without looking me in the eye, which is how everyone says it here, without looking, because looking would mean admitting that I am here, that I am alive, that in a few hours I will not be."
@@ -32,8 +32,8 @@ translate english strings:
     old "{i}Pausa. La mirada baja hacia el bloc. Las páginas están llenas de letra pequeña, apretada, inclinada hacia la derecha, como si las palabras corrieran hacia un borde que no existe.{/i}"
     new "{i}Pause. His eyes drop to the notepad. The pages are full of small cramped handwriting, slanting to the right, as if the words were running toward an edge that does not exist.{/i}"
 
-    old "Llevo veintiséis meses escribiendo en este bloc. Veintiséis meses, que son dos años y dos meses, que son setecientos treinta días, que son un número redondo si lo miras desde lejos, desde muy lejos..."
-    new "I have been writing in this notepad for twenty-six months. Twenty-six months, which is two years and two months, which is seven hundred and thirty days, which is a round number if you look at it from far away, from very far away..."
+    old "Llevo veintiséis meses escribiendo en este bloc. Veintiséis meses, que son dos años y dos meses, que son setecientos noventa días, que son un número redondo si lo miras desde lejos, desde muy lejos..."
+    new "I have been writing in this notepad for twenty-six months. Twenty-six months, which is two years and two months, which is seven hundred and ninety days, which is a round number if you look at it from far away, from very far away..."
 
     old "Desde la ventana de una oficina en el piso catorce, donde los días también eran un número, y los lunes, y los martes, y las reuniones, y el tren de las siete y cuarenta y dos, y el mismo asiento, y el mismo hombro, y el mismo silencio."
     new "From the window of an office on the fourteenth floor, where the days were a number too, and the Mondays, and the Tuesdays, and the meetings, and the 7:42 train, and the same seat, and the same shoulder, and the same silence."

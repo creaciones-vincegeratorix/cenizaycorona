@@ -36,7 +36,7 @@ translate english strings:
     new "Three titles and one nickname. Nicknames are the only thing you earn without formalities."
 
     old "{i}Sera está de pie a su derecha, con una corona más pequeña y una espada que ya no se usa. Sera mira la sala con la cara de quien ha ganado algo que no pedía.{/i}"
-    new "{i}Sera stands at his right, with a smaller crown and a sword that is no longer worn. Sera looks at the room with the face of someone who has won something she never asked for.{/i}"
+    new "{i}Sera stands at his right, with a smaller crown and a sword that is no longer used. Sera looks at the room with the face of someone who has won something she never asked for.{/i}"
 
     old "{i}(bajito, sin mirarlo){/i} Me duele la espalda."
     new "{i}(low, without looking at him){/i} My back hurts."

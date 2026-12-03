@@ -3,7 +3,7 @@
 translate japanese strings:
 
     old "Arco 1 · Negociar con los reflejos"
-    new "アーク1 · 映し身と交渉する"
+    new "アーク1 · 反射と交渉する"
 
     old "{i}El cuerpo se levanta. Las manos del cuerpo quieren hacer la cruz; las dejo un momento, para que el gesto se enfríe. Las piernas quieren correr al bosque; las corto.{/i}"
     new "{i}身体が立ち上がる。身体の手が十字を切ろうとする。ひとまずやらせて、仕草を冷ます。脚が森へ走ろうとする。切り捨てる。{/i}"
@@ -29,8 +29,8 @@ translate japanese strings:
     old "{i}(desde la plaza){/i} ¡Qué ha hecho con la niña! ¡Padre, qué ha hecho con la niña!"
     new "{i}（広場から）{/i} あの子に何をしたのです！ 神父様、あの子に何をしたのです！"
 
-    old "{i}El cuerpo mira la ventana. La higuera. El tejado. El valle, al otro lado del bosque. Calculo: los hombres de Duran son cuatro; los vecinos son veinte; la ventana del desván da al tejado; el tejado da al patio trasero.{/i}"
-    new "{i}身体が窓を見る。イチジクの木。屋根。森の向こうの谷。俺は計算する。デュランの手下は4人。隣人は20人。屋根裏の窓は屋根に面している。屋根は裏庭に出る。{/i}"
+    old "{i}El cuerpo mira la ventana. La higuera. El tejado. El valle, al otro lado del bosque. Calculo: los hombres de Duran son dos; los vecinos son veinte; la ventana del desván da al tejado; el tejado da al patio trasero.{/i}"
+    new "{i}身体が窓を見る。イチジクの木。屋根。森の向こうの谷。俺は計算する。デュランの手下は2人。隣人は20人。屋根裏の窓は屋根に面している。屋根は裏庭に出る。{/i}"
 
     old "{i}El patio trasero da al corral; el corral da al camino del molino; el camino del molino se pierde en el bosque; el bosque baja al valle; el valle lleva a la Zona de Conflicto.{/i}"
     new "{i}裏庭は家畜小屋に出る。家畜小屋は粉屋への道に通じる。粉屋への道は森に消える。森は谷へ下る。谷は紛争地帯へ続く。{/i}"

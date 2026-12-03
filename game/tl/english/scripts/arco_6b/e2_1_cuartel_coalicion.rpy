@@ -44,7 +44,7 @@ translate english strings:
     old "No lo hagas más."
     new "Don't do it again."
 
-    old "{i}Kaede, veinte años, el pelo corto, una cicatriz que le cruza la mejilla izquierda desde la oreja hasta la comisura. Lleva la espada al costado, no a la espalda: una espadachín de verdad, que sabe que la espalda es para los muertos.{/i}"
+    old "{i}Kadee, veinte años, el pelo corto, una cicatriz que le cruza la mejilla izquierda desde la oreja hasta la comisura. Lleva la espada al costado, no a la espalda: una espadachín de verdad, que sabe que la espalda es para los muertos.{/i}"
     new "{i}Kadee: twenty years old, short hair, a scar that cuts across her left cheek from ear to mouth corner. She wears her sword at her hip, not on her back: a real swordswoman, who knows the back is for the dead.{/i}"
 
     old "{i}(escondiendo la taza){/i} No he hecho nada."
@@ -65,7 +65,7 @@ translate english strings:
     old "No. Voy a enseñarte a sostener la espada. Si vas a morir, que sea con la empuñadura en la mano y no con el reloj."
     new "No. I'm going to teach you to hold the sword. If you're going to die, you'll die with the hilt in your hand, not the watch."
 
-    old "{i}Le pone la espada en la mano. Le corrige los dedos. La postura. El peso. Ren es malo. Malísimo. Se equivoca con los pies, con los hombros, con la respiración. Kaede no se ríe. Solo corrige.{/i}"
+    old "{i}Le pone la espada en la mano. Le corrige los dedos. La postura. El peso. Ren es malo. Malísimo. Se equivoca con los pies, con los hombros, con la respiración. Kadee no se ríe. Solo corrige.{/i}"
     new "{i}She puts the sword in his hand. Corrects his fingers. His stance. His balance. Ren is bad. Terrible. He gets his feet wrong, his shoulders, his breathing. Kadee does not laugh. She only corrects.{/i}"
 
     old "¿Por qué me proteges?"

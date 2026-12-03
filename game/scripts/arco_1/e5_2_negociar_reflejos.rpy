@@ -21,7 +21,7 @@ label a1_e5_2:
 
     marta "{i}(desde la plaza){/i} ¡Qué ha hecho con la niña! ¡Padre, qué ha hecho con la niña!"
 
-    "{i}El cuerpo mira la ventana. La higuera. El tejado. El valle, al otro lado del bosque. Calculo: los hombres de Duran son cuatro; los vecinos son veinte; la ventana del desván da al tejado; el tejado da al patio trasero.{/i}"
+    "{i}El cuerpo mira la ventana. La higuera. El tejado. El valle, al otro lado del bosque. Calculo: los hombres de Duran son dos; los vecinos son veinte; la ventana del desván da al tejado; el tejado da al patio trasero.{/i}"
 
     "{i}El patio trasero da al corral; el corral da al camino del molino; el camino del molino se pierde en el bosque; el bosque baja al valle; el valle lleva a la Zona de Conflicto.{/i}"
 

@@ -17,8 +17,8 @@ translate japanese strings:
     old "Pienso eso antes de pensar nada piadoso, y la primera voz que me sale no es la mía. Es la de él: una cadencia lenta, educada, de anfitrión."
     new "敬虔なことを考える前に、そう考える。最初に出る声は私の声ではない。彼の声だ。ゆっくりとした、礼儀正しい、主人の口調。"
 
-    old "El cuerpo recuerda la cortesía aunque el alma haya cambiado de inquilino. A veces, cuando me siento en la losa, la columna se endereza sola y las manos, estas manos de dos metros y medio con garras negras, se cruzan sobre las rodillas con una delicadeza horrible."
-    new "魂が入替わっても、身体は礼儀を覚えている。石板に腰かけると、背筋が勝手に伸びる。手が——この、黒い鉤爪のついた2メートル半の手が——膝の上で、恐ろしい優雅さに組まれる。"
+    old "El cuerpo recuerda la cortesía aunque el alma haya cambiado de inquilino. A veces, cuando me siento en la losa, la columna se endereza sola y las manos, estas manos de un cuerpo de tres metros, con garras negras, se cruzan sobre las rodillas con una delicadeza horrible."
+    new "魂が入替わっても、身体は礼儀を覚えている。石板に腰かけると、背筋が勝手に伸びる。手が——この、黒い鉤爪のついた3メートルの巨体の手が——膝の上で、恐ろしい優雅さに組まれる。"
 
     old "Otras veces la boca sonríe antes de que yo decida sonreír. Lo llamo el inquilino. No responde. Solo deja muecas."
     new "口が、私が笑うと決める前に笑うこともある。それを下宿人と呼んでいる。返事はない。ただ、歪みだけを残す。"
@@ -26,8 +26,8 @@ translate japanese strings:
     old "Me miro las palmas. Escamas frías. Venas que brillan cuando el maná sube."
     new "掌を見る。冷たい鱗。魔力が高ぶると光る血管。"
 
-    old "Cuarenta años de oficinista en Tokio, veintisiete de ellos contando papeles, y ahora cuento otra cosa: granos, carros, bocas, cadenas, corazones. Un trámite es un trámite. Cambia el membrete y poco más."
-    new "東京で40年の会社員、その27年は書類を数える仕事だった。いまは別のものを数えている。穀粒を、車を、口を、鎖を、心臓を。手続は手続だ。変わるのは便箋の見出し、それだけだ。"
+    old "Veintisiete años de vida en Tokio, los últimos contando papeles, y ahora cuento otra cosa: granos, carros, bocas, cadenas, corazones. Un trámite es un trámite. Cambia el membrete y poco más."
+    new "東京での27年の人生、その晩年は書類を数える仕事だった。いまは別のものを数えている。穀粒を、車を、口を、鎖を、心臓を。手続は手続だ。変わるのは便箋の見出し、それだけだ。"
 
     old "El alma de Eberardo no está aquí. Lo digo porque a veces busco su voz, el sacerdote que fue mi primera casa, la costumbre de bendecir el pan y la frente. No está. Se quedó en un cuerpo que abandoné cuando dejó de servir."
     new "エベラルドの魂はここにはいない。そう断言するのは、ときどきその声を探すからだ。私の最初の家だった神父の声を。パンと額を祝福する癖を。いない。役に立たなくなった身体を私が捨てたとき、そこに残ったのだ。"
@@ -36,7 +36,7 @@ translate japanese strings:
     new "残ったのは、癖の癖だ。ときどき、杯を手にしたまま、親指が空中に十字を描く。私が描くのではない。描かせるのだ。ヴォルガスの下宿人も同じことをする。葡萄酒の杯で、喉を指2本ぶんだけかがめる。"
 
     old "{i}Sera aparece en la puerta, con la espada al hombro y el pelo recogido en un moño sucio.{/i}"
-    new "{i}セラが入口に現れる。肩に剣、汚いもんまと結んだ髪。{/i}"
+    new "{i}セラが入口に現れる。肩に剣、汚いお団子に結んだ髪。{/i}"
 
     old "¿Señor? Están todos en la sala. Zarn ha traído sus cuentas. Kurama ha traído sus deudas."
     new "陛下？　全員、広間に来ています。ザーンは勘定を持ってきました。クラマは債権を持ってきました。"
@@ -56,7 +56,7 @@ translate japanese strings:
     old "¿Señor?"
     new "陛下？"
 
-    old "Si Zarn me habla de prudencia, tú me miras. Si me mira, yo recuerdo por qué estoy aquí."
+    old "Si Zarn me habla de prudencia, tú me miras. Si me miras, yo recuerdo por qué estoy aquí."
     new "ザーンが慎重論を唱えたら、おまえは私を見ろ。視線が触れれば、私がなぜここにいるかを思い出す。"
 
     old "{i}Una sonrisa rota cruza su rostro, de demonio y de otra cosa más vieja.{/i}"

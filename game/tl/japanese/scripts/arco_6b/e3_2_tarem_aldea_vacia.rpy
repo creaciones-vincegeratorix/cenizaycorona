@@ -104,7 +104,7 @@ translate japanese strings:
     old "{i}(llorando, con la sangre en la boca){/i} No puedo. No puedo. No puedo."
     new "{i}（泣きながら、口の中は血の味）{/i}できない。できない。できない。"
 
-    old "{i}Kaede se arrodilla junto a él. Le coge la muñeca, donde está la marca del reloj. Se la aprieta.{/i}"
+    old "{i}Kadee se arrodilla junto a él. Le coge la muñeca, donde está la marca del reloj. Se la aprieta.{/i}"
     new "{i}カディが隣に膝まずく。時計の刻印のある手首を取る。握りしめる。{/i}"
 
     old "Basta. Basta. No puedes arreglar un agujero que no es del cuerpo."

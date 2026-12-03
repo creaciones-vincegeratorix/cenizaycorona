@@ -6,7 +6,7 @@ label a6_e2_3:
     $ save_name = _("Arco 6 · El informe de Sera")
     scene bg a6_e2_3 with fade
 
-    "{i}Sera lleva la espía y la limpieza. Es buena. Es demasiado buena.{/i}"
+    "{i}Sera lleva el espionaje y la limpieza. Es buena. Es demasiado buena.{/i}"
 
     show fg kazuki_en_vorgath at left with dissolve
     show fg sera_demonio at right with dissolve

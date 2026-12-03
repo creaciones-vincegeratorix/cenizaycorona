@@ -25,19 +25,19 @@ label a6_e5_3:
     kn "Nota seis: mañana hay cola."
 
     menu:
-        "La última decisión (no salva nada):"
+        "La última nota que queda por archivar (no salva nada):"
 
-        "Perdonar a Elena":
+        "Anotar que perdonaste a Elena":
             $ vn_ultima_decision = "perdonar"
-            "{i}La mandas al exilio con una renta. Elena no perdona y no olvida, pero vive.{/i}"
+            "{i}La mandaste al exilio con una renta cuando aún vivía. Elena no perdonó y no olvidó, pero vivió.{/i}"
 
         "Devorar a Eberardo del todo":
             $ vn_ultima_decision = "devorar_eberardo"
             "{i}Te tomas el último destello que queda de la voz del sacerdote y te lo comes. El imperio no se entera. Tú sí.{/i}"
 
-        "Matar a Sera":
+        "Anotar que mataste a Sera":
             $ vn_ultima_decision = "matar_sera"
-            "{i}La matas antes de que envejezca del todo, por piedad. Ella te dice \"gracias\" y tú no se lo perdonas en trescientos años.{/i}"
+            "{i}La mataste antes de que envejeciera del todo, por piedad. Ella te dijo \"gracias\" y tú no se lo has perdonado en trescientos años.{/i}"
 
     "{i}Y así, en un escritorio de oro viejo, con cinco continentes encadenados y un cielo que no se acaba, un hombre que fue un monstruo y que ahora es un mueble sigue anotando las cosas del día, porque las cosas del día son lo único que no se le caen de las manos.{/i}"
 

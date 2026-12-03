@@ -29,13 +29,13 @@ translate japanese strings:
     old "Es la única que tengo."
     new "持っているのは、それだけだ。"
 
-    old "{i}Se quedan. Abajo, Romelia cierra el libro. Aya siembra. Kaede está enterrada en el bosque, junto a Veyra, con una losa de madera y su nombre.{/i}"
+    old "{i}Se quedan. Abajo, Romelia cierra el libro. Aya siembra. Kadee está enterrada en el bosque, junto a Veyra, con una losa de madera y su nombre.{/i}"
     new "{i}二人は留まる。下で、ロメリアが帳簿を閉じる。アヤが種を蒔く。カディは森に埋葬されている。ヴェイラの隣に。木の板の墓標と、名前を添えて。{/i}"
 
     old "{i}Sera está enterrada al lado, con otra losa, sin nombre: nadie sabe qué nombre ponerle. La Iglesia quiere quemarla; Liora lo impide.{/i}"
     new "{i}セラはその隣に埋葬されている。もう一つの板を添えて。名前なしのまま。何と書けばいいか、誰も知らない。教会は彼女を焼きたがった。リオラが止めた。{/i}"
 
-    old "¿Por qué la entierras junto a Kaede?"
+    old "¿Por qué la entierras junto a Kadee?"
     new "なぜカディの隣に埋める。"
 
     old "{i}(con la voz pequeña){/i} Porque alguien tuvo que quererla."

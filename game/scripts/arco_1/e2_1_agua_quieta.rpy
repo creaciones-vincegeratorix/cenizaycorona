@@ -11,7 +11,7 @@ label a1_e2_1:
 
     show fg eberardo at center with dissolve
 
-    "{i}El cuerpo coge el espejo. La mano tiembla; no es mía la mano que tiembla. El espejo devuelve una cara: cuarenta años, una barba de tres días, el pelo con canas en las sienes, los ojos hundidos, una cicatriz en la mandíbula, una boca de hombre que ha rezado mucho.{/i}"
+    "{i}El cuerpo coge el espejo. La mano tiembla; no es mía la mano que tiembla. Por primera vez sin la niebla de la fiebre, el espejo devuelve una cara con nitidez: cuarenta años, una barba de tres días, el pelo con canas en las sienes, los ojos hundidos, una cicatriz en la mandíbula, una boca de hombre que ha rezado mucho.{/i}"
 
     "{i}No soy yo. Yo tenía veintisiete años, una cara redonda de oficinista, una mandíbula sin cicatrices, una boca que no rezaba. Este es otra cara. Esta cara me mira y yo la miro, y entre los dos no hay acuerdo.{/i}"
 

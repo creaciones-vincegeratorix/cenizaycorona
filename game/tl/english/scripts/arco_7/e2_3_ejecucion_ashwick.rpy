@@ -29,8 +29,8 @@ translate english strings:
     old "Es bonito, de un modo torcido, que una plaza entera te mire. Uno pasa la vida entera sin que nadie lo mire."
     new "It is beautiful, in a twisted way, to have a whole square looking at you. A person goes through an entire life with no one looking at him."
 
-    old "Yo pasé veintisiete años en una oficina de Shinjuku sin que nadie me mirase y ahora me miran ochocientas personas de una vez y es la última vez."
-    new "I spent twenty-seven years in a Shinjuku office with no one looking at me, and now eight hundred people look at me at once, and it is the last time."
+    old "Yo pasé veintisiete años en Tokio, en una oficina de Shinjuku, sin que nadie me mirase y ahora me miran ochocientas personas de una vez y es la última vez."
+    new "I spent twenty-seven years in Tokyo, in a Shinjuku office, with no one looking at me, and now eight hundred people look at me at once, and it is the last time."
 
     old "{i}El golpe. La plaza aplaude un segundo y luego se da cuenta de que no hay nada que aplaudir y el aplauso se muere igual de rápido que nació.{/i}"
     new "{i}The blow. The square applauds for one second and then realizes there is nothing to applaud, and the applause dies as quickly as it was born.{/i}"

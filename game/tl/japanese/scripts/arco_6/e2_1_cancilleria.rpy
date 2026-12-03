@@ -39,7 +39,7 @@ translate japanese strings:
     new "いや。列に並べろ。"
 
     old "{i}(apuntando){/i} Señor. Es la cuarta de la cola de mañana."
-    new "{i}（指し示して）{/i}陛下。明日の列の4番目です。"
+    new "{i}（書き留めながら）{/i}陛下。明日の列の4番目です。"
 
     old "Poner una revuelta en la cola. Ahora entiendo por qué a los dictadores les dura el pelo."
     new "反乱を列に並べる。いまなら分かる、独裁者の髪が長持ちする理由が。"

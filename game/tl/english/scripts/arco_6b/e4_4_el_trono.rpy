@@ -8,7 +8,7 @@ translate english strings:
     old "{i}El salón del trono está vacío. Los esclavos han huido por las celdas. Los demonios de la guardia están muertos o huidos. Solo quedan: el trono, la mesa larga, Sera, y Kazuki.{/i}"
     new "{i}The throne hall is empty. The slaves have fled to the cells. The demons of the guard are dead or fled. Only these remain: the throne, the long table, Sera, and Kazuki.{/i}"
 
-    old "{i}Sera está herida: la herida de Kaede, en el costado, que no cierra. Se apoya en la espada.{/i}"
+    old "{i}Sera está herida: la herida de Kadee, en el costado, que no cierra. Se apoya en la espada.{/i}"
     new "{i}Sera is wounded: Kadee's wound, in her side, which will not close. She leans on her sword.{/i}"
 
     old "{i}Kazuki está de pie, delante del trono, con las manos en los bolsillos. No tiene espada. No la necesita: tiene el cuerpo de Vorgath, los corazones devorados, el Pacto de Sangre, la Transposición. Tiene de todo. Tiene demasiado.{/i}"
@@ -47,7 +47,7 @@ translate english strings:
     old "{i}El combate es corto. Liora abre una vía en el brazo de Sera; Sera abre una vía en el hombro de Liora. Las dos caen. Liora se levanta. Sera no.{/i}"
     new "{i}The fight is short. Liora opens a gash in Sera's arm; Sera opens a gash in Liora's shoulder. Both fall. Liora gets up. Sera does not.{/i}"
 
-    old "{i}La herida del costado no cierra; la magia de Kaede, o la de Veyra, o simplemente el cuerpo de Sera, que ya no es del todo cuerpo.{/i}"
+    old "{i}La herida del costado no cierra; la magia de Kadee, o la de Veyra, o simplemente el cuerpo de Sera, que ya no es del todo cuerpo.{/i}"
     new "{i}The wound in her side will not close; Kadee's magic, or Veyra's, or simply Sera's body, which is no longer entirely a body.{/i}"
 
     old "{i}(en el suelo, con la voz que se le apaga){/i} No me mires. No me compadezcas. No me des pena."

@@ -61,3 +61,6 @@ translate japanese strings:
 
     old "Los Viejos ofrecen oro, pasajes y paciencia. También meten un espía en nuestra propia cama. Acepto el riesgo: todos los trámites tienen letra pequeña."
     new "古株は金と、通行の自由と、忍耐を差し出す。同時に間諜を我々の寝台へ送り込む。リスクは受け入れる。どの手続にも細かい文字がある。"
+
+    old "No.{#llano}"
+    new "いや。{#llano}"

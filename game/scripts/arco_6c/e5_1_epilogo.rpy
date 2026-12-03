@@ -36,7 +36,7 @@ label a6c_e5_1:
 
     "{i}Sera se sienta en el dintel, con las piernas fuera, y mira el valle. El valle es verde. El verde es un color que no perdona: crece sobre la ceniza como si nada.{/i}"
 
-    sera "No sé por quién lloré. Todavía. A veces me despierto y la almohada está húmeda y no sé si es por él, por mí, por la niña que fui, por la que no cogí la mano, por el mundo."
+    sera "No sé por quién lloré. Todavía. A veces me despierto y la almohada está húmeda y no sé si es por él, por mí, por la niña que fui, por la que no me cogió la mano, por el mundo."
 
     sera "No lo sé. No lo sabré. Eso es lo que tiene llorar sin saber: no se puede firmar. No se puede archivar. Solo se puede dejar que pase."
 

@@ -32,7 +32,7 @@ translate japanese strings:
     old "{i}Al levantarse, ya en la puerta, Sera se detiene un segundo.{/i}"
     new "{i}席を立ち、戸口で、セラが一瞬足を止める。{/i}"
 
-    old "Oye. Varga va a cortar la carretera de la ceniza en primavera. No en el paso del norte: en el vado de Torrava. Lo sabe porque le he dejado una carta falsa y él la ha creído porque los hombres honrados creen las cartas."
+    old "Oye. Varga va a cortar la carretera de la ceniza en primavera. No en el paso del norte: en el vado de Torrava. Lo sé porque le he dejado una carta falsa y él la ha creído porque los hombres honrados creen las cartas."
     new "おい。ヴァルガは春に灰の街道を断つ。北の峠じゃない。トッラヴァの瀬だ。知ってるのは、偽の手紙を置いたからだ。奴はそれを信じた。正直な男は手紙を信じる。"
 
     old "{i}Romelia sigue escribiendo, sin mirarla.{/i}"

@@ -10,7 +10,7 @@ label a6c_e2_4:
 
     "{i}La mano todavía tiene el abrecartas. El cuchillo sigue en la herida, pequeño, ridículo, como un palillo en una puerta.{/i}"
 
-    "{i}Sera está de rodillas, con las manos en el regazo. No lo toca. No se mueve. La lámpara, que no se apagó, hace sombras que suben y bajan.{/i}"
+    "{i}Sera está de rodillas, con las manos en el regazo. No lo toca. No se mueve. La luz de las hogueras de fuera entra por la tela y hace sombras que suben y bajan.{/i}"
 
     show fg sera_demonio at center with dissolve
 

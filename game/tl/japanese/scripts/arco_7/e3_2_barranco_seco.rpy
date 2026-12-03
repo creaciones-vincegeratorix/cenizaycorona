@@ -11,10 +11,10 @@ translate japanese strings:
     old "Capitán"
     new "隊長"
 
-    old "{i}(Sin odio, con oficio){/i} Padre. Baje los brazos. Cuesta lo mismo viva que muerto."
+    old "{i}(Sin odio, con oficio){/i} Padre. Baje los brazos. Cuesta lo mismo vivo que muerto."
     new "{i}（憎しみなく、職業的に）{/i}神父。腕を下げなさい。生きていても死んでいても、報酬は同じです。"
 
-    old "Viva. Muerto. Lo ponen en singular y en plural y en todas las formas posibles porque en este mundo la gramática de la muerte es la única que se estudia bien."
+    old "Vivo. Muerto. Lo ponen en singular y en plural y en todas las formas posibles porque en este mundo la gramática de la muerte es la única que se estudia bien."
     new "生きている、死んでいる。単数形にも複数形にも、ありとあらゆる形で言う。この世界では死の文法だけが、まともに学ばれるからだ。"
 
     old "{i}Intenta devorar. Falla. La sangre de demonio a medio comer se le revuelve y le ciega un ojo desde dentro.{/i}"
@@ -41,7 +41,7 @@ translate japanese strings:
     old "{i}(Bajito){/i} No te mueras. No te mueras ahora. Todavía no."
     new "{i}（小声で）{/i}死ぬな。いま死ぬな。まだだ。"
 
-    old "Todavía no. Como si hubiera un horario para las cosas de estas. Como si la muerte fuese una cita que se puede mover."
+    old "Todavía no. Como si hubiera un horario para cosas como estas. Como si la muerte fuese una cita que se puede mover."
     new "まだだ。この種のものに時間割があるかのように。死が変更可能な約束であるかのように。"
 
     old "{i}Pero esta vez sí lo es. Esta vez la muerte espera. Y la espada que entró antes entró en el hígado, que es un órgano que tarda.{/i}"

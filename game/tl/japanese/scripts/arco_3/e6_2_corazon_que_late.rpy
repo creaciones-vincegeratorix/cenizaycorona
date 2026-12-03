@@ -9,7 +9,7 @@ translate japanese strings:
     new "セラが下位魔族を殺す。素早く、首筋へ一撃。苦しませずに。"
 
     old "Lo hace con una ternura que duele: le acaricia la cabeza antes, y el demonio se queda quieto, como si entendiera. Después, saca un cuchillo corto y abre el pecho."
-    new "痛いほどに手加減してやる。まず頭を撫でる。魔族は動かない。理解したかのように。それから短い刃物を取り出し、胸を割く。"
+    new "胸が痛むほどの優しさでそれをやる。まず頭を撫でる。魔族は動かない。理解したかのように。それから短い刃物を取り出し、胸を割く。"
 
     old "El corazón es pequeño, del tamaño de un puño. Late. Late en la mano de Sera como un animal capturado. La sangre es negra y espesa, y huele a cobre y a ozono, y brilla con un resplandor azul."
     new "心臓は小さい。拳ほどだ。打っている。捕らえた獣のように、セラの手の中で打っている。血は黒く、濃く、銅とオゾンの匂いがし、青い輝きを放つ。"

@@ -6,7 +6,7 @@ translate japanese strings:
     new "アーク3 · 症候群"
 
     old "Sera se queda dormida con la espada al lado. Yo no duermo. Miro el techo de la cueva. Pienso en las dieciséis vigas. Pienso en una niña contando vigas. Pienso en el señor Fenn."
-    new "セラは剣を脇に置いて眠り落ちる。私は眠らん。洞窟の天井を見る。16本の梁を考える。梁を数える少女を考える。フェン氏を考える。"
+    new "セラは剣を脇に置いて眠り落ちる。俺は眠らん。洞窟の天井を見る。16本の梁を考える。梁を数える少女を考える。フェン氏を考える。"
 
     old "Pienso en mi primera vida, en las cinco niñas, en la celda, en la horca. Pienso en que yo también conté vigas. Las contaba en el techo de la celda del corredor de la muerte: treinta y dos."
     new "最初の生涯を考える。5人の少女、独房、絞首台。自分も梁を数えていたことを考える。死刑囚の独房の天井で、32本。"
@@ -15,7 +15,7 @@ translate japanese strings:
     new "2年間、毎晩数えた。食べさせてくれる者には礼も言った。看守に。司祭に。礼を言ったのは、空腹が罪を理解せんからだ。"
 
     old "Por la mañana, Sera se despierta y me encuentra despierto."
-    new "朝、セラが起きると、私は起きていた。"
+    new "朝、セラが起きると、俺は起きていた。"
 
     old "No has dormido."
     new "寝てないな。"
@@ -33,7 +33,7 @@ translate japanese strings:
     new "梁のない奴はいない。ない奴は壁を持っている。壁のほうが悪い。数えられんからな。"
 
     old "Me mira un momento. Luego dice lo que no le he pedido, lo que le duele decir."
-    new "彼女は一瞬、私を見る。それから、私が頼んでもいないこと、口にするのが痛いことを言う。"
+    new "彼女は一瞬、俺を見る。それから、俺が頼んでもいないこと、口にするのが痛いことを言う。"
 
     old "Hay un nombre para lo que me pasó. Lo leí en un libro de la Orden. Síndrome de Estocolmo. El rehén quiere a su secuestrador. Yo me reí cuando lo leí. Me reí y me quedé fría."
     new "私に起きたことには名前がある。騎士団の本で読んだ。ストックホルム症候群だ。人質が誘拐犯を愛する。読んだときは笑った。笑って、それきり冷えたまま。"
@@ -50,8 +50,8 @@ translate japanese strings:
     old "Lo sé. Me defiendo sola. Llevo años haciéndolo."
     new "わかっている。弁解は自分でする。何年もそうしてきた。"
 
-    old "{i}(pausa){/i} Yo también me defendía solo. En una celda, esperando la horca, escribía cartas que no mandaba. A mi madre. A mi hermana. A nadie."
-    new "{i}（間）{/i} 私も弁解は自分でした。独房で、絞首台を待ちながら、出さない手紙を書いていた。母に。姉に。誰にも。"
+    old "{i}(pausa){/i} Yo también me defendía solo. En una celda, esperando la horca, escribía cartas que no mandaba. Al juez. A la pared. A nadie."
+    new "{i}（間）{/i} 俺も弁解は自分でした。独房で、絞首台を待ちながら、出さない手紙を書いていた。判事に。壁に。誰にも。"
 
     old "Las escribía para que alguien me escuchara. Nadie me escuchó. Hasta que me ejecutaron, y entonces me escuchó todo el mundo."
     new "誰かに聞いてほしくて書いた。誰も聞いてくれなかった。刑が執行されるまで。それからは、皆が聞いてくれた。"

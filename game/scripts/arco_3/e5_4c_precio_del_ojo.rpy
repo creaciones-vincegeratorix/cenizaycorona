@@ -9,11 +9,11 @@ label a3_e5_4c:
 
     ojo_viejo "¿Sabes lo que cobro? No cobro oro. Cobro una mentira."
 
-    k "¿Una mentira?"
+    ke "¿Una mentira?"
 
     ojo_viejo "Una mentira que te hayas creído. Dame una. Y te digo el camino."
 
-    k "{i}(pensando){/i} Creí que no era un monstruo. Que era una víctima. Que el cuerpo de Eberardo me había elegido por algo. Que había un motivo."
+    ke "{i}(pensando){/i} Creí que no era un monstruo. Que era una víctima. Que el cuerpo de Eberardo me había elegido por algo. Que había un motivo."
 
     ojo_viejo "{i}(sonriendo, con los ojos de remolino){/i} Buena mentira. La mayoría se cree que son héroes. Tú te crees que eres una víctima, que es la mentira más cómoda de todas."
 

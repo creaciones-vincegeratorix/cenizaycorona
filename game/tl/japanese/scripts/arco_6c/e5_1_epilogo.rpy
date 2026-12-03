@@ -36,7 +36,7 @@ translate japanese strings:
     new "要らない。"
 
     old "No son para usted. Son para la oficina."
-    new "あんたへのんじゃあ。事務所へのんです。"
+    new "あなたにじゃありません。事務所へのものです。"
 
     old "{i}Se va. Sera mira los huevos. Los huevos no significan nada. Los huevos son huevos. Se queda mirándolos un rato, y después los guarda en el archivador, entre dos cláusulas. No se los come. No los tira. Los archiva. Es lo que sabe hacer.{/i}"
     new "{i}女は去る。セラは卵を見る。卵は何も意味しない。卵は卵だ。しばらく見つめ、それから書類棚に仕舞う。二つの条項の間。食べない。捨てない。保管する。それが彼女のできること。{/i}"
@@ -50,7 +50,7 @@ translate japanese strings:
     old "{i}Sera se sienta en el dintel, con las piernas fuera, y mira el valle. El valle es verde. El verde es un color que no perdona: crece sobre la ceniza como si nada.{/i}"
     new "{i}セラは敷居に腰掛け、脚を外に垂らし、谷を見る。谷は緑だ。緑は赦さない色だ。灰の上に、何事もなかったかのように茂る。{/i}"
 
-    old "No sé por quién lloré. Todavía. A veces me despierto y la almohada está húmeda y no sé si es por él, por mí, por la niña que fui, por la que no cogí la mano, por el mundo."
+    old "No sé por quién lloré. Todavía. A veces me despierto y la almohada está húmeda y no sé si es por él, por mí, por la niña que fui, por la que no me cogió la mano, por el mundo."
     new "誰のために泣いたのか、まだ分からない。時々、目が覚めて枕が濡れている。彼のためか、私のためか、あの頃の少女のためか、手を取らなかったあの子のためか、世界のためか。分からない。"
 
     old "No lo sé. No lo sabré. Eso es lo que tiene llorar sin saber: no se puede firmar. No se puede archivar. Solo se puede dejar que pase."

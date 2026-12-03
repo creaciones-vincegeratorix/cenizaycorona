@@ -10,13 +10,13 @@ label a3_e6_4a:
 
     sera "No."
 
-    k "¿Por qué?"
+    ke "¿Por qué?"
 
     sera "Porque nadie puede banquetearse por otro. Porque el demonio no te elige a ti: elige al que come. Y si yo como, el demonio se queda conmigo, no contigo."
 
     sera "Y si tú no comes, te quedas como estás. Con la pared aguantando. No es mucho, pero es tuyo."
 
-    k "No es suficiente."
+    ke "No es suficiente."
 
     sera "Nada es suficiente. Por eso no te voy a dar más. Vámonos."
 

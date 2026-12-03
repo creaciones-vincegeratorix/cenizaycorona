@@ -10,7 +10,7 @@ label a5_e2_2:
 
     "{i}Los demonios forman un semicírculo sin armaduras: escamas, cuernos, magia quieta.{/i}"
 
-    "{i}El capellán, Padre Anselmo, un hombre de sesenta años con las manos temblorosas, sostiene un libro de salmos. A su lado están la alcaldesa y el capitán de la guardia —dos hombres con una lanza rota entre los dos—.{/i}"
+    "{i}El capellán, Padre Anselmo, un hombre de sesenta años con las manos temblorosas, sostiene un libro de salmos. A su lado están la alcaldesa y el capitán de la guardia —los dos con una lanza rota entre ambos—.{/i}"
 
     "{i}Los niños están detrás, junto a las madres. Se cuentan: ochenta y siete. No se les hace nada. Se les cuenta.{/i}"
 

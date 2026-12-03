@@ -18,13 +18,13 @@ translate japanese strings:
     new "{i}エレナが入る。エレナは見る。エレナは叫ばない。母を見て、寝台を見て、廊下の扉を見る。父母の寝室の方を見る。そしてエレナが口を開く。小声で。少女の声でも女の声でもない声で。閉じた書類のような声で。{/i}"
 
     old "Lo vi. Estaba despierta. Lo vi salir del cuarto. Rezaba. Rezaba con la voz de papá, pero las palabras estaban al revés. Olía a incienso y a quemado. Luz no gritó. Luz nunca gritaba."
-    new "見たの。起きていたの。あいつが部屋から出ていくのを見た。祈っていた。パパの声で祈っていた。でも言葉が逆だった。香と焦げの匂いがした。ルスは叫ばなかった。ルスは決して叫ばない。"
+    new "見たの。起きていたの。あいつが部屋から出ていくのを見た。祈っていた。お父さんの声で祈っていた。でも言葉が逆だった。香と焦げの匂いがした。ルスは叫ばなかった。ルスは決して叫ばない。"
 
     old "...Cállate."
     new "…黙りなさい。"
 
     old "No eres tú, mamá. El que estaba ahí no es papá. Papá estaría de rodillas. Ese estaba limpio."
-    new "ママ、あれはパパじゃない。そこにいたのはパパじゃない。パパなら跪いていた。あのものは清かった。"
+    new "お母さんのせいじゃない。そこにいたのはお父さんじゃない。お父さんなら跪いていた。あのものは清かった。"
 
     old "{i}Mara se lleva las manos a la cara. Mara no dice nada. Mara se queda en el suelo, con la mano de la niña, y la mano de la niña se enfría, y el amanecer entra por la ventana y alumbra la corona de papel, que está en la mesilla, rota, con la cinta roja despegada.{/i}"
     new "{i}マーラが顔を覆う。マーラは何も言わない。マーラは床に座ったまま、少女の手を取り続ける。少女の手は冷えていく。夜明けが窓から入り、枕元の紙の王冠を照らす。壊れて、赤い飾りが剥がれた紙の王冠を。{/i}"

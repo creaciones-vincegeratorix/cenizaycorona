@@ -11,8 +11,8 @@ translate japanese strings:
     old "Sea como sea, al final del día tengo monedas y un techo. El dueño de la posada me pregunta el nombre. Le doy uno que no es el mío ni el del cuerpo: {i}Tomás{/i}. Un nombre de sirviento, de los que no se quedan en la memoria."
     new "どうあれ、日が落ちる頃には貨幣と屋根がある。宿の主人が名前を訊く。俺の名でも身体の名でもない名を与える：{i}トマス{/i}。下働きの名。記憶に残らない類の。"
 
-    old "El dueño anota {i}Tomás{/i} en su libro, con una mano que escribe peor que la que reza, y me da una llave con un número de cobre. Habitación siete. Cama de tablas. Ventana al mercado. Esquife con llave."
-    new "主人は祈る手より字の悪い手で、{i}トマス{/i}と帳簿に記す。真鍮の番号の鍵を渡される。7号室。板張りの寝台。市場に面した窓。鍵付きの箱。"
+    old "El dueño anota {i}Tomás{/i} en su libro, con una mano que escribe peor que la que reza, y me da una llave con un número de cobre. Habitación siete. Cama de tablas. Ventana al mercado. Cofre con llave."
+    new "主人は祈る手より字の悪い手で、{i}トマス{/i}と帳簿に記す。銅の番号の鍵を渡される。7号室。板張りの寝台。市場に面した窓。鍵付きの箱。"
 
     old "Un palacio, comparado con la casa de Liria, comparado con la celda de Tokio, comparado con la nada."
     new "リリアの家に比べれば宮殿だ。東京の独居房に比べれば宮殿だ。何もないのに比べれば。"

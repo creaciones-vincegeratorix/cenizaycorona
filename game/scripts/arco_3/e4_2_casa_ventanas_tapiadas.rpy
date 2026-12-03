@@ -20,7 +20,7 @@ label a3_e4_2:
 
     sera "Me quedé tantos años que ya no supe si era la casa la que me retenía o yo la que me agarraba. Eso es lo que pasa con las ventanas tapiadas: al final no sabes quién las tapió."
 
-    k "¿Cuánto tiempo?"
+    ke "¿Cuánto tiempo?"
 
     sera "Seis años. Ocho. No sé. Hay años que no cuentan. Hay años que son una sola habitación. Mi padre me visitaba una vez al mes. Me traía dulces."
 

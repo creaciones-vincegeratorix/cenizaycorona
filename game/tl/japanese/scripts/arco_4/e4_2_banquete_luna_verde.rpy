@@ -11,8 +11,8 @@ translate japanese strings:
     old "{i}Kazuki está sentado a la mesa larga, tres puestos más abajo del trono. Sera está de pie detrás de él, que es el sitio de los que no tienen rango y que Sera ocupa con una dignidad que le llena la cara de algo que no es felicidad pero se le parece mucho.{/i}"
     new "{i}カズキは長い卓に座っている。玉座から3つ下がった席だ。セラはその後ろに立っている。位を持たぬ者の定位置だ。セラはそれを尊厳をもって担い、顔は幸福ではないがそれに似た何かに満ちている。{/i}"
 
-    old "{i}Una demonia Devoradora, enorme, con el cuello lleno de dientes de enemigos, se inclina sobre la mesa.{/i}"
-    new "{i}巨大な雌の喰らいし者が卓に身を乗り出す。首には敵の歯がぶら下がっている。{/i}"
+    old "{i}Un demonio Devorador, enorme, con el cuello lleno de dientes de enemigos, se inclina sobre la mesa.{/i}"
+    new "{i}巨大な喰らいし者が卓に身を乗り出す。首には敵の歯がぶら下がっている。{/i}"
 
     old "El del cuerpo prestado. Cuéntenos otra, cuéntenos otra de la caja de cristal."
     new "借り物の身体の。もう一つ聞かせろ、もう一つ、硝子の箱の話を。"

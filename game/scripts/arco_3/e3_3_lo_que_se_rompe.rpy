@@ -16,16 +16,16 @@ label a3_e3_3:
 
     eb_int "{i}(muy bajo, como quien firma un papel){/i} Mara..."
 
-    k "Calla. Mara está muerta. Mara está muerta por tu culpa. Mara está muerta por mi culpa. No pronuncies ese nombre en el cuerpo que la besaba."
+    kn "Calla. Mara está muerta. Mara está muerta por tu culpa. Mara está muerta por mi culpa. No pronuncies ese nombre en el cuerpo que la besaba."
 
     eb_int "{i}(un hilo){/i} Yo la quería."
 
-    k "La querías y la usaste. Yo no sé usar. Yo solo sé llenar. Llena tu boca de silencio."
+    kn "La querías y la usaste. Yo no sé usar. Yo solo sé llenar. Llena tu boca de silencio."
 
     "Se calla. Me duermo. En el sueño, una mujer con una espada me mira sin asco y sin piedad, y yo me enamoro y me descompongo, una y otra vez, como un trámite eterno."
 
     menu:
-        "¿Qué haces con Serafina?"
+        "¿Qué haces con la mujer?"
 
         "Confiar en ella":
             "Le cuentas una verdad a medias: el nombre de Eberardo, la huida, el precio. Ella te deja quedarte."

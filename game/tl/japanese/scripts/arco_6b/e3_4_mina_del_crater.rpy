@@ -47,10 +47,10 @@ translate japanese strings:
     old "{i}Se levanta. Sale. En la entrada, se apoya en la pared y se queda quieta un rato. No llora. No puede. Lleva un año sin llorar y ya no sabe cómo se hace.{/i}"
     new "{i}立ち上がる。外へ出る。入口で壁にもたれ、しばらく動かない。泣かない。泣けない。1年、泣いていない。泣き方を忘れてしまった。{/i}"
 
-    old "{i}Ren entra con Kaede. Ve a los niños. Se arrodilla. Abre el reloj.{/i}"
+    old "{i}Ren entra con Kadee. Ve a los niños. Se arrodilla. Abre el reloj.{/i}"
     new "{i}レンがカディを連れて入ってくる。子供たちを見て、膝まずく。時計を開く。{/i}"
 
-    old "{i}(bajo){/i} Puedo. Puedo devolverles... el miedo. El miedo es un recuerdo. Puedo rebobinarlo."
+    old "{i}(bajo){/i} Puedo. Puedo quitarles... el miedo. El miedo es un recuerdo. Puedo rebobinarlo."
     new "{i}（小声で）{/i}できる。彼らから……恐怖を、奪える。恐怖は思い出だ。巻き戻せる。"
 
 ## DUP (dedupe_tl.py, ya traducido en game/tl/japanese/scripts/arco_0/e3_1_corredor_de_la_muerte.rpy:41)     old "No."
@@ -68,13 +68,13 @@ translate japanese strings:
     old "{i}(con una sonrisa pequeña){/i} Eres un niño con un reloj. Es peor. Y es mejor."
     new "{i}（小さな笑みで）{/i}お前は、時計を持った少年だ。それは、より悪い。そして、より良い。"
 
-    old "{i}Esa noche, Dario muere. No hay sangre: simplemente se queda quieto, con los dedos en el aire, a mitad de \"siete\". Aya lo sienta en la cama, le cierra los ojos, le coge la mano. No dice nada.{/i}"
-    new "{i}その夜、ダリオが死ぬ。血はない。ただ、指を空中に浮かべたまま、「7」の途中で止まる。アヤが寝台に座らせ、目を閉じ、手を取る。何も言わない。{/i}"
+    old "{i}Esa noche, muere uno de los viejos de la mina. No hay sangre: simplemente se queda quieto, con los dedos en el aire, a mitad de \"siete\". Dario se queda mirando, contando bajito. Aya le cierra los ojos al muerto, le coge la mano. No dice nada.{/i}"
+    new "{i}その夜、鉱山の老人の一人が死ぬ。血はない。ただ、指を空中に浮かべたまま、「7」の途中で止まる。ダリオが小さく数えながら見つめている。アヤが死者の目を閉じ、手を取る。何も言わない。{/i}"
 
-    old "{i}Al día siguiente, lo entierra detrás de la mina, con los otros. No hay ataúd. Hay una losa de madera con su nombre, que Aya escribe con un carbón.{/i}"
-    new "{i}翌日、他の者たちと一緒に鉱山の裏に埋葬する。棺はない。木の板があり、アヤが炭で名前を書く。{/i}"
+    old "{i}Al día siguiente, lo entierran detrás de la mina, con los otros cuarenta y tres. No hay ataúd. Hay una losa de madera con su nombre, que Aya escribe con un carbón.{/i}"
+    new "{i}翌日、他の43人と一緒に鉱山の裏に埋葬する。棺はない。木の板があり、アヤが炭で名前を書く。{/i}"
 
-    old "{i}Ren ayuda a cavar. La pala le corta las manos. No dice nada. Kaede le venda las manos.{/i}"
+    old "{i}Ren ayuda a cavar. La pala le corta las manos. No dice nada. Kadee le venda las manos.{/i}"
     new "{i}レンも掘る手伝いをする。鍬で手を切る。何も言わない。カディが手を包帯で巻く。{/i}"
 
     old "Cada tumba es un segundo que no vas a poder rebobinar."

@@ -26,8 +26,8 @@ translate english strings:
     old "Debajo, la letra de Dagna, que escribe claro porque anota: {b}EBERARDO DE LIRIA. POSEÍDO POR DEMONIO. ASESINO. PELIGROSO. NO ACERCARSE. RECOMPENSA: 50 CORONAS VIVO; 25 MUERTO.{/b} Y debajo, más pequeña: {i}La Iglesia de Milis requiere el cuerpo para purificación. La guardia de la Coalición requiere la cabeza para ejemplo.{/i}"
     new "Beneath it, Dagna's lettering, clear because she takes things down: {b}EBERARDO OF LIRIA. POSSESSED BY A DEMON. MURDERER. DANGEROUS. DO NOT APPROACH. REWARD: 50 CROWNS ALIVE; 25 DEAD.{/b} And beneath that, smaller: {i}The Church of Milis requires the body for purification. The Coalition guard requires the head as an example.{/i}"
 
-    old "La recompensa llega tarde. Llega con seis días de retraso, con la cera todavía blanda, con el jinete que no se ha lavado. Llega cuando ya estoy registrado como Tomás, sanador, rango F. Llega cuando ya he curado a media plaza."
-    new "The reward arrives late. It arrives six days behind, with the wax still soft, with the rider unwashed. It arrives when I am already registered as Tomás, healer, rank F. It arrives when I have already healed half the square."
+    old "La recompensa llega tarde. Llega con seis días de retraso, con la cera todavía blanda, con el jinete que no se ha lavado. Llega cuando ya estoy registrado como Tomás, sanador, rango F. Llega cuando ya he empezado a moverme por la ciudad."
+    new "The reward arrives late. It arrives six days behind, with the wax still soft, with the rider unwashed. It arrives when I am already registered as Tomás, healer, rank F. It arrives when I have already begun moving through the city."
 
     old "Llega cuando ya tengo monedas en la alforja y un espejo de latón que me mira con cara de otro. La recompensa llega tarde, que es la única manera en que las recompensas llegan: tarde, cuando ya te has acostumbrado a no verlas."
     new "It arrives when I already have coins in the saddlebag and a brass mirror that looks at me with another man's face. The reward arrives late, which is the only way rewards ever arrive: late, once you have grown used to not seeing them."

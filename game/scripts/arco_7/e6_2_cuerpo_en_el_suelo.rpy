@@ -17,7 +17,7 @@ label a7_e6_2:
 
     "{i}El cuerpo se queda dormido veintidós años. Sera lo cuida veintidós años porque no se le ocurre nada mejor que cuidar y porque cuidar es quedarse quieta y ella se queda quieta muy bien.{/i}"
 
-    sera "{i}(Al año veintitrés, ya con canas, ya con la espada oxidada en la pared){/i} Bueno. Hoy no tampoco."
+    sera "{i}(Al año veintitrés, ya con canas, ya con la espada oxidada en la pared){/i} Bueno. Hoy tampoco."
 
     hide fg sera with dissolve
     scene black with fade

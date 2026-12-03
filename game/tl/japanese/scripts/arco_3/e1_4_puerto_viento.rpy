@@ -65,8 +65,8 @@ translate japanese strings:
     old "Pagar con una mentira"
     new "嘘で払う"
 
-    old "Les dices que eres un mensajero de la Señora Vorgath. Te dejan pasar, pero tu paso queda registrado en la tabla de conchas."
-    new "ヴォルガス女卿の使者だと告げる。通行は許されるが、その足取りは貝殻の板に書き残される。"
+    old "Les dices que eres un mensajero de el Señor Vorgath. Te dejan pasar, pero tu paso queda registrado en la tabla de conchas."
+    new "ヴォルガス卿の使者だと告げる。通行は許されるが、その足取りは貝殻の板に書き残される。"
 
     old "Más tarde, junto al canal, te cruzas con una mujer solitaria sentada en el pretil del puente, con la capa rasgada de la Orden del Grifo... justo cuando el pasado te alcanza."
     new "後で、運河のほとりで、橋の欄干に座る孤独な女とすれ違う。グリフィン騎士団の裂けた外套を着た女だ。……ちょうど、過去が追いつくとき。"

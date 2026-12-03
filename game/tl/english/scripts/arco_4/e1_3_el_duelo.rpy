@@ -47,8 +47,8 @@ translate english strings:
 ## DUP (dedupe_tl.py, ya traducido en game/tl/english/scripts/arco_0/e1_1_celda_numero_4.rpy:71)     old "Gracias."
 ## DUP     new "Thank you."
 
-    old "No me des las gracias. Devórame. Es la regla."
-    new "Don't thank me. Devour me. It is the rule."
+    old "No me des las gracias. Ahora te devoro. Es la regla."
+    new "Don't thank me. Now I devour you. It is the rule."
 
     old "{i}Y aquí la regla se me atraganta. Devorar no es matar. Matar es limpio: un agujero, un hilo que se corta. Devorar es abrir, es meter la mano, es caliente, es un sabor a hierro y a hierba quemada, es un recuerdo que no es mío que entra por la boca.{/i}"
     new "{i}And here the rule sticks in my throat. Devouring is not killing. Killing is clean: a hole, a thread cut through. Devouring is opening, it is putting your hand in, it is hot, it is a taste of iron and burnt grass, it is a memory that is not mine coming in through the mouth.{/i}"

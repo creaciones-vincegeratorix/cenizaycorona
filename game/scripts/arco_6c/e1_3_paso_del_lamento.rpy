@@ -66,7 +66,7 @@ label a6c_e1_3:
 
     mirelle "No estoy llorando. Estoy furiosa. Es distinto."
 
-    ren "Hacedme el favor: no te cases con nadie que no pueda llegar a casa."
+    ren "Hazme el favor: no te cases con nadie que no pueda llegar a casa."
 
     "{i}Entra en el círculo. El zumbido para. Hay un silencio tan grande que se oye la lluvia de hace tres horas.{/i}"
 
@@ -84,7 +84,7 @@ label a6c_e1_3:
 
     mirelle "¡Ren!"
 
-    ren "No tengo a nadie a quién decírselo. Bien."
+    ren "No tengo a nadie a quien decírselo. Bien."
 
     hide fg ren with dissolve
 

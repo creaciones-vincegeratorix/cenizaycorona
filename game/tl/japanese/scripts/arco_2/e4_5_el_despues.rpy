@@ -23,8 +23,8 @@ translate japanese strings:
     old "Oro"
     new "金歯"
 
-    old "Has curado a nueve. Has curado a los F. ¿Tú eres el cura del cartel?"
-    new "9人治したな。Fの連中を治したな。あんたが手配書の神父か？"
+    old "Te he visto por el gremio y por la plaza. ¿Tú eres el cura del cartel?"
+    new "ギルドや広場で姿を見かけたぞ。あんたが手配書の神父か？"
 
     old "Yo soy Tomás. Sanador del camino."
     new "俺はトマスだ。街道の治し屋。"

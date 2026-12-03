@@ -3,7 +3,7 @@
 translate japanese strings:
 
     old "Arco 1 · El reflejo"
-    new "アーク1 · 映し身"
+    new "アーク1 · 反射"
 
     old "{i}Cierro la mandíbula. Me siento en la piedra de la fuente. Me niego. El cuerpo se levanta igual, camina igual, se arrodilla igual.{/i}"
     new "{i}顎を噛みしめる。泉の石に腰かける。拒む。身体は同じように起き、同じように歩き、同じように膝をつく。{/i}"
@@ -23,5 +23,5 @@ translate japanese strings:
     old "Devuélveme."
     new "返せ。"
 
-    old "{i}Dos sílabas. La voz se apaga, como una lámpara a la que le queda aceite para un minuto.{/i}"
-    new "{i}わずか二音だ。声が消える。あと一分の油しかないランプのように。{/i}"
+    old "{i}Una palabra. La voz se apaga, como una lámpara a la que le queda aceite para un minuto.{/i}"
+    new "{i}たった一言。声が消える。あと一分の油しかないランプのように。{/i}"

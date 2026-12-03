@@ -6,7 +6,7 @@ translate japanese strings:
     new "バッドエンド4 · 地下の部屋"
 
     old "{i}Aquí otra vez el guion se corta. Lo que pasa en la sala de debajo del cráter pasa en varios días y en varios órganos y no se narra porque el narrador ya no es quien cuenta.{/i}"
-    new "{i}ここで再び脚本は途切れる。火口の地下の部屋で起きたことは、数日にわたり、数つの臓器で起きる。語られない。語り手が、もはや語る者ではないから。{/i}"
+    new "{i}ここで再び脚本は途切れる。火口の地下の部屋で起きたことは、数日にわたり、複数の臓器で起きる。語られない。語り手が、もはや語る者ではないから。{/i}"
 
     old "Dicen que el infierno es fuego. Mentira. El infierno es una sala donde uno sigue existiendo. El infierno es que te siguen dejando existir."
     new "地獄は炎だという。嘘だ。地獄とは、人が存在し続ける部屋だ。地獄とは、存在し続けることを許され続けることだ。"

@@ -11,8 +11,8 @@ translate japanese strings:
     old "{i}Los demonios forman un semicírculo sin armaduras: escamas, cuernos, magia quieta.{/i}"
     new "{i}魔族が半円の陣をなす。鎧は着けていない。鱗、角、静かな魔力。{/i}"
 
-    old "{i}El capellán, Padre Anselmo, un hombre de sesenta años con las manos temblorosas, sostiene un libro de salmos. A su lado están la alcaldesa y el capitán de la guardia —dos hombres con una lanza rota entre los dos—.{/i}"
-    new "{i}神父アンセルモが詩篇の書を掲げている。60歳の男、手は震えている。隣には村長と衛兵隊長——2人で折れた槍1本の男たち。{/i}"
+    old "{i}El capellán, Padre Anselmo, un hombre de sesenta años con las manos temblorosas, sostiene un libro de salmos. A su lado están la alcaldesa y el capitán de la guardia —los dos con una lanza rota entre ambos—.{/i}"
+    new "{i}神父アンセルモが詩篇の書を掲げている。60歳の男、手は震えている。隣には村長と衛兵隊長——2人で折れた槍1本を抱えている。{/i}"
 
     old "{i}Los niños están detrás, junto a las madres. Se cuentan: ochenta y siete. No se les hace nada. Se les cuenta.{/i}"
     new "{i}子供は後ろにいる。母親のそばだ。数える。87人。何もしない。数えるだけだ。{/i}"

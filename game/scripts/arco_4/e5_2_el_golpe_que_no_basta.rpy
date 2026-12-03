@@ -18,7 +18,7 @@ label a4_e5_2:
 
     "{i}Kazuki salta a la espalda de Vorgath. Es una escena ridícula: un demonio de un metro y medio montado en otro de tres, con las manos en la garganta, con los cuernos clavados en la nuca.{/i}"
 
-    "{i}Sera, en el suelo, con la boca llena de sangre ajena, se levanta con el cuchillo de caza que lleva desde Liria —el mismo, el de la cocina, el que limpiaba Elena— y lo hunde por el oído derecho.{/i}"
+    "{i}Sera, en el suelo, con la boca llena de sangre ajena, se levanta con el cuchillo de caza que Kazuki trajo desde Liria —el mismo, el de la cocina, el que limpiaba Elena— y lo hunde por el oído derecho.{/i}"
 
     "{i}Vorgath cae, despacio, como una torre.{/i}"
 

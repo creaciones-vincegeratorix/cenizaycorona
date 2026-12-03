@@ -14,8 +14,8 @@ translate english strings:
     old "{i}«20 de septiembre. Mara ha dejado de rezar conmigo. Reza con las manos, en silencio, y me mira de reojo, como si yo fuera el hombre de la habitación.»{/i}"
     new "{i}“September 20. Mara has stopped praying with me. She prays with her hands, in silence, and watches me out of the corner of her eye, as if I were the man in the room.”{/i}"
 
-    old "{i}«3 de octubre. Hay una voz en la cabeza que me pide que rece. No sé si es la Madre o si es otra cosa. Recé, y la voz calló. Pero hoy, al curar al niño del molino, la luz ha salido negra. He mirado mi mano. La marca es negra. No se lo he dicho a nadie.»{/i}"
-    new "{i}“October 3. There is a voice in my head asking me to pray. I do not know whether it is the Mother or something else. I prayed, and the voice fell silent. But today, when I healed the mill boy, the light came out black. I looked at my hand. The mark is black. I have told no one.”{/i}"
+    old "{i}«3 de octubre. Hay una voz en la cabeza que me pide que rece. No sé si es la Madre o si es otra cosa. Recé, y la voz calló. Pero hoy, al curar a un viejo del camino, la luz ha salido negra. He mirado mi mano. La marca es negra. No se lo he dicho a nadie.»{/i}"
+    new "{i}“October 3. There is a voice in my head asking me to pray. I do not know whether it is the Mother or something else. I prayed, and the voice fell silent. But today, when I healed an old man on the road, the light came out black. I looked at my hand. The mark is black. I have told no one.”{/i}"
 
     old "{i}«10 de octubre. Creo que algo se ha metido en mí. Creo que no soy yo. Si alguien lee esto: perdonad a Mara. Perdonad a las niñas. El que escribe ya no es el que escribía.»{/i}"
     new "{i}“October 10. I believe something has got inside me. I believe I am not myself. If anyone reads this: forgive Mara. Forgive the girls. The one who writes this is no longer the one who used to write.”{/i}"

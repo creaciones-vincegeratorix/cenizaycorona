@@ -16,19 +16,19 @@ label a3_e7_5:
 
     sera "¿Me ves a mí?"
 
-    k "Te veo el pulso. Te veo el miedo. Te veo que no me mientes cuando dices que duermes."
+    ke "Te veo el pulso. Te veo el miedo. Te veo que no me mientes cuando dices que duermes."
 
     sera "¿Y qué más?"
 
-    k "Te veo que te estás quedando. Que no sabes por qué. Que te das asco por quedarte."
+    ke "Te veo que te estás quedando. Que no sabes por qué. Que te das asco por quedarte."
 
     sera "{i}(una pausa, una sonrisa rota){/i} Eso también es verdad."
 
-    k "¿Y me lo dices?"
+    ke "¿Y me lo dices?"
 
-    sera "Te lo digo porque te debo una verdad. Me diste la tuya. La de las cinco niñas. La de la horca. Me la diste entera, y yo te doy esta: me quedo. Me quedo y no sé por qué. Y eso es lo más parecido a una verdad que tengo."
+    sera "Te lo digo porque te debo una verdad. Me diste tu cara sin máscara. Lo que trajiste del otro mundo. Me lo diste sin pedir piedad, y yo te doy esto: me quedo. Me quedo y no sé por qué. Y eso es lo más parecido a una verdad que tengo."
 
-    "Se queda dormida contra mi hombro. Yo no duermo. Miro el cráter, que respira rojo en la oscuridad. Miro la vena azul de mi brazo."
+    "Se queda dormida contra mi hombro. Yo no duermo. Miro el cráter, que respira rojo en la oscuridad. Miro la marca oscura en mi brazo."
 
     "Miro a la mujer que me mira sin asco y sin piedad, y pienso que eso no es amor: es una coincidencia de monstruos."
 
@@ -41,7 +41,7 @@ label a3_e7_5:
 
     "Y yo, que era un oficinista muerto con cinco cadáveres en el expediente, camino hacia un trono que no quiero, con una espada que no sé usar y una aliada que no sé cuidar. Es un trámite. Los trámites no se hacen solos."
 
-    k "Vamos, Sera."
+    ke "Vamos, Sera."
 
     sera "Vamos."
 

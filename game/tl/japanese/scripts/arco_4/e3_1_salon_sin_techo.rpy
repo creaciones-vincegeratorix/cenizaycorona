@@ -9,7 +9,7 @@ translate japanese strings:
     new "{i}第3章 — ヴォルガス。{/i}"
 
     old "{i}El salón del trono de Vorgath no tiene techo: está excavado en la roca y se abre al agujero del cráter, y por el agujero se ve un trozo de cielo que cambia de color sin razón. El trono es de hueso de algo enorme. Vorgath no está sentado: está de pie, mirando arriba.{/i}"
-    new "{i}ヴォルガスの玉座の間には屋根がない。岩を掘り抜かれて、火口の穴に開いている。穴越しに空の一片が見える。理由なく色を変える空だ。玉座は何もかの巨大な生き物の骨でできている。ヴォルガスは座っていない。立って、上を見ている。{/i}"
+    new "{i}ヴォルガスの玉座の間には屋根がない。岩を掘り抜かれて、火口の穴に開いている。穴越しに空の一片が見える。理由なく色を変える空だ。玉座は何かの巨大な生き物の骨でできている。ヴォルガスは座っていない。立って、上を見ている。{/i}"
 
     old "{i}Vorgath mide tres metros. Tiene la piel del color de las brasas apagadas, seis dedos en cada mano, y una voz que suena a catedral. Lo primero que sorprende no es el tamaño: es la educación.{/i}"
     new "{i}ヴォルガスの身長は3メートル。皮膚は消えかけた熾火の色。各手に6本の指。声は大聖堂の響きだ。まず驚かされるのは巨体ではない。礼儀正しさだ。{/i}"
@@ -30,4 +30,4 @@ translate japanese strings:
     new "{i}振り返る。揃いすぎた歯を見せる微笑みとともに。{/i}"
 
     old "Señor. Qué palabra tan pequeña para lo que soy y qué palabra tan grande para lo que usted viene a pedirme. Diga. Tengo la tarde entera. La tarde entera y otras quinientas."
-    new "卿、ね。私にとっては小さすぎる言葉ですし、あなたの求めにとっては大きすぎる言葉です。どうぞ。午後はまるごとありますよ。この午後に、あと500年分の午後が。"
+    new "卿、ね。私にとっては小さすぎる言葉ですし、あなたの求めにとっては大きすぎる言葉です。どうぞ。午後はまるごとありますよ。この午後に、あと500の午後が。"

@@ -5,8 +5,8 @@ translate japanese strings:
     old "Arco 5 · La contabilidad de la guerra"
     new "アーク5 · 戦争の会計"
 
-    old "{i}La cámara se queda con Kazuki solo. Una lámpara de maná. Un escritorio de madera petrificada. Libros de contabilidad: el de Zarn, el de Kurama, el de los esclavos.{/i}"
-    new "{i}私だけが部屋に残される。魔力の灯りが一つ。石化木の机。帳簿が3冊——ザーンの、クラマの、奴隷の。{/i}"
+    old "{i}Kazuki se queda solo en la estancia. Una lámpara de maná. Un escritorio de madera petrificada. Libros de contabilidad: el de Zarn, el de Kurama, el de los esclavos.{/i}"
+    new "{i}カズキだけが部屋に残される。魔力の灯りが一つ。石化木の机。帳簿が3冊——ザーンの、クラマの、奴隷の。{/i}"
 
     old "{i}La mano grande de Vorgath escribe con una pluma diminuta, y la letra sale torcida, humana, como la de un niño. En la pared, la sombra del cuerpo se proyecta enorme, y por un momento la sombra hace un gesto que la mano no hace: se lleva la copa a los labios con una cortesía perfecta.{/i}"
     new "{i}ヴォルガスの大きな手が、小さな羽根筆で書く。字は歪み、人間くさく、子供のようだ。壁には身体の影が巨大に伸び、ある一瞬、影が手のしない身振りをする。——礼儀正しすぎるように、杯を唇へ運ぶ。{/i}"

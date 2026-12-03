@@ -11,7 +11,7 @@ label a2_e4_5:
     kn "Yo estoy en un rincón, con las manos limpias o con las manos manchadas, según la ruta, pero con la misma boca: amarga, pesada, llena de algo que no es mío. El cuerpo está más caliente."
     kn "Las ojeras, que ya eran de Eberardo, ahora son de Eberardo y mías. El cuerpo, por dentro, tiene un hilo de maná que antes no tenía, un hilo oscuro, un hilo que no reza."
     kn "El hombre de los dientes de oro se acerca. Me mira. Me mira de una manera nueva, de la manera en que se mira a un hombre que ha hecho algo que no se le supone."
-    "Oro" "Has curado a nueve. Has curado a los F. ¿Tú eres el cura del cartel?"
+    "Oro" "Te he visto por el gremio y por la plaza. ¿Tú eres el cura del cartel?"
     ke "Yo soy Tomás. Sanador del camino."
     "Oro" "El camino no cura. El camino mata. Los curas curan. Los carteles cuelgan. Y tú cuelgas, Tomás. Cuelgas de una pared del gremio con cara de Eberardo. Lo sé. Lo sé desde ayer."
     "Oro" "Lo he sabido desde ayer y he esperado, porque cincuenta coronas se comparten o se cobran, y yo quiero cobrar."

@@ -14,8 +14,8 @@ translate japanese strings:
     old "{i}Hay un silencio que no es silencio: es el zumbido del fluorescente, el goteo del grifo, el crujir de la cama, el ruido de la ropa contra la pared. En la mesa, el bloc. Abierto. La última página.{/i}"
     new "{i}沈黙でない沈黙がある。蛍光灯の唸り。蛇口の雫。ベッドの軋み。衣服が壁に触れる音。机の上にメモ帳。開いている。最後のページ。{/i}"
 
-    old "No he rezado. No he llamado. No he hecho nada de lo que se supone que se hace la noche antes de morir, y sin embargo me siento bien, me siento en orden."
-    new "祈っていない。電話していない。死ぬ前夜にやることとされるものは、一つもしていない。それでも気分はいい。整っている。"
+    old "No me he despedido de nadie. No he hecho nada de lo que se supone que se hace la noche antes de morir, y sin embargo me siento bien, me siento en orden."
+    new "誰にも別れを告げていない。死ぬ前夜にやることとされるものは、一つもしていない。それでも気分はいい。整っている。"
 
     old "Me siento como cuando entregas un informe y te dan el recibo y sabes que ya no es tu problema, que el papel ha pasado a otra mano, que la carga ya está archivada."
     new "報告書を渡して受領書を受け取った時の気分だ。もう自分の問題ではない。紙は別の手に渡った。荷はもう保管された。"

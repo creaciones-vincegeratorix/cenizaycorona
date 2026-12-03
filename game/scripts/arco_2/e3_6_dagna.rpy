@@ -5,7 +5,7 @@ label a2_e3_6:
     $ save_name = _("Arco 2 · Dagna, Opción C")
     scene bg a2_e3_6 with fade
 
-    "{i}La trastienda del gremio. Una mesa de roble, una lámpara de aceite. Dagna, con la libreta y una pluma. Un mapa del Conflict Zone.{/i}"
+    "{i}La trastienda del gremio. Una mesa de roble, una lámpara de aceite. Dagna, con la libreta y una pluma. Un mapa de la Zona de Conflicto.{/i}"
     show fg eberardo_poseido at left with dissolve
     dagna "¿Un monstruo C en las salinas? ¿Y tú lo sabes y no lo has cazado?"
     ke "Yo no cazo. Yo curo. Sé dónde está porque la gente que viene a que la cure me habla. Puedo darle el sitio, la hora, el tipo. A cambio, quiero que el gremio me deje en paz y que el nombre de Tomás no aparezca junto al de Eberardo."

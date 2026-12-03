@@ -7,7 +7,7 @@ label a2_e5_2:
 
     "{i}Una casa de la colina alta, con un patio y una guardia de miñones. Un hombre joven, con armadura de desfile y los ojos de un contable. Un mapa de la guerra.{/i}"
     show fg eberardo_poseido at left with dissolve
-    vess "Usted es el sanador. El que cura a los F. El que cura a los esclavos. El que cura gratis en la plaza y cobra en la sombra. Me han hablado de usted, señor... ¿Tomás? Los nombres de los sanitarios no me interesan. Me interesa la mano."
+    vess "Usted es el sanador. El que cura sin preguntar, en el gremio o en la sombra. Me han hablado de usted, señor... ¿Tomás? Los nombres de los sanitarios no me interesan. Me interesa la mano."
     vess "Mi guerra, Tomás, es un asunto de heridos. La Coalición del Sur me paga para que le guarde el flanco este, y el flanco este lo guardan hombres que se rompen. Usted los arregla. A cambio: techo, oro, una escolta al sur y un nombre limpio."
     vess "¿Le interesa?"
     ke "¿Y el nombre limpio, cómo lo limpia?"

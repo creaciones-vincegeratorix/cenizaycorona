@@ -14,7 +14,7 @@ label a3_e5_4b:
 
     sera "No nos siguen."
 
-    k "¿Qué?"
+    ke "¿Qué?"
 
     sera "No nos siguen. Nos rodean."
 
@@ -24,11 +24,11 @@ label a3_e5_4b:
 
     "Sera no se encoge. Se planta delante de mí, con la espada baja, y les devuelve la mirada. Los tres la miran. Los tres se van. No hubo un solo golpe."
 
-    k "¿Cómo?"
+    ke "¿Cómo?"
 
     sera "No me han visto a mí. Te han visto a ti. Y tú no tienes miedo. Eso les desconcierta. Los Superd no entienden a los que no tienen miedo. Creen que es una trampa."
 
-    k "No es una trampa. Es ausencia."
+    ke "No es una trampa. Es ausencia."
 
     sera "Eso es lo que es una trampa."
 

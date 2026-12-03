@@ -12,7 +12,7 @@ label a6b_e4_3:
 
     veyra "{i}(sin volverse){/i} No me digas qué ha pasado."
 
-    ren "{i}(con la voz rota){/i} Kaede."
+    ren "{i}(con la voz rota){/i} Kadee."
 
     veyra "{i}(cerrando el libro){/i} Entonces ya lo sabes. El precio no es una advertencia: es una factura."
 

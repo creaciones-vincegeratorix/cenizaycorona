@@ -8,7 +8,7 @@ translate japanese strings:
     old "{i}El salón del trono está vacío. Los esclavos han huido por las celdas. Los demonios de la guardia están muertos o huidos. Solo quedan: el trono, la mesa larga, Sera, y Kazuki.{/i}"
     new "{i}玉座の間は空だ。奴隷たちは牢の方へ逃げた。近衛の魔族は死んだか逃げた。残っているのは、玉座、長い食卓、セラ、そしてカズキだけ。{/i}"
 
-    old "{i}Sera está herida: la herida de Kaede, en el costado, que no cierra. Se apoya en la espada.{/i}"
+    old "{i}Sera está herida: la herida de Kadee, en el costado, que no cierra. Se apoya en la espada.{/i}"
     new "{i}セラは傷を負っている。カディに斬られた、脇腹の傷。塞がらない。剣に体重を預けている。{/i}"
 
     old "{i}Kazuki está de pie, delante del trono, con las manos en los bolsillos. No tiene espada. No la necesita: tiene el cuerpo de Vorgath, los corazones devorados, el Pacto de Sangre, la Transposición. Tiene de todo. Tiene demasiado.{/i}"
@@ -36,7 +36,7 @@ translate japanese strings:
     new "{i}セラが立ち塞がる。レンとカズキの間ではない。リオラとカズキの間だ。リオラを見ている。{/i}"
 
     old "Tú no. Yo."
-    new "あんたじゃない。わたしがやる。"
+    new "あんたじゃない。私がやる。"
 
     old "{i}(con la espada corta){/i} Vale."
     new "{i}（短剣を構えて）{/i}構わん。"
@@ -47,7 +47,7 @@ translate japanese strings:
     old "{i}El combate es corto. Liora abre una vía en el brazo de Sera; Sera abre una vía en el hombro de Liora. Las dos caen. Liora se levanta. Sera no.{/i}"
     new "{i}決着は早い。リオラがセラの腕を裂き、セラがリオラの肩を裂く。二人とも倒れる。リオラは起き上がる。セラは、起き上がらない。{/i}"
 
-    old "{i}La herida del costado no cierra; la magia de Kaede, o la de Veyra, o simplemente el cuerpo de Sera, que ya no es del todo cuerpo.{/i}"
+    old "{i}La herida del costado no cierra; la magia de Kadee, o la de Veyra, o simplemente el cuerpo de Sera, que ya no es del todo cuerpo.{/i}"
     new "{i}脇腹の傷は塞がらない。カディの魔法か、ヴェイラの魔法か、あるいは単に、もはや完全な肉体ではないセラの身体のせいか。{/i}"
 
     old "{i}(en el suelo, con la voz que se le apaga){/i} No me mires. No me compadezcas. No me des pena."
@@ -60,13 +60,13 @@ translate japanese strings:
     new "{i}セラがカズキの元まで這う。玉座の台座に背を預けて座る。カズキを見ている。{/i}"
 
     old "{i}(con la voz rota){/i} ¿También tú me miras sin asco?"
-    new "{i}（掠れた声で）{/i}あんたも、吐き気もなく、わたしを見るのか。"
+    new "{i}（掠れた声で）{/i}あんたも、吐き気もなく、私を見るのか。"
 
     old "{i}(sin mirarla){/i} No te miro."
     new "{i}（彼女を見ずに）{/i}見ていません。"
 
     old "Entonces me equivoqué."
-    new "では、わたしの思い違いだ。"
+    new "では、私の思い違いだ。"
 
     old "{i}(al fin, mirándola){/i} No. No te equivocaste. Me equivoqué yo. Yo te acostumbré. Eso no es mirar."
     new "{i}（やっと、彼女を見る）{/i}いいえ。あなたは間違っていません。間違ったのは私です。私があなたを慣れさせた。それは、見ることではありません。"

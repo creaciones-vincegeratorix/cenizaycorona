@@ -29,7 +29,7 @@ translate english strings:
     old "{i}El tiempo vuelve. El grito de los demonios, el de los hombres, el de los caballos, todo junto. La carga se rompe. La pendiente se llena de cuerpos.{/i}"
     new "{i}Time comes back. The screaming of demons, of men, of horses, all together. The charge breaks. The slope fills with bodies.{/i}"
 
-    old "{i}Ren se desploma en el carro. Le sangra la nariz, el oído izquierdo. Kaede lo atrapa.{/i}"
+    old "{i}Ren se desploma en el carro. Le sangra la nariz, el oído izquierdo. Kadee lo atrapa.{/i}"
     new "{i}Ren collapses in the cart. His nose bleeds, his left ear. Kadee catches him.{/i}"
 
     old "{i}(gritando){/i} ¡Basta! ¡Basta ya!"
@@ -59,7 +59,7 @@ translate english strings:
     old "¿Se va?"
     new "Is he leaving?"
 
-    old "{i}(rompiendo la carta){/i} Sí. Se va. Se lleva las naves, los víveres y la esperanza. Lo deja en hebroso, pero se lleva la esperanza."
+    old "{i}(rompiendo la carta){/i} Sí. Se va. Se lleva las naves, los víveres y la esperanza. Nos deja en harapos, pero se lleva la esperanza."
     new "{i}(tearing the letter){/i} Yes. He is leaving. He takes the ships, the supplies, and the hope. He leaves us threadbare, but he takes the hope."
 
     old "¿Y ahora qué?"

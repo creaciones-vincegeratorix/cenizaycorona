@@ -39,7 +39,7 @@ translate japanese strings:
     new "{i}ヴェルクがゆっくりと首を振る。プエルト・ビエントの下位魔族で、顔にサーベルの傷がある。{/i}"
 
     old "Los piratas no nos quieren. Los humanos del Continente Central compran nuestro contrabando y rezan por nosotros en voz baja. Si les declaramos la guerra, nos cerrarán los puertos."
-    new "海賊は我らを嫌っておらん。中央大陸の人間どもは我らの密輸品を買い、小声で我らのために祈る。宣戦布告すれば、港を閉ざされる。"
+    new "海賊は我らを好いてはおらん。中央大陸の人間どもは我らの密輸品を買い、小声で我らのために祈る。宣戦布告すれば、港を閉ざされる。"
 
     old "Prefiero venderles grano falso, con piedras, y comprarles sus niños a precio de mercado."
     new "石を仕込んだ偽の小麦を売り、子供を相場で買い取るほうが、まだましだ。"
@@ -50,7 +50,7 @@ translate japanese strings:
     old "Los niños son un mal negocio. Comen, crecen y escapan. Los adultos rinden más. Una cuadrilla de carga, bien encadenada, mueve una cantera."
     new "子供は割に合わん。食べ、育ち、逃げる。大人のほうが稼ぎがいい。鎖で締めた荷役班1組で、採石場が動く。"
 
-    old "El Continente Central tiene mil aldeas como la que perdimos en la Zona de Conflicto. Mil aldeadas de trigo y de brazos. No hay que matar a todos. Hay que {i}medirlos{/i}."
+    old "El Continente Central tiene mil aldeas como la que perdimos en la Zona de Conflicto. Mil aldeas de trigo y de brazos. No hay que matar a todos. Hay que {i}medirlos{/i}."
     new "中央大陸には、紛争地帯で失ったのと同じ村が1000ある。小麦と腕の村が1000だ。全員殺す必要はない。{i}測る{/i}のだ。"
 
     old "{i}Hablo con la voz de Vorgath, que es la mía, que es la de él.{/i}"

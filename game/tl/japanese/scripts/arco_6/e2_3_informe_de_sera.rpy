@@ -5,7 +5,7 @@ translate japanese strings:
     old "Arco 6 · El informe de Sera"
     new "アーク6 · セラの報告"
 
-    old "{i}Sera lleva la espía y la limpieza. Es buena. Es demasiado buena.{/i}"
+    old "{i}Sera lleva el espionaje y la limpieza. Es buena. Es demasiado buena.{/i}"
     new "{i}セラは諜報と粛清を預かっている。うまい。うますぎる。{/i}"
 
     old "{i}(sobre el escritorio, sin sentarse){/i} Hay doce celdas en la costa. Las siete del sur ya. Las del norte en dos semanas. ¿Los niños?"

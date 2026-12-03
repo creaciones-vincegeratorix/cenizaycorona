@@ -19,7 +19,7 @@ label a7_e2_3:
 
     kn "Es bonito, de un modo torcido, que una plaza entera te mire. Uno pasa la vida entera sin que nadie lo mire."
 
-    kn "Yo pasé veintisiete años en una oficina de Shinjuku sin que nadie me mirase y ahora me miran ochocientas personas de una vez y es la última vez."
+    kn "Yo pasé veintisiete años en Tokio, en una oficina de Shinjuku, sin que nadie me mirase y ahora me miran ochocientas personas de una vez y es la última vez."
 
     hide fg eberardo_poseido with dissolve
     scene black with fade

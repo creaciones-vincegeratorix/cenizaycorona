@@ -9,7 +9,7 @@ translate japanese strings:
     new "狩りには常に2つの手がある。1つ目は囮、2つ目は網。橋の4人は囮だった。"
 
     old "La red sale de los callejones cuando cruzo el canal con ella, por el barrio de las tinajas."
-    new "私と彼女が運河を渡り、壺屋街へ入るころ、路地から網が現れる。"
+    new "俺と彼女が運河を渡り、壺屋街へ入るころ、路地から網が現れる。"
 
     old "Son seis. Traen una jaula de hierro con runas, la jaula de los herejes, la que la Iglesia usa para los posesos."
     new "6人だ。ルーン文字の刻まれた鉄の檻——異端者の檻、教会が憑依されし者に使うあの檻——を持って来ている。"
@@ -36,7 +36,7 @@ translate japanese strings:
     new "お前は1人だ。我らは6人。そいつの中身を入れる鉄の檻も持っている。"
 
     old "{i}(frío){/i} El cuerpo de Eberardo no sabe pelear. Sabe curar, sabe rezar, sabe levantarse a las cinco a rezar el oficio. No sabe hacer esto. Yo no sé hacer esto."
-    new "{i}（冷たく）{/i} エベラルドの身体は戦えん。治すことはできる、祈ることはできる、5時に起きて日課の祈りを捧げることもできる。こういうことはできん。私はこういうことはできん。"
+    new "{i}（冷たく）{/i} エベラルドの身体は戦えん。治すことはできる、祈ることはできる、5時に起きて日課の祈りを捧げることもできる。こういうことはできん。俺はこういうことはできん。"
 
     old "Soy un oficinista muerto que sabe rellenar formularios y racionalizar cinco cadáveres. No soy un soldado. Soy un animal de despacho."
     new "自分は死んだ事務員だ。様式の記入はできる、5つの死体を帳尻合わせすることもできる。兵士ではない。事務机の動物だ。"

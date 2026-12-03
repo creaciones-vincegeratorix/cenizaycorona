@@ -41,7 +41,7 @@ translate japanese strings:
     old "{i}(con la voz baja){/i} A mí sí me diste de comer. Me diste de comer y no me preguntaste nada."
     new "{i}（声を低く）{/i}私には、食べさせた。食べ物をくれて、何も訊かなかった。"
 
-    old "{i}(sin mirarla){/i} No te lo agradezcas. No me gusta que me lo agradezcan."
+    old "{i}(sin mirarla){/i} No me lo agradezcas. No me gusta que me lo agradezcan."
     new "{i}（彼女を見ずに）{/i}礼を言われる必要はありません。礼を言われるのは、好みではありません。"
 
     old "No te lo agradezco. Solo lo cuento."
@@ -63,7 +63,7 @@ translate japanese strings:
     new "{i}奴隷たちは従う。宮廷は静止する。セラが剣を研ぐ。1万回繰り返した仕草で。砥石の音だけが響く。{/i}"
 
     old "{i}(sin levantar la vista){/i} ¿Me quieres?"
-    new "{i}（顔を上げずに）{/i}わたしを、愛しているか。"
+    new "{i}（顔を上げずに）{/i}私を、愛しているか。"
 
     old "No. Te acostumbré. Es distinto."
     new "いいえ。慣れさせただけです。それは、違います。"

@@ -5,20 +5,20 @@ translate english strings:
     old "Arco 6b · El campo de las lápidas"
     new "Arc 6b · The Field of Gravestones"
 
-    old "{i}Un campo de madera: cientos de losas, unas con nombre, otras sin él. La de Kaede. La de Veyra. La de Sera, sin nombre.{/i}"
+    old "{i}Un campo de madera: cientos de losas, unas con nombre, otras sin él. La de Kadee. La de Veyra. La de Sera, sin nombre.{/i}"
     new "{i}A field of wood: hundreds of slabs, some with names, some without. Kadee's. Veyra's. Sera's, without a name.{/i}"
 
-    old "{i}La de los doce niños de la mina, con nombres que Romelia anotó. La de Dario, que murió al invierno, sin hablar, con la mano en la de Aya.{/i}"
-    new "{i}The one for the twelve children of the mine, with the names Romelia wrote down. Dario's, who died when winter came, without speaking, with his hand in Aya's.{/i}"
+    old "{i}La de los cuarenta y tres de la mina, con nombres que Romelia anotó. La de Dario, que murió al invierno, sin hablar, con la mano en la de Aya.{/i}"
+    new "{i}The one for the forty-three of the mine, with the names Romelia wrote down. Dario's, who died when winter came, without speaking, with his hand in Aya's.{/i}"
 
     old "{i}Liora está de pie, con una lista en la mano. Lleva la capa de su hermano; el hombro le duele con el frío. Ren está a su lado, con las manos vendadas, el pelo blanco en las sienes, el reloj apagado en el bolsillo.{/i}"
     new "{i}Liora stands with a list in her hand. She wears her brother's cloak; her shoulder aches in the cold. Ren is at her side, hands bandaged, white hair at his temples, the dead watch in his pocket.{/i}"
 
-    old "{i}(leyendo la lista){/i} Kaede, rango A, Ashwick. Veyra, sabia de Milis. Sera, sin nombre. Dario, de Tarem. Nilo, de Tarem, nueve años."
-    new "{i}(reading the list){/i} Kadee, rank A, Ashwick. Veyra, sage of Milis. Sera, without a name. Dario, of Tarem. Nilo, of Tarem, nine years old."
+    old "{i}(leyendo la lista){/i} Kadee, rango A, Ashwick. Veyra, sabia de Milis. La espada del monstruo, sin nombre. Dario, de Tarem. Nilo, de Tarem, nueve años."
+    new "{i}(reading the list){/i} Kadee, rank A, Ashwick. Veyra, sage of Milis. The monster's sword, without a name. Dario, of Tarem. Nilo, of Tarem, nine years old."
 
-    old "Los doce de la mina. Los trescientos del desfiladero. Los ciento cuarenta de la puerta del cráter. Los que no caben en la lista."
-    new "The twelve from the mine. The three hundred from the gorge. The hundred and forty from the crater gate. Those who do not fit on the list."
+    old "Los cuarenta y tres de la mina. Los trescientos del desfiladero. Los ciento cuarenta de la puerta del cráter. Los que no caben en la lista."
+    new "The forty-three from the mine. The three hundred from the gorge. The hundred and forty from the crater gate. Those who do not fit on the list."
 
     old "{i}(con la voz pequeña){/i} ¿Cuántos son en total?"
     new "{i}(in a small voice){/i} How many is that in total?"

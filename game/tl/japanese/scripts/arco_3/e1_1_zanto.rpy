@@ -21,7 +21,7 @@ translate japanese strings:
     new "アシュウィックの狩人たちは、宿屋で聞き込み、教会で聞き込み、売春宿でも聞き込む。桟橋の下では聞かない。泥が臭いし、あいつらは乳香の匂いがするからだ。"
 
     old "El cuerpo de Eberardo no duerme; yo tampoco. Duerme a ratos, como un televisor viejo que se apaga solo, y cuando se apaga la voz de él reza."
-    new "エベラルドの身体は眠らない。私も眠らない。時々眠る。勝手に消える古いテレビのように。消えると、あいつの声が祈る。"
+    new "エベラルドの身体は眠らない。俺も眠らない。時々眠る。勝手に消える古いテレビのように。消えると、あいつの声が祈る。"
 
     old "Reza el Padrenuestro con la boca seca. Yo me despierto con los labios húmedos de rezo y la lengua amarga de sal."
     new "あいつは乾いた口で主の祈りを唱える。俺は、祈りで湿った唇と塩の苦い舌で目を覚ます。"

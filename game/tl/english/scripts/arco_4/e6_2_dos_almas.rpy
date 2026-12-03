@@ -18,7 +18,7 @@ translate english strings:
     new "{i}Vorgath's body trembles. Vorgath's body is hot inside and cold outside, like a house with the hearth lit and the windows open.{/i}"
 
     old "Kazuki Tōdō. Veintisiete años. Archivador. Condenado por cinco. Ejecutado."
-    new "Kazuki Todo. Twenty-seven years old. Filing clerk. Condemned by five. Executed."
+    new "Kazuki Todo. Twenty-seven years old. Filing clerk. Condemned for five. Executed."
 
     old "{i}Y ahora la tercera parte. Y la tercera parte es la más difícil porque consiste en querer ir, y uno no quiere ir a un cuerpo que huele a ceniza y que tiene quinientos años y que ha matado a su propio hijo.{/i}"
     new "{i}And now the third part. The third part is the hardest, because it consists of wanting to go, and one does not want to go into a body that smells of ash and is five hundred years old and has killed its own son.{/i}"

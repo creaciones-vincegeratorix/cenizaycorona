@@ -105,7 +105,7 @@ translate japanese strings:
     new "では、何ですの？"
 
     old "Una tregua de gente cansada."
-    new "疲れた者たちの休戦よ。"
+    new "疲れた者たちの休戦です。"
 
     old "{i}Romelia asiente. Escribe en la hoja: «Armisticio. Noventa días. Sin nombre.» La dobla y la mete en un sobre. El escribiente la sella con lacre.{/i}"
     new "{i}ロメリアは頷く。紙に書き記す。「休戦。90日。名称なし」。畳み、封筒に入れる。書記が封蝋を押す。{/i}"

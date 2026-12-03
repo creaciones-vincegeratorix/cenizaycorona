@@ -8,17 +8,17 @@ translate japanese strings:
     old "El cuerpo de Eberardo ya no es el de Eberardo. En el espejo de un charco, veo mis ojos: la pupila se ha hecho vertical, como la del Ojo Viejo."
     new "エベラルドの身体は、もはやエベラルドのものではない。水たまりの鏡に、自分の目が映る。瞳孔は縦に裂けている。オホ・ビエホのように。"
 
-    old "La vena azul del antebrazo se ha ramificado. Los dientes, al sonreír, son un poco más largos. La voz de Eberardo ya no reza: solo dice nombres, a veces. Nombres de la aldea. Nombres de los muertos."
-    new "前腕の青い血管は枝分かれした。笑うと、歯が少しだけ長い。エベラルドの声はもはや祈らん。時折、名前だけを言う。村の名を。死者の名を。"
+    old "El pulso en el antebrazo late distinto, más hondo. Los dientes, al sonreír, son un poco más largos. La voz de Eberardo ya no reza: solo dice nombres, a veces. Nombres de la aldea. Nombres de los muertos."
+    new "前腕の脈が以前とは違い、より深く打っている。笑うと、歯が少しだけ長い。エベラルドの声はもはや祈らん。時折、名前だけを言う。村の名を。死者の名を。"
 
     old "{i}(muy bajo, como desde el fondo de un pozo){/i} Mara. Luz. Elena. Perdón."
-    new "{i}（極めて低く、井戸の底からのように）{/i} マーラ……ルス……エレナ……許され……"
+    new "{i}（極めて低く、井戸の底からのように）{/i} マーラ……ルス……エレナ……許してくれ……"
 
     old "No hay perdón. Hay un trámite, y ya lo he firmado."
-    new "赦しなどない。手続があるだけだ。私はもう署名した。"
+    new "赦しなどない。手続があるだけだ。俺はもう署名した。"
 
     old "Sera me mira en el charco. Se arrodilla a mi lado y me toca la cara. Sus dedos son fríos. No se aparta de los ojos nuevos."
-    new "セラが水たまり越しに私を見る。隣に膝をつき、顔に触れる。指は冷たい。新しい目から、彼女は目を逸らさん。"
+    new "セラが水たまり越しに俺を見る。隣に膝をつき、顔に触れる。指は冷たい。新しい目から、彼女は目を逸らさん。"
 
     old "Ahora eres más tú."
     new "今のお前は、よりお前だ。"
@@ -30,7 +30,7 @@ translate japanese strings:
     new "いいや。真実だ。良いこととは違う。"
 
     old "{i}(una risa seca){/i} La chica del puente me mira sin asco y sin piedad, y me dice que ahora soy más yo. ¿Sabes lo que es eso? Es el final de la función."
-    new "{i}（乾いた笑い）{/i} 橋の女が、嫌悪も哀れみもなく私を見て、今のお前はよりお前だと言う。それが何だかわかるか？　芝居の最後だ。"
+    new "{i}（乾いた笑い）{/i} 橋の女が、嫌悪も哀れみもなく俺を見て、今のお前はよりお前だと言う。それが何だかわかるか？　芝居の最後だ。"
 
     old "El sacerdote ha muerto. El inquilino se ha comido la casa. Lo que queda es el demonio."
     new "神父は死んだ。下宿人が家を喰らい終えた。残るのは魔族だ。"

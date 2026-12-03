@@ -56,7 +56,7 @@ translate japanese strings:
     old "{i}(temblando, con las manos en la piedra){/i} Llegué tarde. Llegué tarde. Llegué tarde."
     new "{i}（震え、両手を石につけたまま）{/i}間に合わなかった。間に合わなかった。間に合わなかった。"
 
-    old "{i}Liora baja al coro, con la espada desenvainada, y se interpone entre el niño y la criatura muerta. Kaede, la espadachín de la guardia, baja detrás de ella.{/i}"
+    old "{i}Liora baja al coro, con la espada desenvainada, y se interpone entre el niño y la criatura muerta. Kadee, la espadachín de la guardia, baja detrás de ella.{/i}"
     new "{i}リオラが抜き身の剣を携えて内陣へ降り、少年と死んだ生物の間に入る。近衛の剣士カディが、その後ろから降りてくる。{/i}"
 
     old "{i}Veyra se acerca al niño y le toma la muñeca. En la palma, una marca: un reloj sin manecillas, que gira solo.{/i}"

@@ -15,7 +15,7 @@ translate english strings:
     new "And there's a queue. There is always a queue."
 
     old "Creí que al llegar a ser el dueño del mundo se me iba a acabar la cola y resulta que la cola ahora soy yo el que la forma y la miro desde el otro lado y sigue sin avanzar."
-    new "I thought that once I became master of the world the queue would be done with, and it turns out the queue is me now: I stand in it and watch it from the other side, and it still doesn't move."
+    new "I thought that once I became master of the world the queue would be done with, and it turns out I'm the one forming the queue now, watching it from the other side, and it still doesn't move."
 
     old "{i}El canciller es un demonio de la raza Migurd, joven, eficiente, con ojos que leen maná y con una paciencia de santo.{/i}"
     new "{i}The chancellor is a demon of the Migurd race, young, efficient, with eyes that read mana and the patience of a saint.{/i}"
@@ -39,7 +39,7 @@ translate english strings:
     new "No. Put it in the queue."
 
     old "{i}(apuntando){/i} Señor. Es la cuarta de la cola de mañana."
-    new "{i}(pointing){/i} My lord. That makes it fourth in tomorrow's queue."
+    new "{i}(jotting it down){/i} My lord. That makes it fourth in tomorrow's queue."
 
     old "Poner una revuelta en la cola. Ahora entiendo por qué a los dictadores les dura el pelo."
     new "Putting a revolt in the queue. Now I understand why dictators keep their hair."

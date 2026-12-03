@@ -12,11 +12,11 @@ label a3_e5_1:
 
     "Sera camina delante, con la espada al hombro. Yo camino detrás, con las manos en los bolsillos de Eberardo."
 
-    k "El Continente Demoníaco no es un infierno. Es un despido. Es un paisaje que ha sido despedido de la belleza y ha decidido no fingir."
+    kn "El Continente Demoníaco no es un infierno. Es un despido. Es un paisaje que ha sido despedido de la belleza y ha decidido no fingir."
 
-    k "Aquí no hay hadas, no hay bardos, no hay profecías. Hay apetito. Hay una ley que no está escrita porque no hace falta: el fuerte come, el débil es comido."
+    kn "Aquí no hay hadas, no hay bardos, no hay profecías. Hay apetito. Hay una ley que no está escrita porque no hace falta: el fuerte come, el débil es comido."
 
-    k "Y en medio, los que caminan, como nosotros, que no son ni una cosa ni otra y que, por tanto, son el plato."
+    kn "Y en medio, los que caminan, como nosotros, que no son ni una cosa ni otra y que, por tanto, son el plato."
 
     "Al segundo día, nos cruzamos con un enjambre. Son demonios menores, del tamaño de un perro, con las bocas en el pecho. Vienen por la carretera en manada, huyendo de algo."
 
@@ -30,17 +30,17 @@ label a3_e5_1:
 
     eb_int "{i}(desde dentro, ahogado){/i} No... esto no... esto es sagrado..."
 
-    k "Sagrado. Claro. Todo lo que quema es sagrado si lo hace la mano correcta."
+    ke "Sagrado. Claro. Todo lo que quema es sagrado si lo hace la mano correcta."
 
     hide fg eberardo_poseido with dissolve
 
     sera "{i}(sin volverse){/i} Tu cuerpo se queja."
 
-    k "Mi cuerpo reza. Es distinto."
+    ke "Mi cuerpo reza. Es distinto."
 
     sera "¿Te molesta?"
 
-    k "Me molesta que lleve cuarenta años rezando y no haya aprendido a callarse."
+    ke "Me molesta que lleve cuarenta años rezando y no haya aprendido a callarse."
 
     "Esa noche, Sera me enseña la postura de la espada. No sé pelear, pero el cuerpo de Eberardo tiene reflejos: el de curar, el de esquivar, el de arrodillarse."
 

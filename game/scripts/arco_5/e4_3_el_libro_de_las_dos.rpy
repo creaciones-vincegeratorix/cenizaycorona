@@ -13,9 +13,9 @@ label a5_e4_3:
 
     "{i}Se lo enseña a Kazuki, sobre la mesa de obsidiana.{/i}"
 
-    sera "Los niños de Torrava. Los de las marcas de la muñeca. Cuarenta y siete. He puesto el nombre de los que supe y una raya para los que no."
+    sera "Los niños de Torrava. Los de las marcas de la muñeca. Ochenta y siete. He puesto el nombre de los que supe y una raya para los que no."
 
-    kn "Cuarenta y siete rayas. Anoto: la señora de la maldad lleva la contabilidad de la maldad."
+    kn "Ochenta y siete rayas. Anoto: la señora de la maldad lleva la contabilidad de la maldad."
 
     kn "Anoto: eso no lo hace nadie. Anoto: eso lo hacen los santos y los locos y ella no es ni lo uno ni lo otro y por eso le tiembla la mano."
 

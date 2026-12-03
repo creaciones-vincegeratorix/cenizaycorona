@@ -14,5 +14,5 @@ translate japanese strings:
     old "Apretar la tapa; seguir el trámite"
     new "蓋を閉めて、手続を進める"
 
-    old "Responderle; preguntarle quién eres"
+    old "Responderle; preguntarle quién es"
     new "答える。誰なのかを尋ねる"

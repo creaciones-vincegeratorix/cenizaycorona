@@ -11,8 +11,8 @@ translate english strings:
     old "Sea como sea, al final del día tengo monedas y un techo. El dueño de la posada me pregunta el nombre. Le doy uno que no es el mío ni el del cuerpo: {i}Tomás{/i}. Un nombre de sirviento, de los que no se quedan en la memoria."
     new "One way or another, by the end of the day I have coins and a roof. The innkeeper asks my name. I give him one that is neither mine nor the body's: {i}Tomás{/i}. A servant's name, the kind that does not stick in the memory."
 
-    old "El dueño anota {i}Tomás{/i} en su libro, con una mano que escribe peor que la que reza, y me da una llave con un número de cobre. Habitación siete. Cama de tablas. Ventana al mercado. Esquife con llave."
-    new "The innkeeper writes down {i}Tomás{/i} in his book, with a hand that writes worse than the one that prays, and gives me a key with a copper number. Room seven. Plank bed. Window on the market. Lockable skiff."
+    old "El dueño anota {i}Tomás{/i} en su libro, con una mano que escribe peor que la que reza, y me da una llave con un número de cobre. Habitación siete. Cama de tablas. Ventana al mercado. Cofre con llave."
+    new "The innkeeper writes down {i}Tomás{/i} in his book, with a hand that writes worse than the one that prays, and gives me a key with a copper number. Room seven. Plank bed. Window on the market. Lockable chest."
 
     old "Un palacio, comparado con la casa de Liria, comparado con la celda de Tokio, comparado con la nada."
     new "A palace, compared to the house in Liria, compared to the cell in Tokyo, compared to nothing."

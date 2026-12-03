@@ -23,8 +23,8 @@ translate english strings:
     old "Confiesa. Pide perdón. La Madre perdona."
     new "Confess. Ask for forgiveness. The Mother forgives."
 
-    old "Le contesto con la mente: la Madre no me conoce. Le contesto: yo ya me he confesado una vez, en un pasillo, ante un hombre con una aguja, y no me perdonaron."
-    new "I answer him with my mind: the Mother does not know me. I answer: I have already confessed once, in a corridor, before a man with a needle, and I was not forgiven."
+    old "Le contesto con la mente: la Madre no me conoce. Le contesto: yo ya me he confesado una vez, en un pasillo, ante un hombre con una soga, y no me perdonaron."
+    new "I answer him with my mind: the Mother does not know me. I answer: I have already confessed once, in a corridor, before a man with a rope, and I was not forgiven."
 
     old "Le contesto: tú reza, yo trato. La voz se apaga, ofendida, y el cuerpo se queda con las manos quietas, esperando órdenes."
     new "I answer: you pray, I will deal. The voice goes out, offended, and the body is left with its hands still, waiting for orders."
@@ -36,7 +36,7 @@ translate english strings:
     new "{i}(quietly){/i} Mara. I am going out. Do not follow me."
 
     old "...¿Qué le hiciste?"
-    new "...What did you do to him?"
+    new "...What did you do to her?"
 
     old "...Lo que hice, lo hice."
     new "...What I did, I did."
@@ -47,5 +47,5 @@ translate english strings:
     old "Entonces vete. Y no vuelvas a decir mi nombre."
     new "Then go. And never say my name again."
 
-    old "Mara me perdona con el desprecio. Mara me echa con la puerta. Mara se queda con la corona rota, que le he robado. Mara se queda con la casa, con la mesa, con la cama fría de la niña. Mara se queda, y eso es peor que morirse: Mara se queda."
-    new "Mara forgives me with contempt. Mara shuts the door on me. Mara keeps the broken crown, which I took from her. Mara keeps the house, the table, the girl's cold bed. Mara stays, and that is worse than dying: Mara stays."
+    old "Mara me perdona con el desprecio. Mara me echa con la puerta. Mara se queda sin la corona rota, que le he robado. Mara se queda con la casa, con la mesa, con la cama fría de la niña. Mara se queda, y eso es peor que morirse: Mara se queda."
+    new "Mara forgives me with contempt. Mara shuts the door on me. Mara is left without the broken crown, which I took from her. Mara keeps the house, the table, the girl's cold bed. Mara stays, and that is worse than dying: Mara stays."

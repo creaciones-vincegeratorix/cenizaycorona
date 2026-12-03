@@ -5,8 +5,8 @@ translate english strings:
     old "Arco 5 · La contabilidad de la guerra"
     new "Arc 5 · The Accounting of War"
 
-    old "{i}La cámara se queda con Kazuki solo. Una lámpara de maná. Un escritorio de madera petrificada. Libros de contabilidad: el de Zarn, el de Kurama, el de los esclavos.{/i}"
-    new "{i}The chamber leaves Kazuki alone. A mana lamp. A desk of petrified wood. Ledger books: Zarn's, Kurama's, the slaves'.{/i}"
+    old "{i}Kazuki se queda solo en la estancia. Una lámpara de maná. Un escritorio de madera petrificada. Libros de contabilidad: el de Zarn, el de Kurama, el de los esclavos.{/i}"
+    new "{i}Kazuki is left alone in the chamber. A mana lamp. A desk of petrified wood. Ledger books: Zarn's, Kurama's, the slaves'.{/i}"
 
     old "{i}La mano grande de Vorgath escribe con una pluma diminuta, y la letra sale torcida, humana, como la de un niño. En la pared, la sombra del cuerpo se proyecta enorme, y por un momento la sombra hace un gesto que la mano no hace: se lleva la copa a los labios con una cortesía perfecta.{/i}"
     new "{i}Vorgath's huge hand writes with a tiny quill, and the letters come out crooked, human, like a child's. On the wall, the body's shadow looms enormous, and for a moment the shadow makes a gesture the hand does not: it raises the cup to its lips with perfect courtesy.{/i}"

@@ -21,7 +21,7 @@ translate japanese strings:
     new "紛争地帯は非武装地帯とする。誰も居住しない。もともと誰も居住していなかった。"
 
     old "Cláusula tercera. Los prisioneros. Intercambio completo, sin rescate, sin canje, sin listas deudoras. Los que quieran volver, vuelven. Los que no, se quedan. Nadie pregunta por qué se quedan. Nadie pregunta por qué se van."
-    new "第三条。捕虜。身代金なし、交換なし、債務名簿なしで、全面的に交換する。戻りたい者は戻る。戻らぬ者は留まる。なぜ留まるかを問う者はない。なぜ去るかを問う者もない。"
+    new "第三条。捕虜。身代金なし、取引なし、債務名簿なしで、全面的に交換する。戻りたい者は戻る。戻らぬ者は留まる。なぜ留まるかを問う者はない。なぜ去るかを問う者もない。"
 
     old "{i}(Con la voz baja){/i} Aceptado."
     new "{i}（声を潜めて）{/i}同意。"

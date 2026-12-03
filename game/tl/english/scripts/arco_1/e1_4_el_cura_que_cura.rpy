@@ -26,8 +26,8 @@ translate english strings:
     old "No toques."
     new "Do not touch."
 
-    old "Dos palabras. Una orden y un nombre. No toques a quién. No toques nada. No toques a los niños. La voz lo dice en un susurro que no sé si he oído o si me lo he inventado."
-    new "Two words. An order and a name. Do not touch whom. Do not touch anything. Do not touch the children. The voice says it in a whisper I do not know whether I heard or invented."
+    old "Dos palabras. Una orden sin nombre. No toques a quién. No toques nada. No toques a los niños. La voz lo dice en un susurro que no sé si he oído o si me lo he inventado."
+    new "Two words. An order without a name. Do not touch whom. Do not touch anything. Do not touch the children. The voice says it in a whisper I do not know whether I heard or invented."
 
     old "Da igual. Anoto: el inquilino tiene miedo. Los trámites se aceleran cuando el anterior tiene miedo."
     new "It makes no difference. Note: the tenant is afraid. Formalities speed up when the previous tenant is afraid."

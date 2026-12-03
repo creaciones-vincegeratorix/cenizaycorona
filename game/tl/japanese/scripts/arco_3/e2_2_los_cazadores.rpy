@@ -51,7 +51,7 @@ translate japanese strings:
     new "女よ、面倒は起こしたくねえんだ。"
 
     old "{i}(corriéndose a un lado, sin rencor){/i} Tampoco yo."
-    new "{i}（そっと脇へ退き、悪意なく）{/i}あたしもだ。"
+    new "{i}（そっと脇へ退き、悪意なく）{/i}私もだ。"
 
     old "¿Qué haces en el puente?"
     new "橋の上でどうする？"
@@ -59,8 +59,8 @@ translate japanese strings:
     old "Entregarse para que la dejen a ella"
     new "身を差し出して、彼女には手を出させない"
 
-    old "Te adelantas para que la recompensa te separe de ella, pero Sera no lo permite."
-    new "報奨金に自分と彼女を引き離させるように前に出る。だがセラがそれを許さない。"
+    old "Te adelantas para que la recompensa te separe de ella, pero ella no lo permite."
+    new "報奨金に自分と彼女を引き離させるように前に出る。だが彼女がそれを許さない。"
 
     old "Su espada canta en el viento y abre paso hacia el otro lado del canal."
     new "彼女の剣が風に歌い、運河の対岸への道を切り開く。"

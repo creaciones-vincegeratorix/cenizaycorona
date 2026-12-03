@@ -10,7 +10,7 @@ label a4_e4_2:
     show fg eberardo_poseido at left with dissolve
     show fg gorza at right with dissolve
 
-    "{i}Una demonia Devoradora, enorme, con el cuello lleno de dientes de enemigos, se inclina sobre la mesa.{/i}"
+    "{i}Un demonio Devorador, enorme, con el cuello lleno de dientes de enemigos, se inclina sobre la mesa.{/i}"
 
     gorza "El del cuerpo prestado. Cuéntenos otra, cuéntenos otra de la caja de cristal."
 

@@ -5,8 +5,8 @@ translate japanese strings:
     old "Arco 6c · La mesa en Liria"
     new "アーク6c · リリアの卓"
 
-    old "{i}La aldea de Liria, en el valle de Brumalbajo. La aldea está quemada desde el primer arco: las casas son cajas de ceniza, la iglesia es una boca sin dientes, el pozo está tapado con una viga.{/i}"
-    new "{i}ブルマルバホの谷、リリアの村。村は最初のアークから焼けている。家は灰の箱。教会は歯のない口。井戸は梁で塞がれている。{/i}"
+    old "{i}La aldea de Liria, en el valle de Brumalbajo. La aldea está quemada desde el principio de la guerra: las casas son cajas de ceniza, la iglesia es una boca sin dientes, el pozo está tapado con una viga.{/i}"
+    new "{i}ブルマルバホの谷、リリアの村。村は戦争の始まりから焼けている。家は灰の箱。教会は歯のない口。井戸は梁で塞がれている。{/i}"
 
     old "{i}La casa del sacerdote sigue en pie, a medias: la puerta cuelga de una bisagra, el tejado se ha venido, el interior es un agujero con una mesa. La mesa es la del sacerdote. Sobre la mesa, un papel. Nadie lo ha leído en años.{/i}"
     new "{i}神父の家は半ば残っている。扉は蝶番にぶら下がり、屋根は落ち、中は穴と一枚の卓だけ。その卓は神父のもの。卓の上に紙一枚。何年も誰も読んでいない。{/i}"
@@ -66,7 +66,7 @@ translate japanese strings:
     new "{i}エレナは長いこと彼女を見つめる。それから弓を掲げる。射つためではない。見せるためだ。父の狩猟弓。子供の頃から持っている。セラはそれを見て、何も言わない。{/i}"
 
     old "{i}Elena se vuelve a los árboles y desaparece. No firma. No se queda. Se va, que es su manera de perdonar, que no es perdonar.{/i}"
-    new "{i}エレナは木立に背を向け、消える。署名はしない。留まらない。去る。それが彼女の赦しから。赦しではないけれど。{/i}"
+    new "{i}エレナは木立の方へ向き直り、消える。署名はしない。留まらない。去る。それが彼女の赦し方だ。赦しではないけれど。{/i}"
 
     old "{i}Sera se sienta en la puerta. La puerta cruje. Romelia abre la carpeta.{/i}"
     new "{i}セラが扉に腰掛ける。扉が軋む。ロメリアが書類鞄を開く。{/i}"

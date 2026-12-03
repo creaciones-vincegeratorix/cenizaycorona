@@ -15,7 +15,7 @@ translate japanese strings:
     new "{i}漂白剤の匂い。蝋。洗濯たての衣類。そして何かが乗っている。甘ったるい金属の匂い。空調から漏れて、消えない。ここで待つ人々の匂い。待つことの匂い。最後の日の匂い。{/i}"
 
     old "Levántate. Vístete."
-    new "起きた。着替えろ。"
+    new "起きろ。着替えろ。"
 
     old "{i}Me da una bolsa de tela. Dentro: ropa blanca. Pantalón blanco, camisa blanca, calcetines blancos, zapatillas blancas. Un traje de no ser nadie. Un uniforme de ausencia.{/i}"
     new "{i}布袋を渡される。中は白い衣類。白いズボン、白いシャツ、白い靴下、白い靴。誰でもないための服。不在の制服。{/i}"

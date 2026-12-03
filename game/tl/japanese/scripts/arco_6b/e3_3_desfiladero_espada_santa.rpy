@@ -29,7 +29,7 @@ translate japanese strings:
     old "{i}El tiempo vuelve. El grito de los demonios, el de los hombres, el de los caballos, todo junto. La carga se rompe. La pendiente se llena de cuerpos.{/i}"
     new "{i}時が戻る。魔族の叫び、人の叫び、馬の嘶きが、全部一斉に。突撃は潰える。斜面は死体で埋まる。{/i}"
 
-    old "{i}Ren se desploma en el carro. Le sangra la nariz, el oído izquierdo. Kaede lo atrapa.{/i}"
+    old "{i}Ren se desploma en el carro. Le sangra la nariz, el oído izquierdo. Kadee lo atrapa.{/i}"
     new "{i}レンが荷車の上で崩れ落ちる。鼻から、左の耳から血が出る。カディが受け止める。{/i}"
 
     old "{i}(gritando){/i} ¡Basta! ¡Basta ya!"
@@ -59,7 +59,7 @@ translate japanese strings:
     old "¿Se va?"
     new "行くのか。"
 
-    old "{i}(rompiendo la carta){/i} Sí. Se va. Se lleva las naves, los víveres y la esperanza. Lo deja en hebroso, pero se lleva la esperanza."
+    old "{i}(rompiendo la carta){/i} Sí. Se va. Se lleva las naves, los víveres y la esperanza. Nos deja en harapos, pero se lleva la esperanza."
     new "{i}（手紙を破る）{/i}ああ、行く。船と兵糧と希望を持って行く。地はズタズタに置いていくが、希望だけは持って行く。"
 
     old "¿Y ahora qué?"

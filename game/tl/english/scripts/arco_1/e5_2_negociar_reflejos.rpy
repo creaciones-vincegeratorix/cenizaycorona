@@ -29,8 +29,8 @@ translate english strings:
     old "{i}(desde la plaza){/i} ¡Qué ha hecho con la niña! ¡Padre, qué ha hecho con la niña!"
     new "{i}(from the square){/i} What has he done with the girl! Father, what has he done with the girl!"
 
-    old "{i}El cuerpo mira la ventana. La higuera. El tejado. El valle, al otro lado del bosque. Calculo: los hombres de Duran son cuatro; los vecinos son veinte; la ventana del desván da al tejado; el tejado da al patio trasero.{/i}"
-    new "{i}The body looks at the window. The fig tree. The roof. The valley, beyond the forest. I calculate: Duran's men are four; the neighbours are twenty; the attic window gives onto the roof; the roof gives onto the back yard.{/i}"
+    old "{i}El cuerpo mira la ventana. La higuera. El tejado. El valle, al otro lado del bosque. Calculo: los hombres de Duran son dos; los vecinos son veinte; la ventana del desván da al tejado; el tejado da al patio trasero.{/i}"
+    new "{i}The body looks at the window. The fig tree. The roof. The valley, beyond the forest. I calculate: Duran's men are two; the neighbours are twenty; the attic window gives onto the roof; the roof gives onto the back yard.{/i}"
 
     old "{i}El patio trasero da al corral; el corral da al camino del molino; el camino del molino se pierde en el bosque; el bosque baja al valle; el valle lleva a la Zona de Conflicto.{/i}"
     new "{i}The back yard gives onto the paddock; the paddock gives onto the mill road; the mill road loses itself in the forest; the forest runs down to the valley; the valley leads to the Conflict Zone.{/i}"

@@ -14,5 +14,5 @@ translate english strings:
     old "Apretar la tapa; seguir el trámite"
     new "Keep the lid on; follow the formality"
 
-    old "Responderle; preguntarle quién eres"
+    old "Responderle; preguntarle quién es"
     new "Answer him; ask him who he is"

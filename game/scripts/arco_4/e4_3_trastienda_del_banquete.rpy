@@ -24,7 +24,7 @@ label a4_e4_3:
 
     kn "La pregunta de las once de la noche. La pregunta que hacen los que se han quedado quietos toda la vida y que ya no aguantan más quedarse quietos."
 
-    ke "No."
+    ke "No.{#llano}"
 
     sera "Bien."
 

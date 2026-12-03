@@ -17,8 +17,8 @@ translate japanese strings:
     old "{i}Una mesita atornillada. Una taza de plástico. Un bloc de notas del hospital, de papel fino, con el logo azul de una aseguradora. La tinta ya va escaseando.{/i}"
     new "{i}ネジ留めの小さな机。プラスチックのコップ。病院のメモ帳、薄い紙、保険会社の青いロゴ。インクはもう残り少ない。{/i}"
 
-    old "Hoy es el día. Mañana no, hoy. Me lo dijeron a las seis y cuarto, con el café, que no me lo he tomado, con el café que sabe a agua caliente y a papel."
-    new "今日がその日だ。明日ではない、今日だ。6時15分に告げられた。コーヒーとともに。あのコーヒーは飲んでいない。熱い水と紙の味がする。"
+    old "Mañana es el día. No la semana que viene, mañana. Me lo dijeron a las seis, con el café, que no me lo he tomado, con el café que sabe a agua caliente y a papel."
+    new "明日がその日だ。来週ではない、明日だ。6時に告げられた。コーヒーとともに。あのコーヒーは飲んでいない。熱い水と紙の味がする。"
 
     old "Me lo dijeron sin mirarme a los ojos, que es la forma en que lo dicen todos aquí, sin mirar, porque mirar sería reconocer que estoy aquí, que estoy vivo, que dentro de unas horas no voy a estarlo."
     new "目を見ないで告げられた。ここでは皆そうして言う。見ない。見れば認めることになるからだ。ここにいると、まだ生きていると、数時間後にはもう生きていない、と。"
@@ -32,8 +32,8 @@ translate japanese strings:
     old "{i}Pausa. La mirada baja hacia el bloc. Las páginas están llenas de letra pequeña, apretada, inclinada hacia la derecha, como si las palabras corrieran hacia un borde que no existe.{/i}"
     new "{i}間。視線がメモ帳に落ちる。ページは小さな文字で埋まっている。窮屈に、右へ傾いて。言葉が存在しない端へ走っていくかのようだ。{/i}"
 
-    old "Llevo veintiséis meses escribiendo en este bloc. Veintiséis meses, que son dos años y dos meses, que son setecientos treinta días, que son un número redondo si lo miras desde lejos, desde muy lejos..."
-    new "このメモ帳に書き続けて26ヶ月だ。26ヶ月。2年と2ヶ月。730日。遠くから見れば、ずっと遠くから見れば、切りのいい数字だ……"
+    old "Llevo veintiséis meses escribiendo en este bloc. Veintiséis meses, que son dos años y dos meses, que son setecientos noventa días, que son un número redondo si lo miras desde lejos, desde muy lejos..."
+    new "このメモ帳に書き続けて26ヶ月だ。26ヶ月。2年と2ヶ月。790日。遠くから見れば、ずっと遠くから見れば、切りのいい数字だ……"
 
     old "Desde la ventana de una oficina en el piso catorce, donde los días también eran un número, y los lunes, y los martes, y las reuniones, y el tren de las siete y cuarenta y dos, y el mismo asiento, y el mismo hombro, y el mismo silencio."
     new "14階のオフィスの窓から見れば。そこでも日々は数字だった。月曜も、火曜も、会議も、7時42分の電車も、同じ席も、同じ肩も、同じ沈黙も。"

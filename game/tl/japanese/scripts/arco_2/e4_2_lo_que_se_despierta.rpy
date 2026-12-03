@@ -8,7 +8,7 @@ translate japanese strings:
     old "{i}El rincón del mercado, detrás de los puestos de pescado. El garm pasa a diez pasos. Huele a sal y a sangre.{/i}"
     new "{i}市場の隅。魚屋の店の裏。ガルムが10歩先を通り過ぎる。塩と血の匂い。{/i}"
 
-    old "Esto no estaba en el plan. El plan era: caravana, sur, mar, nombres nuevos, trámites. El plan no incluye una arte prohibida que no domino."
+    old "Esto no estaba en el plan. El plan era: caravana, sur, mar, nombres nuevos, trámites. El plan no incluye un arte prohibido que no domino."
     new "予定にはなかった。予定はこうだ。隊商、南、海、新しい名前、手続。予定に、使いこなせない禁呪は入っていない。"
 
     old "Pero el cuerpo se ha quedado quieto, y en la quietud del cuerpo hay una palabra que no es de Eberardo y no es mía, una palabra que sabe a sangre y a bronce, y la palabra es: {i}devorar{/i}. No la digo yo."

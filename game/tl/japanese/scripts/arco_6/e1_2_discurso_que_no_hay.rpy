@@ -17,7 +17,7 @@ translate japanese strings:
     old "{i}La corte no sabe qué hacer un segundo. Luego aplaude.{/i}"
     new "{i}宮廷は1秒のあいだ、何をすべきか分からなかった。次いで、拍手した。{/i}"
 
-    old "{i}El aplauso dura más de lo que debería, porque la gente aplaudida demasiado tiempo empieza a tener miedo de dejar de aplaudir y ese miedo es el pegamento de este imperio.{/i}"
+    old "{i}El aplauso dura más de lo que debería, porque la gente que aplaude demasiado tiempo empieza a tener miedo de dejar de aplaudir y ese miedo es el pegamento de este imperio.{/i}"
     new "{i}拍手は長すぎる。拍手し続ける人間は、いつしか拍手をやめることを恐れるからだ。その恐れこそが、この帝国の接着剤である。{/i}"
 
     old "Bonito. Un aplauso que no se atreve a parar. Es lo más cerca que he estado de una oración en años."

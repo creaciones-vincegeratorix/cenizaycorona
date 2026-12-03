@@ -16,6 +16,6 @@ label a1_e2_2:
             hide fg eberardo with dissolve
             return "a1_e2_3"
 
-        "Responderle; preguntarle quién eres":
+        "Responderle; preguntarle quién es":
             hide fg eberardo with dissolve
             return "a1_e2_4"

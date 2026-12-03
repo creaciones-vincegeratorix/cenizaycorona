@@ -15,7 +15,7 @@ translate japanese strings:
     new "で、なぜ連合が追ってくる？"
 
     old "Porque maté a la familia que me acogió. Porque la Iglesia paga por las almas rotas. Porque el gremio paga por los cuentos con sangre."
-    new "私を迎えた家族を殺したからだ。教会は砕けた魂に金を払う。ギルドは血のついた物語に金を払う。"
+    new "俺を迎えた家族を殺したからだ。教会は砕けた魂に金を払う。ギルドは血のついた物語に金を払う。"
 
     old "{i}(con los ojos en el fuego){/i} Es una buena historia."
     new "{i}（目を炎に据えて）{/i} 良い話だ。"
@@ -27,7 +27,7 @@ translate japanese strings:
     new "{i}（答えず、疲れた笑みで）{/i} 良い話だよ、カズキ。次は犬を出しておけ。人は犬が好きだからな。"
 
     old "Se ríe. Yo me río. Y en la risa se me queda un poco de mí: la parte que prefiere la mentira con moraleja a la verdad sin final."
-    new "彼女は笑う。私も笑う。笑いのうちに、私の一部が残る。教訓のある嘘を、終わりのない真実より好む部分が。"
+    new "彼女は笑う。俺も笑う。笑いのうちに、俺の一部が残る。教訓のある嘘を、終わりのない真実より好む部分が。"
 
     old "El cuerpo de Eberardo reza. Yo le dejo rezar. Por hoy, es suficiente."
-    new "エベラルドの身体が祈る。私は祈らせておく。今日は、それでいい。"
+    new "エベラルドの身体が祈る。俺は祈らせておく。今日は、それでいい。"

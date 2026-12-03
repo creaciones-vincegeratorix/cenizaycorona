@@ -8,7 +8,7 @@ translate english strings:
     old "{i}El rincón del mercado, detrás de los puestos de pescado. El garm pasa a diez pasos. Huele a sal y a sangre.{/i}"
     new "{i}A corner of the market, behind the fish stalls. The garm passes ten steps away. It smells of salt and blood.{/i}"
 
-    old "Esto no estaba en el plan. El plan era: caravana, sur, mar, nombres nuevos, trámites. El plan no incluye una arte prohibida que no domino."
+    old "Esto no estaba en el plan. El plan era: caravana, sur, mar, nombres nuevos, trámites. El plan no incluye un arte prohibido que no domino."
     new "This was not in the plan. The plan was: caravan, south, sea, new names, formalities. The plan does not include a forbidden art I do not command."
 
     old "Pero el cuerpo se ha quedado quieto, y en la quietud del cuerpo hay una palabra que no es de Eberardo y no es mía, una palabra que sabe a sangre y a bronce, y la palabra es: {i}devorar{/i}. No la digo yo."

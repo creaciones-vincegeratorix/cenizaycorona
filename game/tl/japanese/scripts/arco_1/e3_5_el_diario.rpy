@@ -14,8 +14,8 @@ translate japanese strings:
     old "{i}«20 de septiembre. Mara ha dejado de rezar conmigo. Reza con las manos, en silencio, y me mira de reojo, como si yo fuera el hombre de la habitación.»{/i}"
     new "{i}「9月20日。マーラが私と一緒に祈らなくなった。手だけを合わせ、黙って祈る。そして横目で私を見る。私が部屋の男であるかのように。」{/i}"
 
-    old "{i}«3 de octubre. Hay una voz en la cabeza que me pide que rece. No sé si es la Madre o si es otra cosa. Recé, y la voz calló. Pero hoy, al curar al niño del molino, la luz ha salido negra. He mirado mi mano. La marca es negra. No se lo he dicho a nadie.»{/i}"
-    new "{i}「10月3日。頭の中で祈れと命じる声がする。母なる神なのか、別の何かなのか、分からない。祈ると声は黙った。だが今日、粉屋の子を治したとき、光は黒く出てきた。自分の手を見た。印は黒い。誰にも言わなかった。」{/i}"
+    old "{i}«3 de octubre. Hay una voz en la cabeza que me pide que rece. No sé si es la Madre o si es otra cosa. Recé, y la voz calló. Pero hoy, al curar a un viejo del camino, la luz ha salido negra. He mirado mi mano. La marca es negra. No se lo he dicho a nadie.»{/i}"
+    new "{i}「10月3日。頭の中で祈れと命じる声がする。母なる神なのか、別の何かなのか、分からない。祈ると声は黙った。だが今日、道端の老人を治したとき、光は黒く出てきた。自分の手を見た。印は黒い。誰にも言わなかった。」{/i}"
 
     old "{i}«10 de octubre. Creo que algo se ha metido en mí. Creo que no soy yo. Si alguien lee esto: perdonad a Mara. Perdonad a las niñas. El que escribe ya no es el que escribía.»{/i}"
     new "{i}「10月10日。何かが私の中に入り込んだと思う。私が私ではないと思う。これを読む者がいるなら、マーラを許してやってほしい。娘たちを許してやってほしい。これを書いている者は、もう以前の者ではない。」{/i}"

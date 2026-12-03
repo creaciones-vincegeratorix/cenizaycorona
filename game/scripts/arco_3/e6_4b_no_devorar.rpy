@@ -16,7 +16,7 @@ label a3_e6_4b:
 
     sera "El camino largo también llega."
 
-    k "¿Estás segura?"
+    ke "¿Estás segura?"
 
     sera "No. Pero llegas."
 

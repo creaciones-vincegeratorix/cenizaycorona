@@ -14,8 +14,8 @@ translate english strings:
     old "Padre, quiere verse. Ha estado enfermo."
     new "Father. Would you like to see yourself? You have been ill."
 
-    old "{i}El cuerpo coge el espejo. La mano tiembla; no es mía la mano que tiembla. El espejo devuelve una cara: cuarenta años, una barba de tres días, el pelo con canas en las sienes, los ojos hundidos, una cicatriz en la mandíbula, una boca de hombre que ha rezado mucho.{/i}"
-    new "{i}The body takes the mirror. The hand trembles; the trembling hand is not mine. The mirror gives back a face: forty years old, three days of beard, hair gone grey at the temples, sunken eyes, a scar on the jaw, the mouth of a man who has prayed a great deal.{/i}"
+    old "{i}El cuerpo coge el espejo. La mano tiembla; no es mía la mano que tiembla. Por primera vez sin la niebla de la fiebre, el espejo devuelve una cara con nitidez: cuarenta años, una barba de tres días, el pelo con canas en las sienes, los ojos hundidos, una cicatriz en la mandíbula, una boca de hombre que ha rezado mucho.{/i}"
+    new "{i}The body takes the mirror. The hand trembles; the trembling hand is not mine. For the first time without the fog of fever, the mirror gives back a face clearly: forty years old, three days of beard, hair gone grey at the temples, sunken eyes, a scar on the jaw, the mouth of a man who has prayed a great deal.{/i}"
 
     old "{i}No soy yo. Yo tenía veintisiete años, una cara redonda de oficinista, una mandíbula sin cicatrices, una boca que no rezaba. Este es otra cara. Esta cara me mira y yo la miro, y entre los dos no hay acuerdo.{/i}"
     new "{i}It is not me. I was twenty-seven years old, with a clerk's round face, an unscarred jaw, a mouth that did not pray. This is another face. This face looks at me and I look at it, and between the two there is no agreement.{/i}"

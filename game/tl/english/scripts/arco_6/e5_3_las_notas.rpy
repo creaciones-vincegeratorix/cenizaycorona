@@ -29,14 +29,14 @@ translate english strings:
     old "Nota seis: mañana hay cola."
     new "Note six: tomorrow there is a queue."
 
-    old "La última decisión (no salva nada):"
-    new "The last decision (it saves nothing):"
+    old "La última nota que queda por archivar (no salva nada):"
+    new "The last note left to file (it saves nothing):"
 
-    old "Perdonar a Elena"
-    new "Pardon Elena"
+    old "Anotar que perdonaste a Elena"
+    new "Record that you pardoned Elena"
 
-    old "{i}La mandas al exilio con una renta. Elena no perdona y no olvida, pero vive.{/i}"
-    new "{i}You send her into exile with an income. Elena does not forgive and does not forget, but she lives.{/i}"
+    old "{i}La mandaste al exilio con una renta cuando aún vivía. Elena no perdonó y no olvidó, pero vivió.{/i}"
+    new "{i}You sent her into exile with an income while she still lived. Elena did not forgive and did not forget, but she lived.{/i}"
 
     old "Devorar a Eberardo del todo"
     new "Devour Eberardo outright"
@@ -44,11 +44,11 @@ translate english strings:
     old "{i}Te tomas el último destello que queda de la voz del sacerdote y te lo comes. El imperio no se entera. Tú sí.{/i}"
     new "{i}You take the last flicker left of the priest's voice and eat it. The empire never notices. You do.{/i}"
 
-    old "Matar a Sera"
-    new "Kill Sera"
+    old "Anotar que mataste a Sera"
+    new "Record that you killed Sera"
 
-    old "{i}La matas antes de que envejezca del todo, por piedad. Ella te dice \"gracias\" y tú no se lo perdonas en trescientos años.{/i}"
-    new "{i}You kill her before she grows old entirely, out of mercy. She says “thanks” and you do not forgive yourself for it in three hundred years.{/i}"
+    old "{i}La mataste antes de que envejeciera del todo, por piedad. Ella te dijo \"gracias\" y tú no se lo has perdonado en trescientos años.{/i}"
+    new "{i}You killed her before she grew old entirely, out of mercy. She said “thanks” and you have not forgiven her for it in three hundred years.{/i}"
 
     old "{i}Y así, en un escritorio de oro viejo, con cinco continentes encadenados y un cielo que no se acaba, un hombre que fue un monstruo y que ahora es un mueble sigue anotando las cosas del día, porque las cosas del día son lo único que no se le caen de las manos.{/i}"
     new "{i}And so, at a desk of old gold, with five continents in chains and a sky that never ends, a man who was a monster and is now a piece of furniture goes on writing down the day's business, because the day's business is the only thing that does not fall from his hands.{/i}"

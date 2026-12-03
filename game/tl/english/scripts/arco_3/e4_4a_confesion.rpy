@@ -5,8 +5,8 @@ translate english strings:
     old "Arco 3 · La confesión"
     new "Arc 3 · The Confession"
 
-    old "Se lo cuento todo. Los cinco nombres. Las edades. Las fechas. El juzgado, la apelación, la inyección, el umbral."
-    new "I tell her everything. The five names. The ages. The dates. The trial, the appeal, the injection, the threshold."
+    old "Se lo cuento todo. Los cinco nombres. Las edades. Las fechas. El juzgado, la apelación, la horca, el umbral."
+    new "I tell her everything. The five names. The ages. The dates. The trial, the appeal, the gallows, the threshold."
 
     old "No lo cuento con lágrimas: lo cuento con el tono de un oficinista que lee un acta. Es la única manera de contarlo sin romperse. Cuando termino, Sera no ha parpadeado."
     new "I do not tell it with tears: I tell it in the tone of a clerk reading an official record. It is the only way to tell it without coming apart. When I finish, Sera has not blinked."
@@ -23,17 +23,17 @@ translate english strings:
     old "{i}(larga pausa){/i} Cinco niñas. ¿Y el cuerpo?"
     new "{i}(a long pause){/i} Five girls. And the body?"
 
-    old "Era de una niña. La última. Yo no la maté."
-    new "It belonged to a girl. The last one. I did not kill her."
+    old "Era de un sacerdote de cuarenta años. Yo desperté dentro de él."
+    new "It belonged to a forty-year-old priest. I woke up inside it."
 
-    old "¿Ah, no? ¿Y quién?"
-    new "Oh, no? Then who?"
+    old "¿Y la casa del sacerdote?"
+    new "And the priest's house?"
 
-    old "{i}(una punzada fría){/i} No lo sé. El cuerpo no lo sabe. El cuerpo solo sabe que amaneció con las manos manchadas y una niña muerta al lado."
-    new "{i}(a cold stab){/i} I don't know. The body does not know. The body only knows that it woke at dawn with stained hands and a dead girl beside it."
+    old "{i}(una punzada fría){/i} Una esposa, una hija mayor que escapó y una niña de ocho años. El cuerpo amaneció con las manos manchadas y una niña muerta en la cama."
+    new "{i}(a cold stab){/i} A wife, an older daughter who escaped, and an eight-year-old girl. The body woke at dawn with stained hands and a dead girl in the bed."
 
-    old "Y yo desperté en él. Y asumí la culpa de todos modos. Porque la culpa es un trámite que hay que firmar."
-    new "And I woke up inside it. And I took on the guilt anyway. Because guilt is a formality that has to be signed."
+    old "Y yo seguí dentro de él. Y firmé la culpa de todos modos. Porque la culpa es un trámite que hay que firmar."
+    new "And I stayed inside it. And I signed off on the guilt anyway. Because guilt is a formality that has to be signed."
 
     old "Eres un monstruo."
     new "You are a monster."

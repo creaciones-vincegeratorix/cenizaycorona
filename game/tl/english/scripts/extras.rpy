@@ -85,7 +85,7 @@ translate english strings:
 
     ## Catálogo de 48 pistas BGM
     old "Menú Principal (Ceniza y Corona)"
-    new "Main Menu (Ash and Crown)"
+    new "Main Menu (Ashes and Crown)"
 
     old "Decisiones Críticas y Cortes a Negro"
     new "Critical Choices and Cuts to Black"
@@ -124,10 +124,10 @@ translate english strings:
     new "Ashwick: The Wall and the Market"
 
     old "El Gremio de Aventureros y El Grifo Roto"
-    new "The Adventurers' Guild and The Broken Griffin"
+    new "The Adventurers' Guild and The Broken Griffon"
 
     old "El Ataque del Garm y Devorar"
-    new "The Garm's Attack and Devouring"
+    new "The Garm's Attack and Devour"
 
     old "El Camino de las Salinas bajo Luna Nueva"
     new "The Salt Flats Road Under a New Moon"
@@ -136,7 +136,7 @@ translate english strings:
     new "Port Zanto and Crossing the Black Sea"
 
     old "Puerto Viento y la Mujer del Puente"
-    new "Windport and the Woman on the Bridge"
+    new "Puerto Viento and the Woman on the Bridge"
 
     old "Los Cazadores y la Mujer que Cae del Puente"
     new "The Hunters and the Woman Falling from the Bridge"

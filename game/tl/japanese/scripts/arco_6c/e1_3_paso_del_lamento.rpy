@@ -83,7 +83,7 @@ translate japanese strings:
     old "No estoy llorando. Estoy furiosa. Es distinto."
     new "泣いてはいない。怒っているの。それとは違う。"
 
-    old "Hacedme el favor: no te cases con nadie que no pueda llegar a casa."
+    old "Hazme el favor: no te cases con nadie que no pueda llegar a casa."
     new "頼むよ。家に辿り着けない男とだけは、結婚しないでくれ。"
 
     old "{i}Entra en el círculo. El zumbido para. Hay un silencio tan grande que se oye la lluvia de hace tres horas.{/i}"
@@ -110,7 +110,7 @@ translate japanese strings:
     old "¡Ren!"
     new "レン！"
 
-    old "No tengo a nadie a quién decírselo. Bien."
+    old "No tengo a nadie a quien decírselo. Bien."
     new "言う相手がいない。それでいい。"
 
     old "{i}Se cae de lado. El barro le llena la boca. La princesa se suelta y corre; Brune la sujeta, y la sujeta bien, y ese es el gesto más cruel de toda la guerra.{/i}"

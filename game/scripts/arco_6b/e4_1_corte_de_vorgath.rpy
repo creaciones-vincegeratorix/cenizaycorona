@@ -13,15 +13,15 @@ label a6b_e4_1:
     show fg kazuki_en_vorgath at left with dissolve
     show fg sera_demonio at right with dissolve
 
-    kv "Sabía que vendrías. Lo supe en cuanto el espejo se abrió y te vi: un niño con un reloj y la cara de quien no ha dormido."
+    kn "Sabía que vendrías. Lo supe en cuanto el espejo se abrió y te vi: un niño con un reloj y la cara de quien no ha dormido."
 
-    kv "He leído suficientes manuales. El héroe siempre viene. El héroe siempre llega tarde. El héroe siempre paga. Es la única parte que no cambia."
+    kn "He leído suficientes manuales. El héroe siempre viene. El héroe siempre llega tarde. El héroe siempre paga. Es la única parte que no cambia."
 
-    kv "No tengo miedo. El miedo es de quien tiene algo que perder. Yo ya lo perdí todo, y lo perdí por adelantado, que es la única ventaja de ser un monstruo: no te sorprende nada."
+    kn "No tengo miedo. El miedo es de quien tiene algo que perder. Yo ya lo perdí todo, y lo perdí por adelantado, que es la única ventaja de ser un monstruo: no te sorprende nada."
 
-    kv "Vorgath, este cuerpo, esta corte, este trono: todo es un trámite. Los trámites no se temen: se firman."
+    kn "Vorgath, este cuerpo, esta corte, este trono: todo es un trámite. Los trámites no se temen: se firman."
 
-    kv "Sera está a mi lado. Me pregunta que por qué no huyo. Le digo que no hay a dónde. Le digo que ya ocupé el cuerpo de un dios menor y que no hay oficina más grande. Se ríe. Sera se ríe poco; cuando se ríe, es verdad."
+    kn "Sera está a mi lado. Me pregunta que por qué no huyo. Le digo que no hay a dónde. Le digo que ya ocupé el cuerpo de un dios menor y que no hay oficina más grande. Se ríe. Sera se ríe poco; cuando se ríe, es verdad."
 
     sera "El niño te va a matar."
 
@@ -33,15 +33,15 @@ label a6b_e4_1:
 
     sera "{i}(con la voz baja){/i} A mí sí me diste de comer. Me diste de comer y no me preguntaste nada."
 
-    kv "{i}(sin mirarla){/i} No te lo agradezcas. No me gusta que me lo agradezcan."
+    kv "{i}(sin mirarla){/i} No me lo agradezcas. No me gusta que me lo agradezcan."
 
     sera "No te lo agradezco. Solo lo cuento."
 
     "{i}Pasa a la mesa, sirve vino a los esclavos. Los esclavos beben. No hablan. Detrás del trono, un círculo de transposición, dibujado con oro en polvo y con sangre.{/i}"
 
-    kv "{i}El mismo círculo que me trajo a mí, pero al revés: no para traer, para arrancar. Para arrancarte el alma, héroe, y meter la mía en tu cuerpo de niño.{/i}"
+    kn "{i}El mismo círculo que me trajo a mí, pero al revés: no para traer, para arrancar. Para arrancarte el alma, héroe, y meter la mía en tu cuerpo de niño.{/i}"
 
-    kv "{i}Es la última jugada. Si funciona, el niño será yo. Si no funciona, seré yo de todas formas, pero muerto. No pierdo nada. No tengo nada que perder. Esa es la mentira que me cuento.{/i}"
+    kn "{i}Es la última jugada. Si funciona, el niño será yo. Si no funciona, seré yo de todas formas, pero muerto. No pierdo nada. No tengo nada que perder. Esa es la mentira que me cuento.{/i}"
 
     kv "{i}(en voz alta, a los esclavos){/i} Mañana hay fiesta. Que duerman. Que coman. Que no hablen."
 

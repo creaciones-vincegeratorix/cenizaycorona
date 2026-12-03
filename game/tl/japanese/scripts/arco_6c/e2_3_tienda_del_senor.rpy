@@ -15,7 +15,7 @@ translate japanese strings:
     new "もうアーモンドの匂いがする。小説では、アーモンドは裏切りの匂いだ。現実には何の匂いもしない。現実は獣脂とインクの匂いがするだけだ。"
 
     old "Nota: ella ha entrado sin llamar. Nota: los guardias no la han parado. Nota: los guardias la dejan pasar porque es la señora. Nota: la señora es la que mata."
-    new "記録：彼女は呼び止めて入らなかった。記録：衛兵は止めなかった。記録：衛兵が通すのは、彼女が奥方だからだ。記録：奥方は殺す者。"
+    new "記録：彼女は声もかけずに入った。記録：衛兵は止めなかった。記録：衛兵が通すのは、彼女が奥方だからだ。記録：奥方は殺す者。"
 
     old "Estoy de pie."
     new "立っているわ。"
@@ -57,7 +57,7 @@ translate japanese strings:
     new "で、誰が署名するの？"
 
     old "Yo. Hasta que me muera. Y después, tú."
-    new "俺だ。死ぬまで。その後は、お前だ。"
+    new "私だ。死ぬまで。その後は、お前だ。"
 
     old "¿Yo?"
     new "私が？"
@@ -78,7 +78,7 @@ translate japanese strings:
     new "署名する。他に何もないから署名する。世界は手続で、次の手続に残されるのはお前だけだから署名する。"
 
     old "Nota: lo sé porque yo era así. Nota: yo era oficinista. Nota: el oficinista firma. Nota: el oficinista no se jubila."
-    new "記録：分かるのは、俺もそうだったからだ。記録：俺は事務員だった。記録：事務員は署名する。記録：事務員は定年にならない。"
+    new "記録：分かるのは、私もそうだったからだ。記録：私は事務員だった。記録：事務員は署名する。記録：事務員は定年にならない。"
 
     old "No eres un oficinista. Eres un monstruo."
     new "あなたは事務員じゃない。化物よ。"
@@ -102,7 +102,7 @@ translate japanese strings:
     new "どうして手向かわないの？"
 
     old "Porque no hay nada que defender. Nota: el cuerpo no es mío. Nota: el alma no es mía. Nota: el trámite sí. Y el trámite ya está en la mesa."
-    new "守るものがないからだ。記録：身体は俺のものではない。記録：魂も俺のものではない。記録：手続だけは俺のものだ。そして手続はもう卓の上にある。"
+    new "守るものがないからだ。記録：身体は私のものではない。記録：魂も私のものではない。記録：手続だけは私のものだ。そして手続はもう卓の上にある。"
 
     old "{i}El cuchillo entra. No hace ruido: es un cuchillo de cocina, y los cuchillos de cocina no hacen ruido cuando entran en la carne. Hacen el ruido de una bolsa de papel mojado.{/i}"
     new "{i}包丁が入る。音はしない。台所の包丁だからだ。台所の包丁は肉に入るとき音を立てない。立てるのは、濡れた紙袋のような音だ。{/i}"

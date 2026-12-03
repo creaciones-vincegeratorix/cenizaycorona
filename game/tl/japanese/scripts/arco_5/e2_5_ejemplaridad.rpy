@@ -8,7 +8,7 @@ translate japanese strings:
     old "{i}La plaza, al mediodía, con la luz blanca y sin piedad. Seis horcas de madera de roble, construidas en una noche por los orcos.{/i}"
     new "{i}昼の広場。容赦のない白い光。オークどもが一晩で組んだ、楢の木の絞首台が6基。{/i}"
 
-    old "{i}Seis notables: el alcalde, el herrero, el capitán de la guardia, el recaudador, el monaguillo mayor y el padre Anselmo. Los seis son adultos. Los niños están detrás, junto a las madres. Se les deja mirar. Esa es la crueldad: que miren.{/i}"
+    old "{i}Seis notables: la alcaldesa, el herrero, el capitán de la guardia, el recaudador, el monaguillo mayor y el padre Anselmo. Los seis son adultos. Los niños están detrás, junto a las madres. Se les deja mirar. Esa es la crueldad: que miren.{/i}"
     new "{i}名士が6人。村長、鍛冶屋、衛兵隊長、徴収人、最年長の侍祭、アンセルモ神父。6人とも大人だ。子供は後ろにいる。母親のそばだ。見せしめのため、見させる。残酷さとはそこだ。見させること。{/i}"
 
     old "Que se entere el valle. Que se entere Asura. Que se entere el obispo. Que se entere la Iglesia. Que se entere el héroe que aún no ha nacido. Esta aldea no existe. Es un aviso."

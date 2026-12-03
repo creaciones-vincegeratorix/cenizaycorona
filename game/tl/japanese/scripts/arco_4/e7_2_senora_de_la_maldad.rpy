@@ -9,7 +9,7 @@ translate japanese strings:
     new "{i}その後のことは、何世紀も後に書かれる年代記で「ふたりの年」と呼ばれる。{/i}"
 
     old "{i}El pueblo del cráter le pone nombre a las cosas rápido: a ella la llaman la Señora de la Ceniza, a él le siguen llamando el Confesor, y a los dos juntos, los Amantes de Ceniza, que suena a poema y es un insulto y es un título y es lo único cierto que se puede decir de ellos.{/i}"
-    new "{i}火口の民は物事に素早く名をつける。彼女は灰の淑女と呼ばれ、彼は今も聴罪司祭と呼ばれ、二人揃っては灰の恋人たち。詩のように聞こえ、説であり、称号であり、二人について語りうる唯一の確かなことだ。{/i}"
+    new "{i}火口の民は物事に素早く名をつける。彼女は灰の淑女と呼ばれ、彼は今も聴罪司祭と呼ばれ、二人揃っては灰の恋人たち。詩のように聞こえ、侮辱であり、称号であり、二人について語りうる唯一の確かなことだ。{/i}"
 
     old "Anoto: ella manda la espía y la limpieza. Anoto: es demasiado buena. Anoto: la gente rota es buena en los oficios de la limpieza porque ya no tiene asco y porque ya no tiene sueño y porque sabe esperar."
     new "記録：あいつは間諜と掃除を取り仕切る。記録：できすぎる。記録：壊れた人間は掃除の手仕事が得意だ。吐き気を忘れ、眠りを忘れ、待つことを知っているからだ。"

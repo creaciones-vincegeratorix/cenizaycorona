@@ -20,13 +20,13 @@ translate japanese strings:
     old "Y yo voy. Voy yo, o voy el cuerpo, o va la palabra."
     new "そして俺は行く。行くのは俺か、身体か、言葉か。"
 
-    old "Me agacho entre los puestos, con las manos en la sangre, y el corazón está caliente, y el olor es de cobre y de mar y de algo más, algo que no tiene nombre y que me abre la boca por dentro. La arte prohibida no se dice: se hace."
-    new "店の間に身を低くし、手を血に浸す。心臓は熱い。匂いは青銅と海と、それから何か。名前のない何か。内側から口を開かせる何か。禁呪は口にしない。行う。"
+    old "Me agacho entre los puestos, con las manos en la sangre, y el corazón está caliente, y el olor es de cobre y de mar y de algo más, algo que no tiene nombre y que me abre la boca por dentro. El arte prohibido no se dice: se hace."
+    new "店の間に身を低くし、手を血に浸す。心臓は熱い。匂いは銅と海と、それから何か。名前のない何か。内側から口を開かせる何か。禁呪は口にしない。行う。"
 
     old "Devorar es comer el corazón y la sangre de un demonio para absorber su poder."
     new "喰らいとは、魔族の心臓と血を喰らい、その力を取り込むことだ。"
 
-    old "El garm no es un demonio, es un monstruo, un bicho, un animal con mal humor, y por eso la arte no encaja, no encaja del todo, se queda a medias, como una llave en una cerradura que no es. Pero entra algo."
+    old "El garm no es un demonio, es un monstruo, un bicho, un animal con mal humor, y por eso el arte no encaja, no encaja del todo, se queda a medias, como una llave en una cerradura que no es. Pero entra algo."
     new "ガルムは魔族じゃない。魔物だ。獣だ。機嫌の悪い動物だ。だから禁呪が嵌まらない。完全には嵌まらない。中途半端に留まる。違う鍵穴に鍵を差すようだ。だが、何かが入ってくる。"
 
     old "Entra un calor, un latido que no es el mío, un zumbido en los huesos. La sangre me sabe a hierro y a pan. Me sabe a un almuerzo que no he comprado. Me sabe a pecado, que es el único sabor que no se puede fingir."

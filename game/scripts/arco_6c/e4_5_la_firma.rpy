@@ -10,7 +10,7 @@ label a6c_e4_5:
 
     "{i}El momento. La cámara baja a la mano. La mano de Sera coge la pluma. La mano le tiembla: le tiembla desde la tienda, y no se le quita. La pluma se le mueve un poco sobre el papel.{/i}"
 
-    "{i}Nadie dice nada. La mano escribe: «Serafina Vhal». Tres sílabas y un apellido. No hay título. No hay espada. No hay música.{/i}"
+    "{i}Nadie dice nada. La mano escribe: «Serafina Vhal». Cuatro sílabas y un apellido. No hay título. No hay espada. No hay música.{/i}"
 
     "{i}Después firma Romelia: «Por la Coalición del Sur, Romelia, condesa de...», y el título se le queda a medias porque nadie recuerda ya el título completo. Después firma Vhessa, con una garra, y la garra rasga el papel, y no pasa nada.{/i}"
 

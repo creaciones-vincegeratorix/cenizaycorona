@@ -56,7 +56,7 @@ translate english strings:
     old "{i}(temblando, con las manos en la piedra){/i} Llegué tarde. Llegué tarde. Llegué tarde."
     new "{i}(shaking, his hands on the stone){/i} I was late. I was late. I was late."
 
-    old "{i}Liora baja al coro, con la espada desenvainada, y se interpone entre el niño y la criatura muerta. Kaede, la espadachín de la guardia, baja detrás de ella.{/i}"
+    old "{i}Liora baja al coro, con la espada desenvainada, y se interpone entre el niño y la criatura muerta. Kadee, la espadachín de la guardia, baja detrás de ella.{/i}"
     new "{i}Liora comes down into the choir with her sword drawn and puts herself between the boy and the dead creature. Kadee, the guard's swordswoman, comes down after her.{/i}"
 
     old "{i}Veyra se acerca al niño y le toma la muñeca. En la palma, una marca: un reloj sin manecillas, que gira solo.{/i}"

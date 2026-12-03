@@ -80,7 +80,7 @@ translate japanese strings:
     old "El jefe se limpia las manos y dice: «Un trámite menos». Y se va."
     new "隊長は手を拭き、「手続が1つ減った」と言い、去る。"
 
-    old "Sera no llegó a tiempo. O llegó demasiado. Da igual: el resultado de los trámites que no se firman a tiempo es siempre el mismo. El final malo no es una muerte. Es una mesa vacía con dos sillas."
+    old "Sera no llegó a tiempo. O llegó demasiado tarde. Da igual: el resultado de los trámites que no se firman a tiempo es siempre el mismo. El final malo no es una muerte. Es una mesa vacía con dos sillas."
     new "セラは間に合わなかった。あるいは、遅すぎた。どうでもいい。期限内に署名されぬ手続の結果は、いつでも同じだ。バッドエンドは死ではない。椅子が2脚ある、空の食卓だ。"
 
     old "La última imagen es del cielo de Gaslow, verde y bajo, con un cuervo de tres ojos que pasa por encima y cuenta. Y cuenta. Y cuenta. Y no termina."

@@ -34,7 +34,7 @@ label a6b_e2_1:
 
     kadee "No lo hagas más."
 
-    "{i}Kaede, veinte años, el pelo corto, una cicatriz que le cruza la mejilla izquierda desde la oreja hasta la comisura. Lleva la espada al costado, no a la espalda: una espadachín de verdad, que sabe que la espalda es para los muertos.{/i}"
+    "{i}Kadee, veinte años, el pelo corto, una cicatriz que le cruza la mejilla izquierda desde la oreja hasta la comisura. Lleva la espada al costado, no a la espalda: una espadachín de verdad, que sabe que la espalda es para los muertos.{/i}"
 
     ren "{i}(escondiendo la taza){/i} No he hecho nada."
 
@@ -48,7 +48,7 @@ label a6b_e2_1:
 
     kadee "No. Voy a enseñarte a sostener la espada. Si vas a morir, que sea con la empuñadura en la mano y no con el reloj."
 
-    "{i}Le pone la espada en la mano. Le corrige los dedos. La postura. El peso. Ren es malo. Malísimo. Se equivoca con los pies, con los hombros, con la respiración. Kaede no se ríe. Solo corrige.{/i}"
+    "{i}Le pone la espada en la mano. Le corrige los dedos. La postura. El peso. Ren es malo. Malísimo. Se equivoca con los pies, con los hombros, con la respiración. Kadee no se ríe. Solo corrige.{/i}"
 
     ren "¿Por qué me proteges?"
 

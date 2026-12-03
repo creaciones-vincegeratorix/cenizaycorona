@@ -57,10 +57,10 @@ translate japanese strings:
     new "{i}召喚される前に連合を叩き潰す。絶対の玉座へ至る、正史の暗黒ルート。{/i}"
 
     old "Negociar — aceptar la paz a escondidas de Asura y firmar con la condesa"
-    new "交渉 — アスラに隠れて和平を受け、伯爵夫人と署名する"
+    new "交渉 — アスラの密かな和平を受け入れ、伯爵夫人と署名する"
 
     old "{i}Aceptar la paz a escondidas de Asura y sentarse a firmar con la condesa exiliada.{/i}"
-    new "{i}アスラに隠れて和平を受け入れ、亡命伯爵夫人と対座して署名する。{/i}"
+    new "{i}アスラの密かな和平を受け入れ、亡命伯爵夫人と対座して署名する。{/i}"
 
     old "Arriesgar al héroe — dejar que lo invoquen y enfrentarlo de frente"
     new "勇者を待つ — 召喚させ、真正面から対峙する"

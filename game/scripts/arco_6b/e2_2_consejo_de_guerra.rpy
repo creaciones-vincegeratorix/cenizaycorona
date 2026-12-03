@@ -54,7 +54,7 @@ label a6b_e2_2:
 
     liora "Mañana marchamos. Si quieres decir algo a tu mundo, dilo ahora. No habrá despedidas después."
 
-    ren "No tengo a nadie."
+    ren "No sé qué decirles."
 
     liora "Entonces eres el más afortunado de los dos."
 

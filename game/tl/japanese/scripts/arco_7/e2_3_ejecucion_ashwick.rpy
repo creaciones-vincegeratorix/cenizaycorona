@@ -29,8 +29,8 @@ translate japanese strings:
     old "Es bonito, de un modo torcido, que una plaza entera te mire. Uno pasa la vida entera sin que nadie lo mire."
     new "歪んだやり方だが、まことに見事だ。広場の全員が、自分を見ている。人は一生、誰にも見られないまま通すものだ。"
 
-    old "Yo pasé veintisiete años en una oficina de Shinjuku sin que nadie me mirase y ahora me miran ochocientas personas de una vez y es la última vez."
-    new "私は新宿のオフィスで27年、誰にも見られずに過ごした。いまは800人もの人間に一度に見られている。そしてこれが、最後だ。"
+    old "Yo pasé veintisiete años en Tokio, en una oficina de Shinjuku, sin que nadie me mirase y ahora me miran ochocientas personas de una vez y es la última vez."
+    new "私は東京で、新宿のオフィスで、27年間誰にも見られずに過ごした。いまは800人もの人間に一度に見られている。そしてこれが、最後だ。"
 
     old "{i}El golpe. La plaza aplaude un segundo y luego se da cuenta de que no hay nada que aplaudir y el aplauso se muere igual de rápido que nació.{/i}"
     new "{i}一撃。広場は1秒だけ拍手し、拍手するものがないと気づく。拍手は生まれたのと同じ速さで死んだ。{/i}"

@@ -17,11 +17,11 @@ translate japanese strings:
     old "El mar está quieto, una lámina gris con un borde blanco, y por encima del mar, al este, el Continente Demoníaco, que es un monte oscuro que flota en el horizonte, el monte que no es un monte, la tierra de los que no rezan."
     new "海は静止している。灰色の板。白い縁。海の上、東に魔界大陸がある。水平線に浮かぶ暗い山。山とも呼べない山。祈らない者の土地。"
 
-    old "¿Listo? El cruce es de tres días. El mar no perdona, pero cobra poco. Y cuando lleguemos, no me busques para volver. Los que cruzan no vuelven. Los que vuelven son los que no cruzaron del todo."
-    new "準備はいいか？　渡海は3日だ。海は許さないが、取り立てる額は少ない。着いたら、戻しに来るな。渡った者は戻らない。戻る者は、最後まで渡らなかった者だ。"
+    old "¿Listo? Tres días hasta Zanto; de allí buscas barco al otro continente. El mar no perdona, pero cobra poco. Y cuando lleguemos, no me busques para volver. Los que cruzan no vuelven. Los que vuelven son los que no cruzaron del todo."
+    new "準備はいいか？　ザントまで3日だ。そこから向こうの大陸へ渡る船を探せ。海は許さないが、取り立てる額は少ない。着いたら、戻しに来るな。渡った者は戻らない。戻る者は、最後まで渡らなかった者だ。"
 
-    old "Apunta. Tres días. El monte del este. El cruce. El fin de los nombres. Apunta. Porque al otro lado no hay carteles. Al otro lado no hay recompensas."
-    new "記録：3日。東の山。渡海。名前の終わり。記録。向こう岸に手配書はない。向こう岸に報奨金はない。"
+    old "Apunta. Tres días hasta Zanto, y después el monte del este. El cruce. El fin de los nombres. Apunta. Porque al otro lado no hay carteles. Al otro lado no hay recompensas."
+    new "記録：ザントまで3日、その先に東の山。渡海。名前の終わり。記録。向こう岸に手配書はない。向こう岸に報奨金はない。"
 
     old "Al otro lado hay una raza que tiene los ojos de ver el maná y las mentiras, y hay una civilización con hambre y jerarquía, y hay un Señor Demonio que guarda un secreto que se parece a mí. Apunta."
     new "向こう岸には、魔力と嘘が見える目を持つ種族がいる。飢えと階級のある文明がいる。俺に似た秘密を守る魔王がいる。記録。"
@@ -74,8 +74,8 @@ translate japanese strings:
     old "Para los que vamos al este, es lo mismo."
     new "東へ行く者にとっては、同じことだよ。"
 
-    old "Se llama Sera. Lo dice como se dice un nombre que ya no sirve. Se queda mirando el agua."
-    new "女はセラだ。もう用のない名前を口にするように名乗る。それから水面を見つめ続ける。"
+    old "No dice su nombre. Se queda mirando el agua, como quien ya ha gastado todos los nombres que tenía."
+    new "名は名乗らない。持っていた名をすべて使い果たした者のように、水を見つめ続ける。"
 
     old "Yo me quedo mirando cómo el horizonte se traga Ashwick, y el cuerpo, por dentro, reza una vez más, una oración corta, de esas que se dicen cuando ya no se espera nada. El mar no responde. El mar nunca responde. El mar solo cobra."
     new "俺は水平線がアシュウィックを飲み込むのを見ている。身体は——内側で——もう一度祈る。短い祈り。もう何も期待しない時に唱える類の。海は答えない。海は決して答えない。海は取り立てるだけだ。"

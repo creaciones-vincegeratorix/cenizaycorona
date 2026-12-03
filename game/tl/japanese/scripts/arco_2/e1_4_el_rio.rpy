@@ -15,7 +15,7 @@ translate japanese strings:
     new "流れに身を任せて進む。ラバが抵抗する。手放す。見失う。岸で嘶くのが聞こえる間に、水が俺を20歩下流へ運ぶ。川を飲み込む。川の味は鉄と石。吐き出す。"
 
     old "La mula se queda en la orilla de Duran, y Duran, que es honrado, la seguirá para no dejar un animal suelto. Eso me da una hora. Una hora es un expediente entero."
-    new "ラバはデュランの岸に残る。正直なデュランは、放し獣をほお置きにはせず後を追う。これで1時間稼げた。1時間は書類一式分だ。"
+    new "ラバはデュランの岸に残る。正直なデュランは、放し獣を放ってはおかず後を追う。これで1時間稼げた。1時間は書類一式分だ。"
 
     old "El cuerpo llora de frío en la orilla opuesta. Yo también, pero por dentro, que es el único sitio donde lloro sin que me vean."
     new "身体は冷えで泣き、向こう岸にいる。俺も泣く。中だけで。誰にも見られずに泣けるのはそこだけだからだ。"

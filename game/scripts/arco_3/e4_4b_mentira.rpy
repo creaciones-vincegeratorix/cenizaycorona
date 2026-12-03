@@ -12,11 +12,11 @@ label a3_e4_4b:
 
     sera "¿Y por qué te persigue la Coalición?"
 
-    k "Porque maté a la familia que me acogió. Porque la Iglesia paga por las almas rotas. Porque el gremio paga por los cuentos con sangre."
+    ke "Porque maté a la familia que me acogió. Porque la Iglesia paga por las almas rotas. Porque el gremio paga por los cuentos con sangre."
 
     sera "{i}(con los ojos en el fuego){/i} Es una buena historia."
 
-    k "¿Me crees?"
+    ke "¿Me crees?"
 
     sera "{i}(sin responder, con una sonrisa cansada){/i} Es una buena historia, Kazuki. La próxima vez, ponle un perro. A la gente le gustan los perros."
 

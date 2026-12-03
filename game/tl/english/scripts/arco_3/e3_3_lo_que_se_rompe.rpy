@@ -29,8 +29,8 @@ translate english strings:
     old "Se calla. Me duermo. En el sueño, una mujer con una espada me mira sin asco y sin piedad, y yo me enamoro y me descompongo, una y otra vez, como un trámite eterno."
     new "He falls silent. I fall asleep. In the dream, a woman with a sword looks at me with no disgust and no pity, and I fall in love and I come apart, again and again, like an endless formality."
 
-    old "¿Qué haces con Serafina?"
-    new "What do you do with Serafina?"
+    old "¿Qué haces con la mujer?"
+    new "What do you do with the woman?"
 
     old "Confiar en ella"
     new "Trust her"

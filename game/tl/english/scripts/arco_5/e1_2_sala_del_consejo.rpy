@@ -50,7 +50,7 @@ translate english strings:
     old "Los niños son un mal negocio. Comen, crecen y escapan. Los adultos rinden más. Una cuadrilla de carga, bien encadenada, mueve una cantera."
     new "Children are bad business. They eat, they grow, they escape. Adults yield more. A work gang, well chained, can move a quarry."
 
-    old "El Continente Central tiene mil aldeas como la que perdimos en la Zona de Conflicto. Mil aldeadas de trigo y de brazos. No hay que matar a todos. Hay que {i}medirlos{/i}."
+    old "El Continente Central tiene mil aldeas como la que perdimos en la Zona de Conflicto. Mil aldeas de trigo y de brazos. No hay que matar a todos. Hay que {i}medirlos{/i}."
     new "The Central Continent has a thousand villages like the one we lost in the Conflict Zone. A thousand villages of wheat and hands. We don't have to kill them all. We have to {i}measure{/i} them."
 
     old "{i}Hablo con la voz de Vorgath, que es la mía, que es la de él.{/i}"

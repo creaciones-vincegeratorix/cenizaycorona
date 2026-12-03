@@ -16,7 +16,7 @@ label a1_e6_5:
 
     kn "La casa se convierte en la celda. La higuera, en la ventana, se convierte en los barrotes. El altar de la virgen, con sus velas, se convierte en el único testigo."
 
-    kn "Mara se sienta enfrente, con la corona rota, y no habla. Elena está en la plaza, con Duran, y no entra. Luz está en la cama, debajo de la sábana, y no se mueve. La casa me tiene. La casa me ha tenido antes que la horca."
+    kn "Mara se sienta enfrente, con las manos vacías, y no habla. Elena está en la plaza, con Duran, y no entra. Luz está en la cama, debajo de la sábana, y no se mueve. La casa me tiene. La casa me ha tenido antes que la horca."
 
     "{i}Los días pasan. La guardia se releva. Old Marta pregunta. El vicario pregunta. El cuerpo responde con silencio, que es la respuesta que el cuerpo ha aprendido de mí. El cuerpo se lava las manos en la pila del patio, y el agua baja clara, y los guardias lo miran y se persignan.{/i}"
 

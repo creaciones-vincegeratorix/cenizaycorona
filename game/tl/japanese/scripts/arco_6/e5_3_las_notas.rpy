@@ -29,14 +29,14 @@ translate japanese strings:
     old "Nota seis: mañana hay cola."
     new "記録6：明日も、列がある。"
 
-    old "La última decisión (no salva nada):"
-    new "最後の決断（何も救わない）："
+    old "La última nota que queda por archivar (no salva nada):"
+    new "綴じるべき最後の記録（何も救わない）："
 
-    old "Perdonar a Elena"
-    new "エレナを赦す"
+    old "Anotar que perdonaste a Elena"
+    new "エレナを赦したと記す"
 
-    old "{i}La mandas al exilio con una renta. Elena no perdona y no olvida, pero vive.{/i}"
-    new "{i}扶助金付きで追放先へ送る。エレナは赦さない。忘れない。だが、生きる。{/i}"
+    old "{i}La mandaste al exilio con una renta cuando aún vivía. Elena no perdonó y no olvidó, pero vivió.{/i}"
+    new "{i}生前、扶助金付きで追放先へ送った。エレナは赦さず、忘れなかった。だが、生きた。{/i}"
 
     old "Devorar a Eberardo del todo"
     new "エベラルドを丸ごと喰らう"
@@ -44,11 +44,11 @@ translate japanese strings:
     old "{i}Te tomas el último destello que queda de la voz del sacerdote y te lo comes. El imperio no se entera. Tú sí.{/i}"
     new "{i}神父の声に残った最後の残光を取り出し、食らう。帝国は気づかない。自分は気づく。{/i}"
 
-    old "Matar a Sera"
-    new "セラを殺す"
+    old "Anotar que mataste a Sera"
+    new "セラを殺したと記す"
 
-    old "{i}La matas antes de que envejezca del todo, por piedad. Ella te dice \"gracias\" y tú no se lo perdonas en trescientos años.{/i}"
-    new "{i}完全に老いきる前に殺す。慈悲から。あいつは「ありがとう」と言う。その言葉を、300年赦せずにいる。{/i}"
+    old "{i}La mataste antes de que envejeciera del todo, por piedad. Ella te dijo \"gracias\" y tú no se lo has perdonado en trescientos años.{/i}"
+    new "{i}完全に老いきる前に殺した。慈悲から。あいつは「ありがとう」と言った。その言葉を、300年赦せずにいる。{/i}"
 
     old "{i}Y así, en un escritorio de oro viejo, con cinco continentes encadenados y un cielo que no se acaba, un hombre que fue un monstruo y que ahora es un mueble sigue anotando las cosas del día, porque las cosas del día son lo único que no se le caen de las manos.{/i}"
     new "{i}かくして、古びた金の執務机で、5つの大陸を鎖でつなぎとめ、果てのない空の下、かつて怪物で、いまは家具である男が、今日の出来事を書き留め続ける。今日の出来事だけが、手からこぼれ落ちない唯一のものだから。{/i}"

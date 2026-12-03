@@ -6,17 +6,17 @@ label a6b_e5_2:
     $ save_name = _("Arco 6b · El campo de las lápidas")
     scene bg a6b_e5_2 with fade
 
-    "{i}Un campo de madera: cientos de losas, unas con nombre, otras sin él. La de Kaede. La de Veyra. La de Sera, sin nombre.{/i}"
+    "{i}Un campo de madera: cientos de losas, unas con nombre, otras sin él. La de Kadee. La de Veyra. La de Sera, sin nombre.{/i}"
 
-    "{i}La de los doce niños de la mina, con nombres que Romelia anotó. La de Dario, que murió al invierno, sin hablar, con la mano en la de Aya.{/i}"
+    "{i}La de los cuarenta y tres de la mina, con nombres que Romelia anotó. La de Dario, que murió al invierno, sin hablar, con la mano en la de Aya.{/i}"
 
     show fg ren at center with dissolve
 
     "{i}Liora está de pie, con una lista en la mano. Lleva la capa de su hermano; el hombro le duele con el frío. Ren está a su lado, con las manos vendadas, el pelo blanco en las sienes, el reloj apagado en el bolsillo.{/i}"
 
-    liora "{i}(leyendo la lista){/i} Kaede, rango A, Ashwick. Veyra, sabia de Milis. Sera, sin nombre. Dario, de Tarem. Nilo, de Tarem, nueve años."
+    liora "{i}(leyendo la lista){/i} Kadee, rango A, Ashwick. Veyra, sabia de Milis. La espada del monstruo, sin nombre. Dario, de Tarem. Nilo, de Tarem, nueve años."
 
-    liora "Los doce de la mina. Los trescientos del desfiladero. Los ciento cuarenta de la puerta del cráter. Los que no caben en la lista."
+    liora "Los cuarenta y tres de la mina. Los trescientos del desfiladero. Los ciento cuarenta de la puerta del cráter. Los que no caben en la lista."
 
     ren "{i}(con la voz pequeña){/i} ¿Cuántos son en total?"
 

@@ -11,7 +11,7 @@ translate english strings:
     old "{i}(sin volverse){/i} No me digas qué ha pasado."
     new "{i}(without turning){/i} Don't tell me what happened."
 
-    old "{i}(con la voz rota){/i} Kaede."
+    old "{i}(con la voz rota){/i} Kadee."
     new "{i}(his voice broken){/i} Kadee."
 
     old "{i}(cerrando el libro){/i} Entonces ya lo sabes. El precio no es una advertencia: es una factura."

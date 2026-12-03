@@ -8,7 +8,7 @@ label a5_e2_5:
 
     "{i}La plaza, al mediodía, con la luz blanca y sin piedad. Seis horcas de madera de roble, construidas en una noche por los orcos.{/i}"
 
-    "{i}Seis notables: el alcalde, el herrero, el capitán de la guardia, el recaudador, el monaguillo mayor y el padre Anselmo. Los seis son adultos. Los niños están detrás, junto a las madres. Se les deja mirar. Esa es la crueldad: que miren.{/i}"
+    "{i}Seis notables: la alcaldesa, el herrero, el capitán de la guardia, el recaudador, el monaguillo mayor y el padre Anselmo. Los seis son adultos. Los niños están detrás, junto a las madres. Se les deja mirar. Esa es la crueldad: que miren.{/i}"
 
     show fg kazuki_en_vorgath at center with dissolve
 

@@ -39,11 +39,11 @@ label a6b_e3_4:
     hide fg romelia with dissolve
     show fg ren at center with dissolve
 
-    "{i}Ren entra con Kaede. Ve a los niños. Se arrodilla. Abre el reloj.{/i}"
+    "{i}Ren entra con Kadee. Ve a los niños. Se arrodilla. Abre el reloj.{/i}"
 
-    ren "{i}(bajo){/i} Puedo. Puedo devolverles... el miedo. El miedo es un recuerdo. Puedo rebobinarlo."
+    ren "{i}(bajo){/i} Puedo. Puedo quitarles... el miedo. El miedo es un recuerdo. Puedo rebobinarlo."
 
-    kadee "No."
+    kadee "No.{#llano}"
 
     ren "¿Por qué?"
 
@@ -53,11 +53,11 @@ label a6b_e3_4:
 
     kadee "{i}(con una sonrisa pequeña){/i} Eres un niño con un reloj. Es peor. Y es mejor."
 
-    "{i}Esa noche, Dario muere. No hay sangre: simplemente se queda quieto, con los dedos en el aire, a mitad de \"siete\". Aya lo sienta en la cama, le cierra los ojos, le coge la mano. No dice nada.{/i}"
+    "{i}Esa noche, muere uno de los viejos de la mina. No hay sangre: simplemente se queda quieto, con los dedos en el aire, a mitad de \"siete\". Dario se queda mirando, contando bajito. Aya le cierra los ojos al muerto, le coge la mano. No dice nada.{/i}"
 
-    "{i}Al día siguiente, lo entierra detrás de la mina, con los otros. No hay ataúd. Hay una losa de madera con su nombre, que Aya escribe con un carbón.{/i}"
+    "{i}Al día siguiente, lo entierran detrás de la mina, con los otros cuarenta y tres. No hay ataúd. Hay una losa de madera con su nombre, que Aya escribe con un carbón.{/i}"
 
-    "{i}Ren ayuda a cavar. La pala le corta las manos. No dice nada. Kaede le venda las manos.{/i}"
+    "{i}Ren ayuda a cavar. La pala le corta las manos. No dice nada. Kadee le venda las manos.{/i}"
 
     kadee "Cada tumba es un segundo que no vas a poder rebobinar."
 

@@ -11,8 +11,8 @@ translate english strings:
     old "{i}La mano todavía tiene el abrecartas. El cuchillo sigue en la herida, pequeño, ridículo, como un palillo en una puerta.{/i}"
     new "{i}The hand still holds the letter opener. The knife is still in the wound, small, ridiculous, like a toothpick in a door.{/i}"
 
-    old "{i}Sera está de rodillas, con las manos en el regazo. No lo toca. No se mueve. La lámpara, que no se apagó, hace sombras que suben y bajan.{/i}"
-    new "{i}Sera is on her knees, hands in her lap. She does not touch it. She does not move. The lamp, which did not go out, throws shadows that rise and fall.{/i}"
+    old "{i}Sera está de rodillas, con las manos en el regazo. No lo toca. No se mueve. La luz de las hogueras de fuera entra por la tela y hace sombras que suben y bajan.{/i}"
+    new "{i}Sera is on her knees, hands in her lap. She does not touch it. She does not move. The light of the fires outside shines through the canvas and throws shadows that rise and fall.{/i}"
 
     old "{i}Desde dentro, cada vez más lejos...{/i}"
     new "{i}From inside, farther and farther away...{/i}"

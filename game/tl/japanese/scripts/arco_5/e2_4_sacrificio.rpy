@@ -18,7 +18,7 @@ translate japanese strings:
     new "選定：18から40歳の健常者、12。衰弱者、8。自ら名乗り出た者、21。名乗り出たのは、子持ちだ。奇妙だ。あるいは、道理だ。分からん。"
 
     old "Que no se sepa quién se ofreció. Que todos crean que fue el azar. El azar es más barato que la justicia."
-    new "誰が名乗り出たかは、知られせるな。全員に偶然と思わせろ。偶然は正義より安い。"
+    new "誰が名乗り出たかは、知らせるな。全員に偶然と思わせろ。偶然は正義より安い。"
 
     old "{i}El rito se hace fuera de campo, tras el círculo de piedras. No lo describo. No hace falta.{/i}"
     new "{i}儀式は場面の外で、石の環の陰で執り行われる。描かない。描く必要はない。{/i}"

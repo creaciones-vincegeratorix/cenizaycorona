@@ -53,7 +53,7 @@ translate japanese strings:
     old "Hay un cadalso de madera, con una escalera y una soga, y un sacerdote de la Iglesia que reza por mi alma, y un verdugo que afila, y un cartel nuevo, con mi cara, con el número subido: {b}100 CORONAS{/b}. Cien coronas. El doble."
     new "木の絞首台がある。階段と縄。ミリスの教会の神父が俺の魂のために祈っている。刃を研ぐ処刑人。新しい手配書。俺の顔。数字が上がっている：{b}100金貨{/b}。100金貨。倍だ。"
 
-    old "Alguien los ha pagado ya por adelantado. Alguien ha comprado mi cabeza antes de que sea mía. Eso es Ashwick: te compran antes de venderte."
+    old "Alguien las ha pagado ya por adelantado. Alguien ha comprado mi cabeza antes de que sea mía. Eso es Ashwick: te compran antes de venderte."
     new "誰かが前払い済みだ。誰かが俺の首を、俺のものになる前に買った。それがアシュウィックだ。売る前に買う。"
 
     old "La gente lanza cosas. Una verdura podrida. Un hueso. Un grito. La madre del corral está en primera fila, con la niña contra el pecho, y la niña mira, y la niña no llora, que es lo peor: que no llore. Yo subo la escalera. La escalera cruje."

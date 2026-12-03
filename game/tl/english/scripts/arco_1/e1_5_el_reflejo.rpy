@@ -23,5 +23,5 @@ translate english strings:
     old "Devuélveme."
     new "Give me back."
 
-    old "{i}Dos sílabas. La voz se apaga, como una lámpara a la que le queda aceite para un minuto.{/i}"
-    new "{i}Two syllables. The voice goes out, like a lamp with a minute's oil left in it.{/i}"
+    old "{i}Una palabra. La voz se apaga, como una lámpara a la que le queda aceite para un minuto.{/i}"
+    new "{i}One plea. The voice goes out, like a lamp with a minute's oil left in it.{/i}"

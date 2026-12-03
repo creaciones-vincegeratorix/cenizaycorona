@@ -8,7 +8,7 @@ label a2_e2_7:
     "{i}Una habitación de huéspedes con una cama de tablas y una ventana que da al mercado. Una vela. Un espejo de latón.{/i}"
     show fg eberardo at center with dissolve
     kn "Sea como sea, al final del día tengo monedas y un techo. El dueño de la posada me pregunta el nombre. Le doy uno que no es el mío ni el del cuerpo: {i}Tomás{/i}. Un nombre de sirviento, de los que no se quedan en la memoria."
-    kn "El dueño anota {i}Tomás{/i} en su libro, con una mano que escribe peor que la que reza, y me da una llave con un número de cobre. Habitación siete. Cama de tablas. Ventana al mercado. Esquife con llave."
+    kn "El dueño anota {i}Tomás{/i} en su libro, con una mano que escribe peor que la que reza, y me da una llave con un número de cobre. Habitación siete. Cama de tablas. Ventana al mercado. Cofre con llave."
     kn "Un palacio, comparado con la casa de Liria, comparado con la celda de Tokio, comparado con la nada."
     show fg eberardo_poseido at center with dissolve
     kn "En el espejo de latón, la cara de Eberardo. La barba, los ojos, las manos. La cara de un hombre bueno que ya no existe."

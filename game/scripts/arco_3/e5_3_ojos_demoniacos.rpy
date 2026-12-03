@@ -17,11 +17,11 @@ label a3_e5_3:
 
     ojo_viejo "Soy un Ojo. De los que quedan. Los jóvenes tienen los ojos de la raza, pero no el oficio. Yo tengo el oficio. Miro y ya está."
 
-    k "¿Y qué ves?"
+    ke "¿Y qué ves?"
 
     ojo_viejo "{i}(clavándome la mirada){/i} Te veo a ti. Te veo a los dos. Te veo el cuerpo. Te veo el alma. Te veo la costura."
 
-    k "{i}(frío){/i} No hay costura."
+    ke "{i}(frío){/i} No hay costura."
 
     ojo_viejo "{i}(riendo){/i} Claro que no. Claro que no. El agua tampoco tiene costuras, ¿verdad? Pero se moja."
 
@@ -41,7 +41,7 @@ label a3_e5_3:
 
     sera "No le hagas caso. Los Ojos ven maná, no verdades."
 
-    k "¿Y si lo que vio era verdad?"
+    ke "¿Y si lo que vio era verdad?"
 
     sera "{i}(sin responder){/i} Camina."
 

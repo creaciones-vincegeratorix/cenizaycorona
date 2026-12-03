@@ -11,7 +11,7 @@ translate japanese strings:
     old "{i}(sin volverse){/i} No me digas qué ha pasado."
     new "{i}（振り返らずに）{/i}何があったかは、言うな。"
 
-    old "{i}(con la voz rota){/i} Kaede."
+    old "{i}(con la voz rota){/i} Kadee."
     new "{i}（掠れた声で）{/i}カディ。"
 
     old "{i}(cerrando el libro){/i} Entonces ya lo sabes. El precio no es una advertencia: es una factura."

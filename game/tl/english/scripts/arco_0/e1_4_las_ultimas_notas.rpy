@@ -14,8 +14,8 @@ translate english strings:
     old "{i}Hay un silencio que no es silencio: es el zumbido del fluorescente, el goteo del grifo, el crujir de la cama, el ruido de la ropa contra la pared. En la mesa, el bloc. Abierto. La última página.{/i}"
     new "{i}There is a silence that is not silence: it is the hum of the fluorescent tube, the drip of the tap, the creak of the bed, the sound of cloth against the wall. On the table, the notepad. Open. The last page.{/i}"
 
-    old "No he rezado. No he llamado. No he hecho nada de lo que se supone que se hace la noche antes de morir, y sin embargo me siento bien, me siento en orden."
-    new "I haven't prayed. I haven't called. I haven't done any of the things you are supposed to do the night before you die, and yet I feel fine, I feel in order."
+    old "No me he despedido de nadie. No he hecho nada de lo que se supone que se hace la noche antes de morir, y sin embargo me siento bien, me siento en orden."
+    new "I haven't said goodbye to anyone. I haven't done any of the things you are supposed to do the night before you die, and yet I feel fine, I feel in order."
 
     old "Me siento como cuando entregas un informe y te dan el recibo y sabes que ya no es tu problema, que el papel ha pasado a otra mano, que la carga ya está archivada."
     new "I feel the way you feel when you hand in a report and they give you the receipt and you know it is not your problem anymore, that the paper has passed into other hands, that the load has been filed away."

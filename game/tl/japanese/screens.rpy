@@ -111,7 +111,7 @@ translate japanese strings:
     new "フルスクリーン"
 
     old "Texto no visto"
-    new "未読テキストのみ"
+    new "未読テキスト"
 
     old "Continuar tras las elecciones"
     new "選択肢の後もスキップを継続"
