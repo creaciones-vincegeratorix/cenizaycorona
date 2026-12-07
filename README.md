@@ -25,7 +25,7 @@ descarga) y se generan las claves de firma locales (`android.keystore` y
 ## build.sh
 
 ```
-./build.sh --target android|windows|linux|desktop|all [opciones]
+./build.sh --target android|windows|linux|desktop|web|all [opciones]
 ```
 
 | Objetivo | Produce |
@@ -34,7 +34,8 @@ descarga) y se generan las claves de firma locales (`android.keystore` y
 | `windows` | ZIP para Windows x86_64 |
 | `linux` | TAR.BZ2 para Linux x86_64 |
 | `desktop` | ZIP `pc` combinado (Windows x64 + Linux x64) |
-| `all` | desktop + android |
+| `web` | Sitio estático + ZIP (novela visual HTML/JS) para GitHub Pages u otro hosting |
+| `all` | desktop + android + web |
 
 Opciones principales (lista completa en `./build.sh --help`):
 
@@ -59,6 +60,66 @@ Opciones principales (lista completa en `./build.sh --help`):
 | `--shell` | Shell bash dentro de la imagen del target (debug) |
 
 Las salidas quedan en `build-output/<target>/`.
+
+## Versión web (sitio estático)
+
+`./build.sh --target web` genera una versión jugable en el navegador, con un
+motor web propio tipo Tuesday JS (HTML/CSS/JS sin dependencias, sin build de
+front-end). El guion de `game/` se compila a datos que ese motor interpreta
+(labels, `call`/`return`, `while`, decisiones, variables y traducciones ES/EN/JA),
+y los assets se convierten a formatos web:
+
+| Contenido | Formato en la web |
+|---|---|
+| Escenas y menú (5 conjuntos) | WebP a `IMG_SIZE` (720p por defecto) y `JPG_QUALITY` (85) |
+| Miniaturas de la galería | WebP 480×270 |
+| Sprites FG estáticos | WebP con alfa |
+| Sprites FG animados | Un único WebP animado por personaje |
+| Música (48 pistas) | Opus a `OPUS_BITRATE` (96k) |
+| Vídeos (intro, promo, finales) | WebM VP9 + Opus (copia del ya preparado) |
+| Fuentes Noto Sans JP | WOFF2 con sólo los glifos usados |
+
+Incluye la misma funcionalidad que el juego: selector de idioma, menú principal
+con vídeo promocional, diálogo con menú rápido, decisiones, tarjetas de capítulo,
+cinemáticas omisibles, guardar/cargar (páginas, Auto y Rápidos), preferencias,
+historial persistente con «Ir a esta línea», rollback, omisión y auto-avance,
+galería desbloqueable, sala de música y el selector de conjunto de imágenes
+(Nano Banana por defecto, MiniMax, Qwen v1/v2/v3, con respaldo automático).
+El progreso y las partidas se guardan en `localStorage` del navegador.
+
+Salidas (en `build-output/web/`):
+
+- `cenizaycorona/` — el sitio listo para publicar (index.html, assets/, data/).
+- `VisualNovelAI-<versión>-<720p|1080p>-web.zip` — el mismo sitio comprimido; con
+  `--release` se publica junto al resto de artefactos.
+- `build-report.json` — tamaños, cobertura del guion y avisos de traducción.
+
+El conversor valida antes de generar: sintaxis soportada (falla indicando
+archivo y línea si aparece algo nuevo), destinos de `call`/`jump`, assets
+presentes, cobertura de traducciones y un recorrido headless del guion que debe
+alcanzar las 222 escenas, las 46 decisiones y los 9 finales.
+
+También puedes usarlo sin Docker ni build.sh (Python 3 + Pillow + ffmpeg):
+
+```bash
+python3 tools/build_web.py                          # 720p, WebP 85 %, Opus 96k
+python3 tools/build_web.py --size 720,1080          # las dos ediciones
+python3 tools/build_web.py --serve                  # probar en local (subruta incluida)
+python3 tools/build_web.py --smoke                  # + smoke test en Chromium (Playwright)
+python3 tools/build_web.py --sets nanobanana,minimax,qwen-v1 --opus-bitrate 64k
+python3 tools/build_web.py --legacy-media           # + AAC/MP4 para Safari/iOS antiguos
+```
+
+Para publicarlo en `erickfmm.github.io/juegos/visualnovel/cenizaycorona/`, copia
+el **contenido** de `build-output/web/cenizaycorona/` a esa carpeta del
+repositorio de Pages y haz commit. Todas las rutas son relativas, así que sirve
+bajo cualquier subruta (o incluso abriendo `index.html` desde el disco).
+
+Compatibilidad: Chrome/Edge/Firefox/Safari recientes. La música Opus en Ogg
+requiere Safari 18.4+ (iOS 18.4+) y los vídeos WebM requieren Safari 16+ / iOS
+17.4+; para dispositivos más antiguos genera también el respaldo con
+`--legacy-media`. Los navegadores exigen un gesto del usuario antes de sonar:
+la música arranca con el primer clic o tecla.
 
 ## Assets generados (imágenes, música Opus y videos)
 
@@ -103,7 +164,7 @@ Todo en local (nunca en CI/CD); requiere GitHub CLI (`gh`) autenticada:
 ./build.sh --target all --release v0.0.2-pre --notes mis-notas.md
 ```
 
-Esto comprime los assets, compila desktop + Android, crea el tag anotado,
+Esto comprime los assets, compila desktop + Android + web, crea el tag anotado,
 redacta `build-output/release-notes-<tag>.md` (aviso de pre-release, resumen
 de `--notes`, **detalle de los commits asociados** desde el tag anterior y
 tabla de artefactos con SHA-256) y publica una GitHub Release con todos los
@@ -127,6 +188,9 @@ android-icon_*.png    ← icono adaptativo Android (432x432)
 docker/Dockerfile     ← imágenes: renpy-desktop, renpy-android y renpy-assets
 build.sh              ← CLI de compilación (assets → build → release)
 tools/prepare_assets.py ← compresión de renders y BGM a game/ (en Docker)
+tools/build_web.py    ← CLI de la versión web (sitio estático + zip)
+tools/webexport/      ← conversor: parser Ren'Py, Python→JS, assets y validación
+tools/web/            ← motor web (HTML/CSS/JS) que se copia al sitio generado
 guion/                ← guion, prompts y renders fuente (no van al juego tal cual)
 ```
 
@@ -150,6 +214,9 @@ adb install -r build-output/android/VisualNovelAI-*-arm64-v8a.apk
 - **Lint y smoke test**: `./build.sh --target desktop --lint --test`.
   El smoke test corre el juego completo (menú → diálogo → elección → pantallas)
   de forma headless dentro del contenedor.
+- **Versión web**: `python3 -m pytest tools/webexport/tests` comprueba el
+  conversor (parser, Python→JS y el recorrido headless del guion real);
+  `python3 tools/build_web.py --smoke` añade el smoke test en Chromium.
 - **Versión**: fuente de verdad `game/options.rpy` (`config.version`);
   `android.json` se sincroniza automáticamente en cada build Android.
 

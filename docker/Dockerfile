@@ -6,7 +6,8 @@
 ##   - renpy-desktop : Debian + Ren'Py SDK + RAPT  (Windows / Linux x64)
 ##   - renpy-android : renpy-desktop + JDK 21 + Android SDK  (APK / AAB)
 ##   - renpy-assets  : renpy-desktop + ffmpeg/imagemagick/pngquant/optipng
-##                     (compresión de renders y BGM a game/, ver tools/prepare_assets.py)
+##                     (compresión de renders y BGM a game/, ver tools/prepare_assets.py;
+##                      también pillow/fonttools/brotli para la versión web de build_web.py)
 ##
 ## Argumentos sobreescribibles:
 ##   docker build --build-arg RENPY_VERSION=8.5.3 ...
@@ -148,7 +149,7 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
         optipng \
         python3-pip \
     && rm -rf /var/lib/apt/lists/* \
-    && pip3 install --no-cache-dir --break-system-packages "rembg[cpu]" pillow \
+    && pip3 install --no-cache-dir --break-system-packages "rembg[cpu]" pillow fonttools brotli \
     && mkdir -p /opt/u2net \
     && python3 -c "from rembg import new_session; new_session('isnet-general-use'); new_session('u2net')" \
     && chmod -R a+rX /opt/u2net

@@ -83,7 +83,12 @@ OBJETIVOS (--target)
   windows    ZIP para Windows x86_64.
   linux      TAR.BZ2 para Linux x86_64.
   desktop    ZIP "pc" combinado: Windows x64 + Linux x64 en un único ZIP.
-  all        desktop + android.
+  web        Versión web (sitio estático + ZIP) con un motor HTML/JS propio:
+             convierte el guion y los assets (WebP/Opus/WOFF2) y deja el sitio
+             en <salida>/web/cenizaycorona/ listo para GitHub Pages u otro
+             hosting estático (rutas relativas: sirve bajo cualquier subruta).
+             Respeta IMG_SIZE (720/1080), JPG_QUALITY, OPUS_BITRATE y --res-tag.
+  all        desktop + android + web.
 
 OPCIONES ANDROID
   --abis "lista"     ABIs a compilar, separadas por espacios:
@@ -156,6 +161,8 @@ SALIDAS
   build-output/windows/VisualNovelAI-<ver>-win.zip
   build-output/linux/VisualNovelAI-<ver>-linux.tar.bz2
   build-output/desktop/VisualNovelAI-<ver>-pc.zip
+  build-output/web/cenizaycorona/                     (sitio estático, --target web)
+  build-output/web/VisualNovelAI-<ver>[-<res-tag>]-web.zip
   build-output/release-notes-<tag>.md                  (con --release)
 
 PRIMER USO
@@ -173,6 +180,7 @@ EJEMPLOS
   ./build.sh --target android --aab                  # bundle para Google Play
   ./build.sh --target all --lint --test              # todo, con validación
   ./build.sh --target windows
+  ./build.sh --target web                            # versión web (sitio + zip)
   ./build.sh --target desktop --output dist
   ./build.sh --clean --target android --abis "arm64-v8a" --install
   ./build.sh --assets-only --clean-assets            # regenera game/images y ogg
@@ -422,6 +430,20 @@ build_desktop_package() {
 }
 
 # -----------------------------------------------------------------------------
+# Web: sitio estático + zip (guion convertido y assets WebP/Opus/WOFF2)
+# -----------------------------------------------------------------------------
+target_web() {
+  ensure_image "$IMG_ASSETS" renpy-assets
+  log "Generando la versión web (motor HTML/JS, WebP ${IMG_SIZE}p q${JPG_QUALITY}, Opus ${OPUS_BITRATE})…"
+  local extra=""
+  [[ -n "$RES_TAG" ]] && extra="--res-tag '$RES_TAG'"
+  docker_run "$IMG_ASSETS" \
+    "IMG_SIZE=$IMG_SIZE JPG_QUALITY=$JPG_QUALITY OPUS_BITRATE=$OPUS_BITRATE ASSETS_JOBS=$ASSETS_JOBS" \
+    "python3 /work/tools/build_web.py --root /work --output /work/$OUTPUT_DIR/web $extra"
+  log "Sitio web: $OUTPUT_DIR/web/cenizaycorona/ (contenido listo para publicar)."
+}
+
+# -----------------------------------------------------------------------------
 # Android
 # -----------------------------------------------------------------------------
 ensure_android_keys() {
@@ -564,9 +586,10 @@ fi
 case "$TARGET" in
   android) IMAGE="$IMG_ANDROID" ; STAGE="renpy-android" ;;
   windows|linux|desktop) IMAGE="$IMG_DESKTOP" ; STAGE="renpy-desktop" ;;
+  web) IMAGE="$IMG_ASSETS" ; STAGE="renpy-assets" ;;
   all) IMAGE="$IMG_ANDROID" ; STAGE="renpy-android" ;;
   "") IMAGE="$IMG_DESKTOP" ; STAGE="renpy-desktop" ;;
-  *) usage >&2 ; die "target inválido: '$TARGET' (usa android|windows|linux|desktop|all)" ;;
+  *) usage >&2 ; die "target inválido: '$TARGET' (usa android|windows|linux|desktop|web|all)" ;;
 esac
 
 if [[ $DO_SHELL -eq 1 ]]; then
@@ -607,10 +630,12 @@ case "$TARGET" in
   linux)   ensure_image "$IMG_DESKTOP" renpy-desktop ; build_desktop_package linux linux ;;
   desktop) ensure_image "$IMG_DESKTOP" renpy-desktop ; build_desktop_package pc desktop ;;
   android) target_android ;;
+  web) target_web ;;
   all)
     ensure_image "$IMG_DESKTOP" renpy-desktop
     build_desktop_package pc desktop
     target_android
+    target_web
     ;;
 esac
 
