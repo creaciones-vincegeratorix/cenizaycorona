@@ -1,0 +1,20 @@
+{
+  "model": "qwen",
+  "quant": "Q8_0",
+  "llm": "int8_convrot",
+  "vae": "bf16",
+  "total": 240,
+  "fg_prompts": 18,
+  "scene_prompts": 222,
+  "counts": {
+    "ok": 240,
+    "skipped": 0,
+    "failed": 0,
+    "cancelled": 0,
+    "dry-run": 0
+  },
+  "elapsed": "86h15m49s",
+  "out_dir": "/home/erickfmm/programas/visual-novel-ai-1/guion/render/renders/qwen",
+  "log_file": "/home/erickfmm/programas/visual-novel-ai-1/guion/render/renders/qwen/batch_render.log.jsonl",
+  "finished_at": "2026-12-07 08:39:41"
+}
