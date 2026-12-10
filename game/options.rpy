@@ -8,7 +8,7 @@ define config.name = _("Ceniza y Corona")
 define gui.show_name = True
 
 ## Versión del juego.
-define config.version = "1.0.0"
+define config.version = "2.0.0"
 
 ## Nombre usado para los directorios y ejecutables de las distribuciones.
 ## Sin espacios, dos puntos ni punto y coma.

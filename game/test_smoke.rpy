@@ -25,14 +25,14 @@ testsuite smoke:
 
         assert screen "main_menu"
 
-        ## Verificar assets clave de v1.0.0: menú, 48 BGM Opus, 5 videos,
+        ## Verificar assets clave de v2.0.0: menú, 48 BGM Opus, 5 videos,
         ## 222 escenas y 18 personajes FG con orden/respaldo (nanobanana -> minimax -> qwen v1..v3).
         assert eval (vn_main_menu_bg_path() is not None)
         assert eval (vn_get_image_set() == "nanobanana")
         assert eval (vn_fallback_chain() == ["nanobanana", "minimax", "qwen-v1", "qwen-v2", "qwen-v3"])
         assert eval (vn_resolve_render_with_set("scene", "a0-e1.1-s1-celda-numero-4")[1] == "nanobanana")
         assert eval (vn_resolve_render_with_set("scene", "a4-e1.1-s1-llanuras-de-gaslow")[1] == "nanobanana")
-        assert eval (vn_resolve_render_with_set("scene", "a3-e3.1-s1-segundo-grupo")[1] == "minimax")
+        assert eval (vn_resolve_render_with_set("scene", "a3-e3.1-s1-segundo-grupo")[1] == "nanobanana")
         assert eval (vn_resolve_render_with_set("fg", "eberardo")[1] == "nanobanana")
         assert eval (vn_resolve_render_with_set("fg", "anselmo")[1] == "nanobanana")
         assert eval (vn_resolve_render_with_set("fg", "anselmo", model_key="minimax", fallback=False)[1] == "minimax")

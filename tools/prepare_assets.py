@@ -48,7 +48,7 @@ import shutil
 import subprocess
 import sys
 import threading
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 # nombre_conjunto -> (carpeta en guion/render/renders/, variante preferida)
@@ -83,6 +83,97 @@ RE_VARIANT_STEM = re.compile(r"^(.*?)(?:-v(\d+))?$")
 _REMBG_LOCK = threading.Lock()
 _REMBG_SEM = threading.Semaphore(2)
 _REMBG_SESSIONS: dict[str, object] = {}
+
+FG_GIF_CLEANER_VERSION = "chromakey-vfx-aggressive-v1"
+
+
+def _frame_has_green_chroma(rgba) -> bool:
+    """Detecta si el perímetro del frame corresponde a un fondo croma verde (#00FF00)."""
+    w, h = rgba.size
+    if w == 0 or h == 0:
+        return False
+    data = rgba.tobytes()
+    green_votes = 0
+    total_votes = 0
+
+    def _check(idx: int) -> None:
+        nonlocal green_votes, total_votes
+        off = idx * 4
+        r, g, b, a = data[off], data[off + 1], data[off + 2], data[off + 3]
+        if a < 16:
+            return
+        total_votes += 1
+        mx = r if r > b else b
+        if g >= 75 and (g - mx) >= 22:
+            green_votes += 1
+
+    for x in range(0, w, max(1, w // 90)):
+        _check(x)
+        if h > 1:
+            _check((h - 1) * w + x)
+    for y in range(1, h - 1, max(1, h // 90)):
+        _check(y * w)
+        if w > 1:
+            _check(y * w + (w - 1))
+
+    return total_votes > 0 and (green_votes / total_votes) >= 0.35
+
+
+def _clean_fg_gif_chroma_worker(job: tuple[str, str, int, int, str]) -> tuple[int, int, str]:
+    """Limpia un GIF FG con fondo chroma #00FF00 usando transparencia VFX agresiva."""
+    src_str, dst_str, size, webp_quality, transparency_dir = job
+    try:
+        if transparency_dir not in sys.path:
+            sys.path.insert(0, transparency_dir)
+        import transparency as T
+        from PIL import Image
+
+        src = Path(src_str)
+        dst = Path(dst_str)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        char_name = dst.parent.name
+        (dst.parent / f"{char_name}.png").unlink(missing_ok=True)
+
+        frames_out: list[str] = []
+        durations: list[float] = []
+        total_bytes = 0
+
+        with Image.open(src) as im:
+            n_frames = getattr(im, "n_frames", 1)
+            for idx in range(n_frames):
+                im.seek(idx)
+                dur_ms = im.info.get("duration", 100) or 100
+                durations.append(round(max(0.02, dur_ms / 1000.0), 4))
+                rgba = im.convert("RGBA")
+
+                cutout, _ = T.remove_background_chromakey_vfx(
+                    rgba,
+                    aggressive=True,
+                    force_green=True,
+                )
+
+                if cutout.width > size or cutout.height > size:
+                    cutout.thumbnail((size, size), Image.Resampling.LANCZOS)
+
+                fname = f"frame_{idx:02d}.webp"
+                fdst = dst.parent / fname
+                ftmp = temp_name(fdst, ".tmp.webp")
+                cutout.save(ftmp, format="WEBP", quality=webp_quality, method=6)
+                ftmp.replace(fdst)
+                total_bytes += fdst.stat().st_size
+                frames_out.append(fname)
+
+        for old_frame in dst.parent.glob("frame_*.webp"):
+            if old_frame.name not in frames_out:
+                old_frame.unlink(missing_ok=True)
+
+        meta = {"count": len(frames_out), "durations": durations, "frames": frames_out}
+        mtmp = temp_name(dst, ".tmp.json")
+        mtmp.write_text(json.dumps(meta, separators=(",", ":")), encoding="utf-8")
+        mtmp.replace(dst)
+        return src.stat().st_size, total_bytes + dst.stat().st_size, ""
+    except Exception as exc:  # noqa: BLE001
+        return 0, 0, str(exc)
 
 
 def log(msg: str) -> None:
@@ -582,6 +673,7 @@ def main() -> int:
         "jpg_quality": args.jpg_quality,
         "png_quality": args.png_quality,
         "rembg_model": args.rembg_model,
+        "fg_gif_cleaner": FG_GIF_CLEANER_VERSION,
     }
     prev_params: dict[str, object] = {}
     if params_file.is_file():
@@ -614,6 +706,7 @@ def main() -> int:
         if kind == "fg_gif" and (
             prev_params.get("jpg_quality") != args.jpg_quality
             or prev_params.get("rembg_model") != args.rembg_model
+            or prev_params.get("fg_gif_cleaner") != FG_GIF_CLEANER_VERSION
             or (
                 prev_params.get("size") != args.size
                 and min(int(prev_params.get("size") or 0), args.size) < 640
@@ -656,15 +749,52 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             return kind, 0, 0, f"{src}: {exc}"
 
-    with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        for (kind, src, dst), result in zip(pending, pool.map(work, pending)):
-            k, before, after, err = result
-            if err:
-                errors.append(err)
+    # Separar los GIFs FG con fondo chroma verde (#00FF00) para procesarlos en paralelo
+    # con ProcessPoolExecutor (CPU-bound puro Python) mediante transparency.py VFX agresivo.
+    chroma_gif_tasks: list[tuple[str, Path, Path]] = []
+    other_tasks: list[tuple[str, Path, Path]] = []
+    transparency_dir = str((root / "guion" / "render").resolve())
+    for task in pending:
+        kind, src, dst = task
+        if kind == "fg_gif":
+            try:
+                from PIL import Image
+                with Image.open(src) as im:
+                    im.seek(0)
+                    is_green = _frame_has_green_chroma(im.convert("RGBA"))
+            except Exception:  # noqa: BLE001
+                is_green = False
+            if is_green:
+                chroma_gif_tasks.append(task)
                 continue
-            stats[k][0] += 1
-            stats[k][1] += before
-            stats[k][2] += after
+        other_tasks.append(task)
+
+    if chroma_gif_tasks:
+        log(f"Limpiando {len(chroma_gif_tasks)} GIFs FG con chroma #00FF00 (VFX agresivo)…")
+        jobs_args = [
+            (str(src), str(dst), args.size, args.jpg_quality, transparency_dir)
+            for _, src, dst in chroma_gif_tasks
+        ]
+        with ProcessPoolExecutor(max_workers=max(1, min(args.jobs, len(jobs_args)))) as pool:
+            for (_, src, _), res in zip(chroma_gif_tasks, pool.map(_clean_fg_gif_chroma_worker, jobs_args)):
+                before, after, err = res
+                if err:
+                    errors.append(f"{src}: {err}")
+                    continue
+                stats["fg_gif"][0] += 1
+                stats["fg_gif"][1] += before
+                stats["fg_gif"][2] += after
+
+    if other_tasks:
+        with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+            for (kind, src, dst), result in zip(other_tasks, pool.map(work, other_tasks)):
+                k, before, after, err = result
+                if err:
+                    errors.append(err)
+                    continue
+                stats[k][0] += 1
+                stats[k][1] += before
+                stats[k][2] += after
 
     labels = {
         "scene": f"Escenas (JPG {args.size}p)",
